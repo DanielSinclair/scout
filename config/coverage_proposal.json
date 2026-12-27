@@ -1,0 +1,2408 @@
+{
+ "_doc": "Coverage proposal 2026-12-26 (see docs/COVERAGE_2026-12-26.md). 'routes' entries use the config/routes.json schema and can be merged as-is into routes.routes. 'route_meta' is NOT part of the schema (region, priority 1-3, what data each gets). 'providers' lists proposed config/providers.json changes.",
+ "routes": {
+  "i5shasta": {
+   "kind": "corridor",
+   "name": "I-5 Mt Shasta (Redding - Dunsmuir - Mt Shasta - Weed - Yreka)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.39,
+     40.58
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -122.63,
+     41.73
+    ]
+   },
+   "via": [
+    [
+     -122.27,
+     41.21
+    ],
+    [
+     -122.31,
+     41.31
+    ],
+    [
+     -122.39,
+     41.42
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "5"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca89mccloud": {
+   "kind": "corridor",
+   "name": "CA-89 McCloud (Mt Shasta - McCloud - Burney Falls - Old Station)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.3,
+     41.29
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.42,
+     40.68
+    ]
+   },
+   "via": [
+    [
+     -122.14,
+     41.25
+    ],
+    [
+     -121.82,
+     41.26
+    ],
+    [
+     -121.64,
+     41.01
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "89"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca3": {
+   "kind": "corridor",
+   "name": "CA-3 Scott Valley (Yreka - Fort Jones - Etna)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.63,
+     41.73
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -122.9,
+     41.46
+    ]
+   },
+   "via": [
+    [
+     -122.84,
+     41.61
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "3"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca44": {
+   "kind": "corridor",
+   "name": "CA-44 Lassen north (Redding - Shingletown - Old Station - Susanville)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.39,
+     40.58
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -120.65,
+     40.42
+    ]
+   },
+   "via": [
+    [
+     -121.89,
+     40.49
+    ],
+    [
+     -121.42,
+     40.68
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "44"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca36lassen": {
+   "kind": "corridor",
+   "name": "CA-36 Lassen south (Red Bluff - Mineral - Chester - Susanville)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.24,
+     40.18
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -120.65,
+     40.42
+    ]
+   },
+   "via": [
+    [
+     -121.6,
+     40.35
+    ],
+    [
+     -121.23,
+     40.31
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "36"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca32": {
+   "kind": "corridor",
+   "name": "CA-32 (Chico - Forest Ranch - Butte Meadows - CA-36)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -121.84,
+     39.73
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.43,
+     40.3
+    ]
+   },
+   "via": [
+    [
+     -121.67,
+     39.88
+    ],
+    [
+     -121.55,
+     40.08
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    3,
+    2
+   ],
+   "chain_control_districts": [
+    3,
+    2
+   ],
+   "highways": {
+    "CA": [
+     "32"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca70corridor": {
+   "kind": "corridor",
+   "name": "CA-70 Feather River Canyon (Oroville - Belden - Quincy - Portola - US-395)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -121.56,
+     39.51
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -120.04,
+     39.78
+    ]
+   },
+   "via": [
+    [
+     -121.25,
+     40.01
+    ],
+    [
+     -120.95,
+     39.94
+    ],
+    [
+     -120.47,
+     39.81
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    3,
+    2
+   ],
+   "chain_control_districts": [
+    3,
+    2
+   ],
+   "highways": {
+    "CA": [
+     "70"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us97ca": {
+   "kind": "corridor",
+   "name": "US-97 (Weed - Macdoel - Dorris - Klamath Falls)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.39,
+     41.42
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.78,
+     42.22
+    ]
+   },
+   "via": [
+    [
+     -121.98,
+     41.83
+    ],
+    [
+     -121.92,
+     41.97
+    ]
+   ],
+   "states": [
+    "CA",
+    "OR"
+   ],
+   "caltrans_districts": [
+    2
+   ],
+   "chain_control_districts": [
+    2
+   ],
+   "highways": {
+    "CA": [
+     "97"
+    ],
+    "OR": [
+     "US-97"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ca89": {
+   "kind": "corridor",
+   "name": "CA-89 Luther Pass + Markleeville (Meyers - Picketts Jct - Markleeville)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -120.0,
+     38.85
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -119.78,
+     38.69
+    ]
+   },
+   "via": [
+    [
+     -119.95,
+     38.79
+    ],
+    [
+     -119.9,
+     38.77
+    ]
+   ],
+   "states": [
+    "CA"
+   ],
+   "caltrans_districts": [
+    3,
+    10
+   ],
+   "chain_control_districts": [
+    3,
+    10
+   ],
+   "highways": {
+    "CA": [
+     "89"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us12white": {
+   "kind": "corridor",
+   "name": "US-12 White Pass (I-5 Mary's Corner - Morton - Packwood - White Pass - Naches - Yakima)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.88,
+     46.55
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -120.51,
+     46.6
+    ]
+   },
+   "via": [
+    [
+     -122.27,
+     46.56
+    ],
+    [
+     -121.67,
+     46.61
+    ],
+    [
+     -121.53,
+     46.64
+    ],
+    [
+     -120.7,
+     46.73
+    ]
+   ],
+   "states": [
+    "WA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WA": [
+     "US-12"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "sr410crystal": {
+   "kind": "corridor",
+   "name": "SR-410 (Enumclaw - Greenwater - Crystal Mountain Blvd)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -121.99,
+     47.2
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.53,
+     46.95
+    ]
+   },
+   "via": [
+    [
+     -121.63,
+     47.14
+    ]
+   ],
+   "states": [
+    "WA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WA": [
+     "SR-410"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "sr706paradise": {
+   "kind": "corridor",
+   "name": "SR-706 / Paradise Rd (Elbe - Ashford - Longmire - Paradise)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.19,
+     46.77
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.73,
+     46.79
+    ]
+   },
+   "via": [
+    [
+     -122.03,
+     46.76
+    ],
+    [
+     -121.81,
+     46.75
+    ]
+   ],
+   "states": [
+    "WA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WA": [
+     "SR-706"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "sr542baker": {
+   "kind": "corridor",
+   "name": "SR-542 Mt Baker Hwy (Bellingham - Glacier - Mt Baker Ski Area)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.48,
+     48.75
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.68,
+     48.86
+    ]
+   },
+   "via": [
+    [
+     -121.94,
+     48.89
+    ]
+   ],
+   "states": [
+    "WA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WA": [
+     "SR-542"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us20santiam": {
+   "kind": "corridor",
+   "name": "US-20 Santiam Pass (Sweet Home - Santiam Jct - Santiam Pass - Sisters)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.74,
+     44.4
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.55,
+     44.29
+    ]
+   },
+   "via": [
+    [
+     -121.95,
+     44.44
+    ],
+    [
+     -121.87,
+     44.42
+    ]
+   ],
+   "states": [
+    "OR"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "OR": [
+     "US-20"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "or22": {
+   "kind": "corridor",
+   "name": "OR-22 North Santiam (Salem - Detroit - Santiam Jct)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -123.03,
+     44.94
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.95,
+     44.44
+    ]
+   },
+   "via": [
+    [
+     -122.15,
+     44.73
+    ]
+   ],
+   "states": [
+    "OR"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "OR": [
+     "OR-22"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "or58": {
+   "kind": "corridor",
+   "name": "OR-58 Willamette Pass (Eugene - Oakridge - Willamette Pass - US-97)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -123.0,
+     43.98
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.87,
+     43.4
+    ]
+   },
+   "via": [
+    [
+     -122.46,
+     43.75
+    ],
+    [
+     -122.04,
+     43.6
+    ]
+   ],
+   "states": [
+    "OR"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "OR": [
+     "OR-58"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us26hood": {
+   "kind": "corridor",
+   "name": "US-26 Mt Hood (Sandy - Government Camp - Blue Box Pass - Warm Springs)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -122.26,
+     45.4
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.27,
+     44.76
+    ]
+   },
+   "via": [
+    [
+     -121.76,
+     45.3
+    ],
+    [
+     -121.68,
+     45.29
+    ],
+    [
+     -121.62,
+     45.2
+    ]
+   ],
+   "states": [
+    "OR"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "OR": [
+     "US-26"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "or35": {
+   "kind": "corridor",
+   "name": "OR-35 (Hood River - Parkdale - Bennett Pass - US-26)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -121.52,
+     45.71
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -121.68,
+     45.29
+    ]
+   },
+   "via": [
+    [
+     -121.59,
+     45.52
+    ],
+    [
+     -121.63,
+     45.32
+    ]
+   ],
+   "states": [
+    "OR"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "OR": [
+     "OR-35"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i95_midatl": {
+   "kind": "corridor",
+   "name": "I-95 Mid-Atlantic rain/flood corridor (Fayetteville NC - Richmond - DC - Baltimore - Philadelphia - NYC)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -78.88,
+     35.05
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -73.93,
+     40.85
+    ]
+   },
+   "via": [
+    [
+     -77.8,
+     35.94
+    ],
+    [
+     -77.44,
+     37.54
+    ],
+    [
+     -77.04,
+     38.89
+    ],
+    [
+     -76.61,
+     39.29
+    ],
+    [
+     -75.55,
+     39.74
+    ],
+    [
+     -75.16,
+     39.95
+    ],
+    [
+     -74.17,
+     40.73
+    ]
+   ],
+   "states": [
+    "NC",
+    "VA",
+    "DC",
+    "MD",
+    "DE",
+    "PA",
+    "NJ",
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NC": [
+     "I-95"
+    ],
+    "VA": [
+     "I-95"
+    ],
+    "MD": [
+     "I-95"
+    ],
+    "DE": [
+     "I-95"
+    ],
+    "PA": [
+     "I-95"
+    ],
+    "NJ": [
+     "I-95"
+    ],
+    "NY": [
+     "I-95"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i95_ne": {
+   "kind": "corridor",
+   "name": "I-95 New England rain/flood corridor (NYC - New Haven - Providence - Boston)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -73.93,
+     40.85
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -71.06,
+     42.36
+    ]
+   },
+   "via": [
+    [
+     -73.43,
+     41.1
+    ],
+    [
+     -72.93,
+     41.31
+    ],
+    [
+     -71.41,
+     41.82
+    ]
+   ],
+   "states": [
+    "NY",
+    "CT",
+    "RI",
+    "MA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "I-95"
+    ],
+    "CT": [
+     "I-95"
+    ],
+    "RI": [
+     "I-95"
+    ],
+    "MA": [
+     "I-95"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i81va": {
+   "kind": "corridor",
+   "name": "I-81 Virginia Appalachians (Bristol - Roanoke - Lexington - Staunton - Harrisonburg - Winchester - Hagerstown)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -82.19,
+     36.6
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -77.72,
+     39.64
+    ]
+   },
+   "via": [
+    [
+     -80.05,
+     37.29
+    ],
+    [
+     -79.44,
+     37.78
+    ],
+    [
+     -79.07,
+     38.15
+    ],
+    [
+     -78.87,
+     38.45
+    ],
+    [
+     -78.16,
+     39.19
+    ],
+    [
+     -77.96,
+     39.46
+    ]
+   ],
+   "states": [
+    "VA",
+    "WV",
+    "MD"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "VA": [
+     "I-81"
+    ],
+    "WV": [
+     "I-81"
+    ],
+    "MD": [
+     "I-81"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i81pa_ny": {
+   "kind": "corridor",
+   "name": "I-81 Pennsylvania & New York (Harrisburg - Hazleton - Scranton - Binghamton - Syracuse - Watertown)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -76.88,
+     40.27
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -75.91,
+     43.97
+    ]
+   },
+   "via": [
+    [
+     -75.97,
+     40.96
+    ],
+    [
+     -75.66,
+     41.41
+    ],
+    [
+     -75.91,
+     42.1
+    ],
+    [
+     -76.15,
+     43.05
+    ]
+   ],
+   "states": [
+    "PA",
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "PA": [
+     "I-81"
+    ],
+    "NY": [
+     "I-81"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i64va_wv": {
+   "kind": "corridor",
+   "name": "I-64 (Charleston WV - Lewisburg - Covington - Lexington - Staunton - Afton Mtn - Charlottesville)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -81.63,
+     38.35
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -78.48,
+     38.03
+    ]
+   },
+   "via": [
+    [
+     -80.45,
+     37.8
+    ],
+    [
+     -79.99,
+     37.79
+    ],
+    [
+     -79.44,
+     37.78
+    ],
+    [
+     -79.07,
+     38.15
+    ],
+    [
+     -78.86,
+     38.03
+    ]
+   ],
+   "states": [
+    "WV",
+    "VA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WV": [
+     "I-64"
+    ],
+    "VA": [
+     "I-64"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i77wv_va": {
+   "kind": "corridor",
+   "name": "I-77 (Charleston WV - Beckley - Princeton - East River Mtn - Wytheville - Fancy Gap)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -81.63,
+     38.35
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -80.7,
+     36.67
+    ]
+   },
+   "via": [
+    [
+     -81.19,
+     37.78
+    ],
+    [
+     -81.1,
+     37.37
+    ],
+    [
+     -81.1,
+     37.31
+    ],
+    [
+     -81.08,
+     36.95
+    ]
+   ],
+   "states": [
+    "WV",
+    "VA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "WV": [
+     "I-77"
+    ],
+    "VA": [
+     "I-77"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us33": {
+   "kind": "corridor",
+   "name": "US-33 (Harrisonburg - Shenandoah Mtn - Franklin WV - Seneca Rocks - Elkins)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -78.87,
+     38.45
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -79.85,
+     38.93
+    ]
+   },
+   "via": [
+    [
+     -79.21,
+     38.53
+    ],
+    [
+     -79.33,
+     38.64
+    ],
+    [
+     -79.38,
+     38.83
+    ]
+   ],
+   "states": [
+    "VA",
+    "WV"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "VA": [
+     "US-33"
+    ],
+    "WV": [
+     "US-33"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us220_60va": {
+   "kind": "corridor",
+   "name": "US-60/US-220 Alleghany Highlands (Buena Vista - Lexington - Covington - Hot Springs - Warm Springs - Monterey)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -79.35,
+     37.73
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -79.58,
+     38.41
+    ]
+   },
+   "via": [
+    [
+     -79.44,
+     37.78
+    ],
+    [
+     -79.99,
+     37.79
+    ],
+    [
+     -79.83,
+     38.0
+    ],
+    [
+     -79.79,
+     38.05
+    ]
+   ],
+   "states": [
+    "VA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "VA": [
+     "US-60",
+     "US-220"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i87": {
+   "kind": "corridor",
+   "name": "I-87 Thruway/Northway (Newburgh - Kingston - Albany - Saratoga - Lake George - Schroon Lake - Plattsburgh)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -74.02,
+     41.5
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -73.45,
+     44.7
+    ]
+   },
+   "via": [
+    [
+     -73.99,
+     41.93
+    ],
+    [
+     -73.76,
+     42.65
+    ],
+    [
+     -73.78,
+     43.08
+    ],
+    [
+     -73.71,
+     43.43
+    ],
+    [
+     -73.77,
+     43.84
+    ]
+   ],
+   "states": [
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "I-87"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i88": {
+   "kind": "corridor",
+   "name": "I-88 (Binghamton - Oneonta - Cobleskill/Schoharie - Schenectady)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -75.91,
+     42.1
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -73.94,
+     42.81
+    ]
+   },
+   "via": [
+    [
+     -75.06,
+     42.45
+    ],
+    [
+     -74.49,
+     42.68
+    ]
+   ],
+   "states": [
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "I-88"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ny28catskills": {
+   "kind": "corridor",
+   "name": "NY-28 Catskills (Kingston - Phoenicia - Margaretville - Oneonta)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -73.99,
+     41.93
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -75.06,
+     42.45
+    ]
+   },
+   "via": [
+    [
+     -74.31,
+     42.08
+    ],
+    [
+     -74.65,
+     42.15
+    ]
+   ],
+   "states": [
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "NY-28"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ny23a": {
+   "kind": "corridor",
+   "name": "NY-23A Kaaterskill Clove (Catskill - Palenville - Tannersville - Hunter - Prattsville)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -73.86,
+     42.22
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -74.43,
+     42.32
+    ]
+   },
+   "via": [
+    [
+     -74.02,
+     42.17
+    ],
+    [
+     -74.13,
+     42.2
+    ],
+    [
+     -74.22,
+     42.21
+    ]
+   ],
+   "states": [
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "NY-23A"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "ny28adk": {
+   "kind": "corridor",
+   "name": "NY-28 Southern Adirondacks (Warrensburg - North Creek/Johnsburg - Indian Lake - Blue Mountain Lake - Old Forge)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -73.77,
+     43.5
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -74.97,
+     43.71
+    ]
+   },
+   "via": [
+    [
+     -73.99,
+     43.7
+    ],
+    [
+     -74.27,
+     43.78
+    ],
+    [
+     -74.43,
+     43.87
+    ]
+   ],
+   "states": [
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NY": [
+     "NY-28"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i89": {
+   "kind": "corridor",
+   "name": "I-89 (Concord NH - Lebanon - White River Jct - Montpelier - Waterbury - Burlington - St Albans)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -71.54,
+     43.21
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -73.08,
+     44.81
+    ]
+   },
+   "via": [
+    [
+     -72.25,
+     43.64
+    ],
+    [
+     -72.32,
+     43.65
+    ],
+    [
+     -72.58,
+     44.26
+    ],
+    [
+     -72.75,
+     44.34
+    ],
+    [
+     -73.21,
+     44.48
+    ]
+   ],
+   "states": [
+    "NH",
+    "VT"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NH": [
+     "I-89"
+    ],
+    "VT": [
+     "I-89"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i91": {
+   "kind": "corridor",
+   "name": "I-91 (Hartford - Springfield - Greenfield - Brattleboro - White River Jct - St Johnsbury - Derby)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -72.68,
+     41.76
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -72.1,
+     44.95
+    ]
+   },
+   "via": [
+    [
+     -72.59,
+     42.1
+    ],
+    [
+     -72.6,
+     42.59
+    ],
+    [
+     -72.56,
+     42.85
+    ],
+    [
+     -72.32,
+     43.65
+    ],
+    [
+     -72.02,
+     44.42
+    ]
+   ],
+   "states": [
+    "CT",
+    "MA",
+    "VT"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "CT": [
+     "I-91"
+    ],
+    "MA": [
+     "I-91"
+    ],
+    "VT": [
+     "I-91"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us4vt": {
+   "kind": "corridor",
+   "name": "US-4 Killington/Sherburne Pass (Rutland - Killington - Woodstock - White River Jct)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -72.97,
+     43.61
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -72.32,
+     43.65
+    ]
+   },
+   "via": [
+    [
+     -72.8,
+     43.67
+    ],
+    [
+     -72.52,
+     43.62
+    ]
+   ],
+   "states": [
+    "VT"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "VT": [
+     "US-4"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "vt9": {
+   "kind": "corridor",
+   "name": "VT-9 Molly Stark Trail (Bennington - Woodford - Wilmington - Brattleboro)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -73.2,
+     42.88
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -72.56,
+     42.85
+    ]
+   },
+   "via": [
+    [
+     -73.03,
+     42.88
+    ],
+    [
+     -72.87,
+     42.87
+    ]
+   ],
+   "states": [
+    "VT"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "VT": [
+     "VT-9"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i93nh": {
+   "kind": "corridor",
+   "name": "I-93 Franconia Notch (Concord - Plymouth - Lincoln - Franconia Notch - Littleton)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -71.54,
+     43.21
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -71.77,
+     44.31
+    ]
+   },
+   "via": [
+    [
+     -71.69,
+     43.76
+    ],
+    [
+     -71.67,
+     44.05
+    ],
+    [
+     -71.68,
+     44.14
+    ]
+   ],
+   "states": [
+    "NH"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NH": [
+     "I-93"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i95me": {
+   "kind": "corridor",
+   "name": "I-95 Maine (Portland - Augusta - Bangor)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -70.26,
+     43.66
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -68.77,
+     44.8
+    ]
+   },
+   "via": [
+    [
+     -69.78,
+     44.31
+    ]
+   ],
+   "states": [
+    "ME"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "ME": [
+     "I-95"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i80pa": {
+   "kind": "corridor",
+   "name": "I-80 Pennsylvania (Stroudsburg - Hazleton - Bloomsburg - Milton - Bellefonte - Snow Shoe - Clearfield - DuBois - Sharon)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -75.19,
+     40.99
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -80.52,
+     41.24
+    ]
+   },
+   "via": [
+    [
+     -75.95,
+     41.03
+    ],
+    [
+     -76.45,
+     41.0
+    ],
+    [
+     -76.85,
+     41.01
+    ],
+    [
+     -77.78,
+     40.91
+    ],
+    [
+     -77.95,
+     41.03
+    ],
+    [
+     -78.44,
+     41.03
+    ],
+    [
+     -78.76,
+     41.12
+    ]
+   ],
+   "states": [
+    "PA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "PA": [
+     "I-80"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us15pa": {
+   "kind": "corridor",
+   "name": "US-15 / I-99 (Harrisburg - Williamsport - Mansfield - Corning NY)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -76.88,
+     40.27
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -77.05,
+     42.14
+    ]
+   },
+   "via": [
+    [
+     -77.0,
+     41.24
+    ],
+    [
+     -77.08,
+     41.81
+    ]
+   ],
+   "states": [
+    "PA",
+    "NY"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "PA": [
+     "US-15"
+    ],
+    "NY": [
+     "I-99"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i180pa": {
+   "kind": "corridor",
+   "name": "I-180 (Milton - Williamsport)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -76.85,
+     41.01
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -77.0,
+     41.24
+    ]
+   },
+   "via": [],
+   "states": [
+    "PA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "PA": [
+     "I-180"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i380pa": {
+   "kind": "corridor",
+   "name": "I-380 Poconos (Scranton - Mount Pocono - I-80)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -75.66,
+     41.41
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -75.33,
+     41.06
+    ]
+   },
+   "via": [
+    [
+     -75.36,
+     41.12
+    ]
+   ],
+   "states": [
+    "PA"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "PA": [
+     "I-380"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "i26nc": {
+   "kind": "corridor",
+   "name": "I-26 Sams Gap (Asheville - Mars Hill - Sams Gap - Johnson City TN)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -82.55,
+     35.6
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -82.35,
+     36.31
+    ]
+   },
+   "via": [
+    [
+     -82.55,
+     35.83
+    ],
+    [
+     -82.53,
+     36.03
+    ]
+   ],
+   "states": [
+    "NC",
+    "TN"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "NC": [
+     "I-26"
+    ],
+    "TN": [
+     "I-26"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "us93salmon": {
+   "kind": "corridor",
+   "name": "US-93 (Challis - Salmon - North Fork - Lost Trail Pass)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -114.23,
+     44.5
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -113.95,
+     45.69
+    ]
+   },
+   "via": [
+    [
+     -113.9,
+     45.18
+    ],
+    [
+     -113.99,
+     45.41
+    ]
+   ],
+   "states": [
+    "ID",
+    "MT"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "ID": [
+     "US-93"
+    ],
+    "MT": [
+     "US-93"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "haines_hwy": {
+   "kind": "corridor",
+   "name": "Haines Highway (Haines - Klukwan - Dalton Cache border)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -135.44,
+     59.24
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -136.36,
+     59.45
+    ]
+   },
+   "via": [
+    [
+     -135.89,
+     59.4
+    ]
+   ],
+   "states": [
+    "AK"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "AK": [
+     "AK-7"
+    ]
+   },
+   "color": "#8a8a8a"
+  },
+  "klondike_hwy": {
+   "kind": "corridor",
+   "name": "Klondike Highway (Skagway - White Pass - Fraser BC)",
+   "start": {
+    "label": "start",
+    "lonlat": [
+     -135.31,
+     59.46
+    ]
+   },
+   "end": {
+    "label": "end",
+    "lonlat": [
+     -135.05,
+     59.71
+    ]
+   },
+   "via": [
+    [
+     -135.14,
+     59.62
+    ]
+   ],
+   "states": [
+    "AK"
+   ],
+   "caltrans_districts": [],
+   "chain_control_districts": [],
+   "highways": {
+    "AK": [
+     "AK-98"
+    ]
+   },
+   "color": "#8a8a8a"
+  }
+ },
+ "route_meta": {
+  "i5shasta": {
+   "region": "norcal_shasta_lassen",
+   "priority": 1,
+   "data_today": "full (Caltrans D2 cctv + cc)"
+  },
+  "ca89mccloud": {
+   "region": "norcal_shasta_lassen",
+   "priority": 1,
+   "data_today": "full (D2)"
+  },
+  "ca3": {
+   "region": "norcal_shasta_lassen",
+   "priority": 2,
+   "data_today": "full (D2; cc has 17 SR-3 checkpoints)"
+  },
+  "ca44": {
+   "region": "norcal_shasta_lassen",
+   "priority": 1,
+   "data_today": "full (D2)"
+  },
+  "ca36lassen": {
+   "region": "norcal_shasta_lassen",
+   "priority": 1,
+   "data_today": "full (D2); trip route ca36 already exists, this is the corridor"
+  },
+  "ca32": {
+   "region": "norcal_shasta_lassen",
+   "priority": 2,
+   "data_today": "full (D3 has SR-32 cc checkpoints)"
+  },
+  "ca70corridor": {
+   "region": "norcal_shasta_lassen",
+   "priority": 1,
+   "data_today": "full (D2/D3 cc + lcs closures; rockslide closure should show in lcs/closures)"
+  },
+  "us97ca": {
+   "region": "norcal_shasta_lassen",
+   "priority": 2,
+   "data_today": "full (D2 + TripCheck)"
+  },
+  "ca89": {
+   "region": "sierra_tahoe",
+   "priority": 1,
+   "data_today": "full; NOTE regions.json sierra_tahoe already lists 'ca89' but no such route exists"
+  },
+  "us12white": {
+   "region": "pacific_northwest",
+   "priority": 1,
+   "data_today": "WSDOT keyless pass report covers White Pass + its cams"
+  },
+  "sr410crystal": {
+   "region": "pacific_northwest",
+   "priority": 2,
+   "data_today": "cameras need WSDOT_ACCESS_CODE (keyless mode only has pass-summit cams); NWS ok"
+  },
+  "sr706paradise": {
+   "region": "pacific_northwest",
+   "priority": 2,
+   "data_today": "inside Mt Rainier NP past Nisqually entrance: NPS road status not in WSDOT feeds; NPS webcams could go in config/cameras.json"
+  },
+  "sr542baker": {
+   "region": "pacific_northwest",
+   "priority": 2,
+   "data_today": "needs WSDOT_ACCESS_CODE for statewide cams"
+  },
+  "us20santiam": {
+   "region": "pacific_northwest",
+   "priority": 1,
+   "data_today": "TripCheck keyless (cams, chain restrictions)"
+  },
+  "or22": {
+   "region": "pacific_northwest",
+   "priority": 1,
+   "data_today": "TripCheck"
+  },
+  "or58": {
+   "region": "pacific_northwest",
+   "priority": 1,
+   "data_today": "TripCheck"
+  },
+  "us26hood": {
+   "region": "pacific_northwest",
+   "priority": 1,
+   "data_today": "TripCheck"
+  },
+  "or35": {
+   "region": "pacific_northwest",
+   "priority": 2,
+   "data_today": "TripCheck"
+  },
+  "i95_midatl": {
+   "region": "nor_easter_i95",
+   "priority": 1,
+   "data_today": "NWS flood/wind alerts everywhere; cams PA+NC (ibi keyless), NY (cars511x); MD/DE need small adapters; VA/NJ need keys"
+  },
+  "i95_ne": {
+   "region": "nor_easter_i95",
+   "priority": 1,
+   "data_today": "NWS everywhere; cams CT (ibi keyless) + NY; RI/MA none yet"
+  },
+  "i81va": {
+   "region": "appalachians",
+   "priority": 1,
+   "data_today": "NWS only until VA (SmarterRoads key) / WV / MD adapters"
+  },
+  "i81pa_ny": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "PA ibi keyless; NY cars511x keyless"
+  },
+  "i64va_wv": {
+   "region": "appalachians",
+   "priority": 1,
+   "data_today": "NWS only today"
+  },
+  "i77wv_va": {
+   "region": "appalachians",
+   "priority": 2,
+   "data_today": "NWS only today"
+  },
+  "us33": {
+   "region": "appalachians",
+   "priority": 2,
+   "data_today": "NWS only"
+  },
+  "us220_60va": {
+   "region": "appalachians",
+   "priority": 2,
+   "data_today": "NWS only (Winter Storm Watch active at Lexington point check)"
+  },
+  "i87": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "NY cars511x keyless (2898 cams, winterDriving segments)"
+  },
+  "i88": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "NY cars511x"
+  },
+  "ny28catskills": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NY cars511x"
+  },
+  "ny23a": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NY cars511x; Winter Storm Watch at Tannersville"
+  },
+  "ny28adk": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NY cars511x"
+  },
+  "i89": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "New England 511 ibi keyless (21 VT I-89 cams on first page alone)"
+  },
+  "i91": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "CT + NE511 keyless; MA gap"
+  },
+  "us4vt": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NE511"
+  },
+  "vt9": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NE511"
+  },
+  "i93nh": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "NE511"
+  },
+  "i95me": {
+   "region": "northeast",
+   "priority": 3,
+   "data_today": "NE511 has few ME cams; NWS"
+  },
+  "i80pa": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "PA ibi keyless (1587 cams)"
+  },
+  "us15pa": {
+   "region": "northeast",
+   "priority": 1,
+   "data_today": "PA + NY keyless"
+  },
+  "i180pa": {
+   "region": "northeast",
+   "priority": 3,
+   "data_today": "PA"
+  },
+  "i380pa": {
+   "region": "northeast",
+   "priority": 2,
+   "data_today": "PA"
+  },
+  "i26nc": {
+   "region": "appalachians",
+   "priority": 3,
+   "data_today": "NC ibi keyless (1021 cams); TN none"
+  },
+  "us93salmon": {
+   "region": "northern_rockies",
+   "priority": 2,
+   "data_today": "ID ibi works from Mac, 403 from server; MT atis keyless"
+  },
+  "haines_hwy": {
+   "region": "alaska_se",
+   "priority": 2,
+   "data_today": "AK ibi keyless (169 cams); Yukon side not covered"
+  },
+  "klondike_hwy": {
+   "region": "alaska_se",
+   "priority": 2,
+   "data_today": "AK ibi keyless; BC side not covered (DriveBC open data could add it)"
+  }
+ },
+ "providers": {
+  "_doc": "Proposed providers.json additions. Verified 2026-12-26 from a residential Mac with curl's default UA, one request per endpoint. Not yet verified from the DigitalOcean server: check there before enabling (NV/AZ/ID showed 403 there).",
+  "enable_now_config_only": {
+   "PA": {
+    "type": "ibi",
+    "base": "https://www.511pa.com",
+    "label": "511PA",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "incidents"
+    ],
+    "note": "1587 cameras. No RoadConditions List layer (500)."
+   },
+   "VT": {
+    "type": "ibi",
+    "base": "https://newengland511.org",
+    "label": "New England 511 (VT/NH/ME)",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "incidents"
+    ],
+    "note": "371 cameras across VT/NH/ME (areaId field); enable under one code. Camera state should come from record areaId, not the config key. WinterRoads layer exists but sample record dated 2023 (stale)."
+   },
+   "NC": {
+    "type": "ibi",
+    "base": "https://www.drivenc.gov",
+    "label": "DriveNC",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "conditions",
+     "incidents"
+    ],
+    "note": "1021 cameras; RoadConditions and traffic layers both 200. Use www. host (apex redirects)."
+   },
+   "CT": {
+    "type": "ibi",
+    "base": "https://ctroads.org",
+    "label": "CTroads",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "incidents"
+    ],
+    "note": "347 cameras"
+   },
+   "GA": {
+    "type": "ibi",
+    "base": "https://511ga.org",
+    "label": "511GA",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "incidents"
+    ],
+    "note": "4331 cameras"
+   },
+   "AK": {
+    "type": "ibi",
+    "base": "https://511.alaska.gov",
+    "label": "Alaska 511",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "incidents"
+    ],
+    "note": "169 cameras"
+   },
+   "NY": {
+    "type": "cars511x",
+    "base": "https://api-511x-nysdot.carsprogram.org",
+    "label": "511NY",
+    "needs_key": false,
+    "enabled": true,
+    "supplies": [
+     "cameras",
+     "conditions",
+     "incidents"
+    ],
+    "note": "511ny.org is NO LONGER Iteris (List/GetData returns the SPA HTML). It is Castle Rock 511x like COtrip: cameras/map-features (2898), events/map-features?eventClassifications=winterDriving (522 segments, ~18 MB!), events/map-features (~23 MB). Fix known_ibi_providers.NY. Check payload size/TTL before enabling."
+   }
+  },
+  "needs_adapter_keyless": {
+   "MD": {
+    "cameras": "https://chartexp1.sha.maryland.gov/CHARTExportClientService/getCameraMapDataJSON.do",
+    "events": "https://chartexp1.sha.maryland.gov/CHARTExportClientService/getEventMapDataJSON.do",
+    "format": "JSON {data:[...]}",
+    "verified": "200"
+   },
+   "DE": {
+    "cameras": "https://tmc.deldot.gov/json/videocamera.json",
+    "advisories": "https://tmc.deldot.gov/json/advisory.json",
+    "format": "JSON",
+    "verified": "200, 381 cameras"
+   },
+   "WV": {
+    "cameras": "https://www.wv511.org/wsvc/gmap.asmx/buildCamerasJSONjs",
+    "format": "JavaScript with embedded camera_data JSON (132 cams, mostly I-64/I-77/I-79/I-81); still images appear unavailable (stream-only)",
+    "verified": "200"
+   }
+  },
+  "needs_key": {
+   "AZ": {
+    "api": "https://www.az511.com/api/v2/get/cameras?key=",
+    "signup": "https://www.az511.com/my511/register then https://www.az511.com/developers/doc",
+    "limit": "10 calls / 60 s"
+   },
+   "ID": {
+    "api": "https://511.idaho.gov/api/v2/get/cameras?key=",
+    "signup": "https://511.idaho.gov/my511/register then https://511.idaho.gov/developers/doc",
+    "limit": "10 calls / 60 s"
+   },
+   "NV": {
+    "api": "https://www.nvroads.com/api/v2/get/cameras?key=",
+    "signup": "https://www.nvroads.com/developers/doc",
+    "limit": "10 calls / 60 s",
+    "status": "BLOCKED: page says 'APIs currently under review by NDOT. Requests for Developer Keys are not currently being approved.' Contact NDOT."
+   },
+   "VA": {
+    "api": "VDOT SmarterRoads data feeds (CCTV, incidents, road conditions)",
+    "signup": "https://smarterroads.vdot.virginia.gov/",
+    "note": "511.vdot.virginia.gov is a new Angular SPA; no public keyless feed found"
+   },
+   "NJ": {
+    "note": "511nj.org: List/GetData 403 and its /api/client endpoints 401 even from the Mac. Data via TRANSCOM / NJDOT data feed agreement; contact NJDOT."
+   },
+   "WA": {
+    "env": "WSDOT_ACCESS_CODE",
+    "signup": "https://wsdot.wa.gov/traffic/api/",
+    "note": "adds statewide cams for SR-410 / SR-542 / SR-706 approaches"
+   }
+  },
+  "not_resolved": {
+   "TN": "smartway.tn.gov is an SPA; no feed verified",
+   "MA": "mass511.com is a Castle Rock app (older CARS); feed not identified",
+   "RI": "dot.ri.gov camera pages are HTML only",
+   "ME": "only via New England 511 (few cameras)",
+   "DC": "DDOT not researched"
+  }
+ },
+ "regions_fixes": {
+  "sierra_tahoe": "routes 'ca89' did not exist (proposed above)",
+  "pacific_northwest": "replace 'i90_snoqualmie'->'i90wa', 'us2_stevens'->'us2wa'; add us12white, us20santiam, or22, or58, us26hood",
+  "northern_rockies": "'i90mt' does not exist in routes.json; add us93salmon",
+  "northeast": "routes: i87, i88, i81pa_ny, i80pa, us15pa, i89, i91, ny23a, ny28catskills, ny28adk, us4vt, vt9, i93nh; covered -> 'partial' once PA/NE511/NY enabled",
+  "appalachians": "routes: i81va, i64va_wv, i77wv_va, us33, us220_60va, i26nc; stays covered:false until VA/WV adapters (NC partial)",
+  "new: nor_easter_i95": "i95_midatl, i95_ne (rain/flood/wind; NWS-led)",
+  "new: norcal_shasta_lassen": "i5shasta, ca89mccloud, ca3, ca44, ca36lassen, ca32, ca70corridor, us97ca",
+  "new: alaska_se": "haines_hwy, klondike_hwy"
+ }
+}

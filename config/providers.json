@@ -1,0 +1,801 @@
+{
+ "_doc": "Provider key (normally a state code) -> data provider. 'type' picks an adapter in tools/providers/ (ibi = Iteris 511 keyless List/GetData, retired: robots.txt disallows /list/getdata on every Iteris site, so no ibi entry may be enabled and lib.ibi_list refuses to fetch; ibi_api = Iteris 511 developer API with a key; caltrans; wsdot; tripcheck; cars511x = Castle Rock 511x; atis = Iteris ATIS CDN; wydot; nmroads = WZDx; chart = Maryland CHART; deldot = Delaware; vdot = Virginia stub; carsapi = Castle Rock CARS next-gen camera list; arcgis = official open-data ArcGIS camera layer, with 'fields' naming its attributes and optional 'where'; ohgo = Ohio OHGO API with a free key). Fields: type, base (feed root), label, states (every state the entry serves; New England 511 serves VT/NH/ME under the VT key), needs_key (false | true | 'optional'), key_env (env var holding the key), key_status (approved | pending | not_requested: where the key request stands, shown by /api/coverage when the key is missing), signup, enabled (false = skip), blocked_from_server (true = upstream refuses this server: skipped quietly, catalog cameras kept), supplies (layers to use: cameras, conditions, chain_controls, incidents), limits {calls_per_min, daily_cap: own budget per provider, enforced before real upstream requests by the ibi_api/cars511x/carsapi/arcgis/chart/deldot adapters and read by the usage ledger; events_ttl_s: how long one event download is reused; catalog_every_h: minimum hours between camera-list pulls}, note, terms (the source's terms/disclaimer page), added (date). Nothing here is polled just because it is configured: conditions are built when a route is checked, camera lists at most every catalog_every_h. See docs/PROVIDERS.md.",
+ "providers": {
+  "UT": {
+   "type": "ibi_api",
+   "base": "https://www.udottraffic.utah.gov",
+   "label": "UDOT",
+   "states": [
+    "UT"
+   ],
+   "needs_key": true,
+   "key_env": "UT511_KEY",
+   "key_status": "approved",
+   "signup": "https://www.udottraffic.utah.gov/my511/register then https://www.udottraffic.utah.gov/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras daily, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API (/api/v2/get/<layer>?key=). The keyless /list/getdata path is disallowed by robots.txt and is never requested; without UT511_KEY this provider is skipped (needs_key) and existing catalog cameras are kept. Camera images still load from /map/Cctv/<id> (not disallowed). Road conditions (RoadConditions layer) and roadside weather stations came from keyless/map paths and are not requested any more; the keyed roadconditions layer is unverified.",
+   "terms": "https://www.udottraffic.utah.gov/developers/doc",
+   "migrated": "2026-12-26"
+  },
+  "NV": {
+   "type": "ibi_api",
+   "base": "https://www.nvroads.com",
+   "label": "NDOT",
+   "states": [
+    "NV"
+   ],
+   "needs_key": true,
+   "key_env": "NV511_KEY",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 10,
+    "daily_cap": 5000,
+    "note": "Keyless List/GetData returns 403 to the production server. Developer keys (10 calls/60 s) are not being issued: https://www.nvroads.com/developers/doc says requests are under review by NDOT."
+   },
+   "note": "Official NDOT developer API (keyed). Verified reachable from the droplet (returns 'Invalid Key' without one); only the website's map/List endpoints are WAF-blocked for datacenter IPs. Skipped until NV511_KEY is set.",
+   "signup": "https://www.nvroads.com/developers/doc",
+   "key_status": "pending"
+  },
+  "CA": {
+   "type": "caltrans",
+   "label": "Caltrans CWWP2",
+   "states": [
+    "CA"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "chain_controls",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 40,
+    "daily_cap": 5000,
+    "note": "No published limit; 12 district files per layer."
+   }
+  },
+  "ID": {
+   "type": "ibi_api",
+   "base": "https://511.idaho.gov",
+   "label": "Idaho 511",
+   "states": [
+    "ID"
+   ],
+   "needs_key": true,
+   "key_env": "ID511_KEY",
+   "signup": "https://511.idaho.gov/my511/register then https://511.idaho.gov/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "upstream": "10 calls / 60 s per key (documented)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras hourly, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API. The keyless List/GetData path returns 403 to the production server, so without ID511_KEY this provider is skipped (existing catalog cameras are kept). Developer API verified reachable from the droplet (Dec 27).",
+   "key_status": "approved"
+  },
+  "AZ": {
+   "type": "ibi_api",
+   "base": "https://www.az511.com",
+   "label": "AZ 511",
+   "states": [
+    "AZ"
+   ],
+   "needs_key": true,
+   "key_env": "AZ511_KEY",
+   "signup": "https://www.az511.com/my511/register then https://www.az511.com/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "upstream": "10 calls / 60 s per key (documented)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras hourly, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API. The keyless List/GetData path returns 403 to the production server, so without AZ511_KEY this provider is skipped (existing catalog cameras are kept). Developer API verified reachable from the droplet (Dec 27).",
+   "key_status": "not_requested"
+  },
+  "WA": {
+   "type": "wsdot",
+   "base": "https://wsdot.com/travel/real-time/service/api",
+   "api": "https://wsdot.wa.gov/Traffic/api",
+   "label": "WSDOT",
+   "states": [
+    "WA"
+   ],
+   "needs_key": "optional",
+   "key_env": "WSDOT_ACCESS_CODE",
+   "signup": "https://wsdot.wa.gov/traffic/api/",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "chain_controls"
+   ],
+   "limits": {
+    "calls_per_min": 30,
+    "daily_cap": 5000,
+    "note": "No published limit (keyless site files); the documented API asks for reasonable use."
+   },
+   "note": "Keyless: mountain passes (conditions + restrictions) and pass cameras placed at the summit. With WSDOT_ACCESS_CODE: every statewide camera with exact coordinates and the documented pass API."
+  },
+  "OR": {
+   "type": "tripcheck",
+   "base": "https://www.tripcheck.com",
+   "label": "ODOT TripCheck",
+   "states": [
+    "OR"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "chain_controls",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 30,
+    "daily_cap": 5000,
+    "note": "Public TripCheck map data files; no published limit."
+   },
+   "note": "Public TripCheck map data files. The keyed TripCheck API (TRIPCHECK_KEY, https://apiportal.odot.state.or.us/) is not needed."
+  },
+  "CO": {
+   "type": "cars511x",
+   "base": "https://api-511x-co.carsprogram.org",
+   "label": "COtrip",
+   "states": [
+    "CO"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "chain_controls",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 30,
+    "daily_cap": 5000,
+    "note": "No published limit."
+   }
+  },
+  "MT": {
+   "type": "atis",
+   "base": "https://mt.cdn.iteris-atis.com",
+   "label": "Montana 511",
+   "states": [
+    "MT"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "chain_controls",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 30,
+    "daily_cap": 5000,
+    "note": "Public CDN files."
+   },
+   "note": "Road-condition colours are map tiles only, so no condition rows."
+  },
+  "WY": {
+   "type": "wydot",
+   "base": "https://www.wyoroad.info",
+   "label": "WYDOT",
+   "states": [
+    "WY"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "conditions"
+   ],
+   "limits": {
+    "calls_per_min": 10,
+    "daily_cap": 5000,
+    "note": "HTML route reports, one per highway."
+   },
+   "note": "Route reports by highway (routes.json highways.WY like [\"I80\"]). No cameras: WYDOT map feeds are obfuscated and camera pages have no coordinates."
+  },
+  "NM": {
+   "type": "nmroads",
+   "base": "https://nmroads.com",
+   "label": "NMRoads",
+   "states": [
+    "NM"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 30,
+    "daily_cap": 5000,
+    "note": "No published limit."
+   }
+  },
+  "NY": {
+   "type": "cars511x",
+   "base": "https://api-511x-nysdot.carsprogram.org",
+   "label": "511NY",
+   "states": [
+    "NY"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 400,
+    "events_ttl_s": 900,
+    "catalog_every_h": 24,
+    "note": "Event payloads are 18-23 MB: each download is reused for 15 min and only fetched while a NY route is being checked."
+   },
+   "note": "511ny.org moved from Iteris to Castle Rock 511x (same platform as COtrip). ~2900 cameras, winterDriving road-condition segments, road closures. No chain laws in NY."
+  },
+  "PA": {
+   "type": "ibi",
+   "base": "https://www.511pa.com",
+   "label": "511PA",
+   "states": [
+    "PA"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": false,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 20,
+    "daily_cap": 5000,
+    "catalog_every_h": 24
+   },
+   "note": "robots.txt disallows /list/getdata; no public developer API. Was the keyless ibi (List/GetData) source; ~1590 cameras. The RoadConditions List layer returns 500, so conditions are not requested.",
+   "status": "disabled",
+   "disabled_reason": "robots.txt disallows /list/getdata; no public developer API",
+   "disabled": "2026-12-26"
+  },
+  "VT": {
+   "type": "ibi",
+   "base": "https://newengland511.org",
+   "label": "New England 511",
+   "states": [
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": false,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 20,
+    "daily_cap": 5000,
+    "catalog_every_h": 24
+   },
+   "note": "robots.txt disallows /list/getdata; no public developer API. Was the keyless ibi (List/GetData) source; One site for VT, NH and ME (~370 cameras); each camera's state comes from its areaId. The WinterRoads layer exists but its records are stale (2023), so it is not used.",
+   "status": "disabled",
+   "disabled_reason": "robots.txt disallows /list/getdata; no public developer API",
+   "disabled": "2026-12-26"
+  },
+  "NC": {
+   "type": "ibi_api",
+   "base": "https://www.drivenc.gov",
+   "label": "DriveNC",
+   "states": [
+    "NC"
+   ],
+   "needs_key": true,
+   "key_env": "NC511_KEY",
+   "key_status": "approved",
+   "signup": "https://www.drivenc.gov/my511/register then https://www.drivenc.gov/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras daily, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API (/api/v2/get/<layer>?key=). The keyless /list/getdata path is disallowed by robots.txt and is never requested; without NC511_KEY this provider is skipped (needs_key) and existing catalog cameras are kept. Camera images still load from /map/Cctv/<id> (not disallowed). Road conditions came from the keyless RoadConditions layer and are not requested any more.",
+   "terms": "https://www.drivenc.gov/developers/doc",
+   "migrated": "2026-12-26"
+  },
+  "CT": {
+   "type": "ibi_api",
+   "base": "https://ctroads.org",
+   "label": "CTroads",
+   "states": [
+    "CT"
+   ],
+   "needs_key": true,
+   "key_env": "CT511_KEY",
+   "key_status": "approved",
+   "signup": "https://ctroads.org/my511/register then https://ctroads.org/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras daily, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API (/api/v2/get/<layer>?key=). The keyless /list/getdata path is disallowed by robots.txt and is never requested; without CT511_KEY this provider is skipped (needs_key) and existing catalog cameras are kept. Camera images still load from /map/Cctv/<id> (not disallowed).",
+   "terms": "https://ctroads.org/developers/doc",
+   "migrated": "2026-12-26"
+  },
+  "GA": {
+   "type": "ibi_api",
+   "base": "https://511ga.org",
+   "label": "511GA",
+   "states": [
+    "GA"
+   ],
+   "needs_key": true,
+   "key_env": "GA511_KEY",
+   "key_status": "pending",
+   "signup": "https://511ga.org/my511/register then https://511ga.org/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras daily, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API (/api/v2/get/<layer>?key=). The keyless /list/getdata path is disallowed by robots.txt and is never requested; without GA511_KEY this provider is skipped (needs_key) and existing catalog cameras are kept. Camera images still load from /map/Cctv/<id> (not disallowed). Key requested, not yet issued.",
+   "terms": "https://511ga.org/developers/doc",
+   "migrated": "2026-12-26"
+  },
+  "AK": {
+   "type": "ibi_api",
+   "base": "https://511.alaska.gov",
+   "label": "Alaska 511",
+   "states": [
+    "AK"
+   ],
+   "needs_key": true,
+   "key_env": "AK511_KEY",
+   "key_status": "approved",
+   "signup": "https://511.alaska.gov/my511/register then https://511.alaska.gov/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Enforced below the documented 10/min. One call per layer (no paging): cameras daily, events every 5 min while a route here is warm."
+   },
+   "note": "Keyed Iteris developer API (/api/v2/get/<layer>?key=). The keyless /list/getdata path is disallowed by robots.txt and is never requested; without AK511_KEY this provider is skipped (needs_key) and existing catalog cameras are kept. Camera images still load from /map/Cctv/<id> (not disallowed). Covers the US side of the Haines and Klondike highways.",
+   "terms": "https://511.alaska.gov/developers/doc",
+   "migrated": "2026-12-26"
+  },
+  "MD": {
+   "type": "chart",
+   "base": "https://chartexp1.sha.maryland.gov",
+   "label": "MDOT SHA CHART",
+   "states": [
+    "MD"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 10,
+    "daily_cap": 5000,
+    "events_ttl_s": 300
+   },
+   "note": "Incidents and closures. CHART cameras are video streams without stills, so none are catalogued."
+  },
+  "DE": {
+   "type": "deldot",
+   "base": "https://tmc.deldot.gov",
+   "label": "DelDOT",
+   "states": [
+    "DE"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 10,
+    "daily_cap": 5000,
+    "events_ttl_s": 300
+   },
+   "note": "Advisories (incidents, closures, construction). DelDOT cameras are HLS streams without stills, so none are catalogued."
+  },
+  "VA": {
+   "type": "vdot",
+   "base": "https://smarterroads.vdot.virginia.gov",
+   "label": "VDOT SmarterRoads",
+   "states": [
+    "VA"
+   ],
+   "needs_key": true,
+   "key_env": "VDOT_SMARTERROADS_KEY",
+   "signup": "https://smarterroads.vdot.virginia.gov/",
+   "enabled": true,
+   "supplies": [],
+   "limits": {
+    "calls_per_min": 6,
+    "daily_cap": 1000,
+    "note": "Set from the portal's terms once the account is approved."
+   },
+   "note": "Adapter is a stub (tools/providers/vdot.py) until the account is approved and the feed formats are checked. VA routes get NWS alerts and weather only."
+  },
+  "MN": {
+   "type": "cars511x",
+   "base": "https://api-511x-mn.carsprogram.org",
+   "label": "511MN",
+   "states": [
+    "MN"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "conditions",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 400,
+    "events_ttl_s": 900,
+    "catalog_every_h": 24,
+    "note": "No published limit. Camera list ~1.2 MB (1,548 sites, ~1,970 stills), winterDriving ~4 MB: reused 15 min and only fetched while an MN route is being checked."
+   },
+   "terms": "https://www.dot.state.mn.us/information/disclaimer.html",
+   "added": "2026-12-26"
+  },
+  "KS": {
+   "type": "carsapi",
+   "base": "https://kstg.carsprogram.org",
+   "label": "KanDrive",
+   "states": [
+    "KS"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "No published limit. One ~330 KB request returns every camera (610 stills)."
+   },
+   "terms": "https://www.kandrive.gov/help/tou.html",
+   "added": "2026-12-26"
+  },
+  "IN": {
+   "type": "carsapi",
+   "base": "https://intg.carsprogram.org",
+   "label": "Indiana 511",
+   "states": [
+    "IN"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "No published limit. One ~500 KB request returns every camera (789 snapshot stills)."
+   },
+   "terms": "https://511in.org/help/tou.html",
+   "added": "2026-12-26"
+  },
+  "NE": {
+   "type": "carsapi",
+   "base": "https://netg.carsprogram.org",
+   "label": "Nebraska 511",
+   "states": [
+    "NE"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "No published limit. One ~260 KB request returns every camera (356 sites, 1,110 views). NDOT: camera images are for transportation purposes."
+   },
+   "terms": "https://dot.nebraska.gov/policies-and-disclaimers/",
+   "added": "2026-12-26"
+  },
+  "IA": {
+   "type": "arcgis",
+   "base": "https://services.arcgis.com/8lRhdTsQyJpO52F1/arcgis/rest/services/Traffic_Cameras_View/FeatureServer/0",
+   "label": "Iowa DOT open data",
+   "states": [
+    "IA"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "supplies": [
+    "cameras"
+   ],
+   "fields": {
+    "id": "@url",
+    "name": "Desc_",
+    "road": "Route",
+    "url": "ImageURL"
+   },
+   "order": "FID",
+   "page": 1000,
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "Official CC0 'Traffic Cameras' layer on the Iowa DOT data portal (1,236 stills): 2 paged queries per pull."
+   },
+   "terms": "https://www.arcgis.com/home/item.html?id=c4063f200a7b4da5826e2ac86c677cf5",
+   "added": "2026-12-26"
+  },
+  "WI": {
+   "type": "ibi_api",
+   "base": "https://511wi.gov",
+   "label": "511WI",
+   "states": [
+    "WI"
+   ],
+   "needs_key": true,
+   "key_env": "WI511_KEY",
+   "signup": "https://511wi.gov/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Keyless List/GetData is disallowed by 511wi.gov/robots.txt, so only the documented keyed API is used."
+   },
+   "terms": "https://511wi.gov/developers/doc",
+   "added": "2026-12-26",
+   "key_status": "approved"
+  },
+  "LA": {
+   "type": "ibi_api",
+   "base": "https://www.511la.org",
+   "label": "511LA",
+   "states": [
+    "LA"
+   ],
+   "needs_key": true,
+   "key_env": "LA511_KEY",
+   "signup": "https://www.511la.org/developers/doc",
+   "enabled": true,
+   "supplies": [
+    "cameras",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 8,
+    "daily_cap": 1500,
+    "events_ttl_s": 300,
+    "catalog_every_h": 24,
+    "upstream": "10 calls / 60 s per key (Iteris developer API)",
+    "note": "Keyless List/GetData is disallowed by robots.txt, so only the documented keyed API is used."
+   },
+   "terms": "https://www.511la.org/about/disclaimer",
+   "added": "2026-12-26",
+   "key_status": "not_requested"
+  },
+  "SD": {
+   "type": "atis",
+   "base": "https://sd.cdn.iteris-atis.com",
+   "label": "SD511",
+   "states": [
+    "SD"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": false,
+   "supplies": [
+    "cameras",
+    "chain_controls",
+    "incidents"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 200,
+    "catalog_every_h": 24
+   },
+   "terms": "https://www.sd511.org/",
+   "added": "2026-12-26",
+   "note": "Disabled: on 2026-12-26 the CDN's icons.rwis/icons.cameras files were truncated mid-JSON (S3 objects cut at 4 KB boundaries) and icons.events returned 403. ops/camera_discovery.py re-tests it weekly; enable when the files parse.",
+   "recheck": true
+  },
+  "IL": {
+   "type": "arcgis",
+   "label": "IDOT open data (Lake County PASSAGE cameras)",
+   "states": [
+    "IL"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "base": "https://services2.arcgis.com/aIrBD8yn1TDTEXoz/arcgis/rest/services/TrafficCamerasTM_Public/FeatureServer/0",
+   "where": "SnapShot LIKE 'https://www.lakecountypassage.com/%'",
+   "fields": {
+    "id": "@url",
+    "name": "CameraLocation",
+    "url": "SnapShot"
+   },
+   "order": "OBJECTID",
+   "page": 1000,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "IDOT's public camera layer (CC BY-SA 2.0, credit IDOT), 2 paged queries per pull. Only the 1,581 Lake County PASSAGE snapshots: the 2,272 IDOT images on cctv.travelmidwest.com are excluded because that host's robots.txt is Disallow: /."
+   },
+   "terms": "https://www.arcgis.com/home/item.html?id=8a885da23dfb46caaa1827ad920fb5b1",
+   "added": "2026-12-26"
+  },
+  "TX": {
+   "type": "arcgis",
+   "label": "City of Austin traffic cameras",
+   "states": [
+    "TX"
+   ],
+   "needs_key": false,
+   "key_env": null,
+   "enabled": true,
+   "base": "https://services.arcgis.com/0L95CJ0VTaxqcmED/ArcGIS/rest/services/TRANSPORTATION_traffic_cameras/FeatureServer/0",
+   "where": "CAMERA_STATUS='TURNED_ON'",
+   "fields": {
+    "id": "CAMERA_ID",
+    "name": "LOCATION_NAME",
+    "road": "PRIMARY_ST",
+    "url": "SCREENSHOT_ADDRESS"
+   },
+   "order": "CAMERA_ID",
+   "page": 1000,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 50,
+    "catalog_every_h": 24,
+    "note": "City of Austin Transportation open-data layer (826 cameras turned on), one query per pull. City intersection cameras only: TxDOT publishes no statewide still-image feed."
+   },
+   "terms": "https://www.arcgis.com/home/item.html?id=52f2b5e51b9a4b5e918b0be5646f27b2",
+   "added": "2026-12-26"
+  },
+  "OH": {
+   "type": "ohgo",
+   "base": "https://publicapi.ohgo.com",
+   "label": "OHGO",
+   "states": [
+    "OH"
+   ],
+   "needs_key": true,
+   "key_env": "OHGO_KEY",
+   "signup": "https://publicapi.ohgo.com/docs/registration",
+   "enabled": true,
+   "supplies": [
+    "cameras"
+   ],
+   "limits": {
+    "calls_per_min": 4,
+    "daily_cap": 100,
+    "catalog_every_h": 24,
+    "upstream": "key on every request; documented example limit 25 req/s"
+   },
+   "terms": "https://publicapi.ohgo.com/docs/terms-of-use",
+   "added": "2026-12-26"
+  }
+ },
+ "known_ibi_providers": {
+  "_doc": "Iteris 511 sites verified to serve /List/GetData/Cameras without a key (2026-12-03, New England 2026-12-26). Enable one by copying it into providers as {\"type\": \"ibi\", \"base\": <url>, \"label\": ...} or with MCP add_provider(state, 'ibi', base). VT/NH/ME share one New England 511 site (371 cameras); enabling it under one code avoids duplicate cameras. NY is not Iteris any more (511ny.org is Castle Rock 511x: providers.NY, type cars511x). NJ (511nj.org) refuses List/GetData (403) without a data agreement. Robots (checked 2026-12-26): every Iteris 511 site checked (UT, PA, New England, NC, CT, GA, AK, WI, LA) disallows /list/getdata/ in robots.txt; new Iteris states go through the keyed ibi_api type instead (WI, LA).",
+  "GA": "https://511ga.org",
+  "PA": "https://www.511pa.com",
+  "WI": "https://511wi.gov",
+  "LA": "https://www.511la.org",
+  "CT": "https://ctroads.org",
+  "AK": "https://511.alaska.gov",
+  "VT": "https://newengland511.org",
+  "NH": "https://newengland511.org",
+  "ME": "https://newengland511.org"
+ }
+}

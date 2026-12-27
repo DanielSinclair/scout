@@ -1,0 +1,14 @@
+[Unit]
+Description=route-watch outside watchdog: Slack (RW_SLACK_WEBHOOK) when the collector heartbeat is stale or /health fails
+[Service]
+Type=oneshot
+User=routewatch
+WorkingDirectory=/opt/route-watch/app
+EnvironmentFile=/etc/route-watch.env
+ExecStart=/usr/local/bin/uv run -q --frozen --script /opt/route-watch/app/service/collector.py --check-heartbeat
+SuccessExitStatus=1
+TimeoutStartSec=120
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/route-watch /opt/route-watch
+PrivateTmp=true

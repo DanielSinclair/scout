@@ -1,0 +1,258 @@
+{
+ "features": [
+  {
+   "geometry": {
+    "coordinates": [
+     -104.37,
+     47.426
+    ],
+    "type": "Point"
+   },
+   "id": "302007",
+   "properties": {
+    "area": "",
+    "atmos": [
+     {
+      "air_temperature": {
+       "units": "Deg F",
+       "value": 27
+      },
+      "dewpoint_temperature": {
+       "units": "Deg F",
+       "value": 15
+      },
+      "observation_time": {
+       "units": "Unixtime",
+       "value": 1798341331
+      },
+      "precip_accumulated": {
+       "units": "Inches",
+       "value": 0.0
+      },
+      "precip_intensity": {
+       "units": "Text",
+       "value": "No Precipitation"
+      },
+      "precip_rate": {
+       "units": "Inches per Hour",
+       "value": 0.0
+      },
+      "precip_type": {
+       "units": "Text",
+       "value": "No Precipitation"
+      },
+      "relative_humidity": {
+       "units": "Percent",
+       "value": 59
+      },
+      "wind_direction": {
+       "units": "Compass Degree",
+       "value": "SW"
+      },
+      "wind_gust": {
+       "units": "Miles per Hour",
+       "value": 6
+      },
+      "wind_speed": {
+       "units": "Miles per Hour",
+       "value": 4
+      }
+     }
+    ],
+    "cameras": [
+     {
+      "description": "North Elev 2015",
+      "id": "302070-00-01",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/302070-00-01.jpg",
+      "message": null,
+      "name": "Savage - North Elev 2015",
+      "updateTime": 1798341307
+     },
+     {
+      "description": "East Elev 2015",
+      "id": "302071-00-02",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/302071-00-02.jpg",
+      "message": null,
+      "name": "Savage - East Elev 2015",
+      "updateTime": 1798340404
+     },
+     {
+      "description": "Roadway Elev 2015",
+      "id": "302072-00-03",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/302072-00-03.jpg",
+      "message": null,
+      "name": "Savage - Roadway Elev 2015",
+      "updateTime": 1798341307
+     },
+     {
+      "description": "South Elev 2015",
+      "id": "302073-00-04",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/302073-00-04.jpg",
+      "message": null,
+      "name": "Savage - South Elev 2015",
+      "updateTime": 1798341307
+     }
+    ],
+    "description": "MT-16 MP 29.5",
+    "id": "302007",
+    "message": null,
+    "mrm": 29.5,
+    "name": "Savage",
+    "route": "MT-16",
+    "surface": [
+     {
+      "direction": null,
+      "elevation": {
+       "units": "Feet",
+       "value": 2015
+      },
+      "index": null,
+      "lane": null,
+      "observation_time": {
+       "units": "Unixtime",
+       "value": 1798341331
+      },
+      "surface_condition": {
+       "units": "Text",
+       "value": null
+      },
+      "surface_temperature": {
+       "units": "Deg F",
+       "value": null
+      },
+      "type": null
+     }
+    ]
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     -106.563,
+     48.422
+    ],
+    "type": "Point"
+   },
+   "id": "269010",
+   "properties": {
+    "area": "",
+    "atmos": [
+     {
+      "air_temperature": {
+       "units": "Deg F",
+       "value": 32
+      },
+      "dewpoint_temperature": {
+       "units": "Deg F",
+       "value": 16
+      },
+      "observation_time": {
+       "units": "Unixtime",
+       "value": 1798341334
+      },
+      "precip_accumulated": {
+       "units": "Inches",
+       "value": 0.0
+      },
+      "precip_intensity": {
+       "units": "Text",
+       "value": "No Precipitation"
+      },
+      "precip_rate": {
+       "units": "Inches per Hour",
+       "value": 0.0
+      },
+      "precip_type": {
+       "units": "Text",
+       "value": "No Precipitation"
+      },
+      "relative_humidity": {
+       "units": "Percent",
+       "value": 51
+      },
+      "wind_direction": {
+       "units": "Compass Degree",
+       "value": "S/SE"
+      },
+      "wind_gust": {
+       "units": "Miles per Hour",
+       "value": 19
+      },
+      "wind_speed": {
+       "units": "Miles per Hour",
+       "value": 12
+      }
+     }
+    ],
+    "cameras": [
+     {
+      "description": "South Elev 2750",
+      "id": "269100-00-01",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/269100-00-01.jpg",
+      "message": null,
+      "name": "St. Marie - South Elev 2750",
+      "updateTime": 1798341312
+     },
+     {
+      "description": "Horizon Elev 2750",
+      "id": "269101-00-02",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/269101-00-02.jpg",
+      "message": null,
+      "name": "St. Marie - Horizon Elev 2750",
+      "updateTime": 1798341312
+     },
+     {
+      "description": "Roadway Elev 2570",
+      "id": "269102-00-03",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/269102-00-03.jpg",
+      "message": null,
+      "name": "St. Marie - Roadway Elev 2570",
+      "updateTime": 1798340406
+     },
+     {
+      "description": "North Elev 2750",
+      "id": "269103-00-04",
+      "image": "https://mt.cdn.iteris-atis.com/rwis_images/269103-00-04.jpg",
+      "message": null,
+      "name": "St. Marie - North Elev 2750",
+      "updateTime": 1798341312
+     }
+    ],
+    "description": "MT-24 MP 18.0",
+    "id": "269010",
+    "message": null,
+    "mrm": 18.0,
+    "name": "St. Marie",
+    "route": "MT-24",
+    "surface": [
+     {
+      "direction": null,
+      "elevation": {
+       "units": "Feet",
+       "value": 2750
+      },
+      "index": null,
+      "lane": null,
+      "observation_time": {
+       "units": "Unixtime",
+       "value": 1798341334
+      },
+      "surface_condition": {
+       "units": "Text",
+       "value": null
+      },
+      "surface_temperature": {
+       "units": "Deg F",
+       "value": 25
+      },
+      "type": null
+     }
+    ]
+   },
+   "type": "Feature"
+  }
+ ],
+ "processed_time": 1798341362,
+ "type": "FeatureCollection"
+}

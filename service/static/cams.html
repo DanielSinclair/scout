@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Live road cameras · Scout</title>
+<meta name="description" content="Live road cameras along your drive, in route order, with official chain-control status. From Scout.">
+<meta name="theme-color" content="#181b1e">
+<!-- One static file served by the droplet and the Worker at /cams. Everything comes from /cams.json (same query
+     string). Images are always the camera's native resolution (never resized; thumbnails are the same image scaled by
+     CSS, each box takes the frame's own aspect ratio). Bandwidth: thumbnails load only when scrolled into view; images are only swapped when the camera has a new frame (frame URLs are immutable, so the browser cache
+     does the rest); the feed is polled every 60 s with If-None-Match (304 when nothing changed), never while the tab
+     is hidden, and not after 10 minutes without interaction (45 in the car). -->
+<style>
+  /* Keep this standalone camera viewer in sync with service/landing.html. */
+  /* Shared tokens and status palette: same names and values as service/region.html, docs.css and landing.html */
+  :root { color-scheme:dark; --base:#181b1e; --surface:#22272a; --line:#383f43; --ink:#f1f3f3; --muted:#b5bfc3;
+          --tint:#213634; --accent:#8ad2c3; --on-accent:#142726;
+          --chain-r1:#ffd27a; --chain-r2:#ffa94d; --chain-r3:#ff7a3d; --closed:#ff6b6b; --clear:#8ad2c3;
+          --warn:#ffce86; --warn-bg:#382e20; --unknown:#6b7280;
+          --thumb-w:160px; --thumb-h:90px; --fs:16px; --tap:44px; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--base); color:var(--ink);
+               font:var(--fs)/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  /* drive view: header / bar / main fill exactly one screen; the stage takes whatever is left */
+  body { height:100vh; height:100dvh; display:grid; grid-template-rows:auto auto minmax(0,1fr); overflow:hidden; }
+  .gridview body { height:auto; min-height:100vh; overflow:visible; }
+  [hidden] { display:none !important; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  a { color:inherit; }
+  header { display:flex; align-items:center; gap:.75em; padding:.5em .9em; border-bottom:1px solid var(--line); }
+  .brand { display:flex; align-items:center; gap:.45rem; min-height:var(--tap); color:var(--ink); text-decoration:none;
+           font-size:1.45em; font-weight:720; letter-spacing:-.05em; flex:none }
+  .brand svg { width:1.2em; height:1.2em; color:var(--accent) }
+  header nav { display:flex; align-items:center; gap:1.2em; }
+  header nav a:not(.btn) { color:var(--ink); text-decoration:none; font-weight:550; min-height:var(--tap); display:inline-flex; align-items:center }
+  @media (hover:hover) { header nav a:not(.btn):hover, footer a:hover { color:var(--accent); text-decoration:underline } }
+  footer a { color:inherit; min-height:var(--tap); display:inline-flex; align-items:center }
+  :focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+  header { justify-content:flex-start; gap:3rem; min-height:4.4rem; padding:.5rem var(--gutter,1rem); }
+  header .brand { font-size:2.05rem; font-weight:800; letter-spacing:-.028em; gap:.26em; }
+  header nav { gap:2rem; font-size:1rem; }
+  header nav a:not(.btn) { font-weight:500 !important; }
+  .bar { display:flex; align-items:center; gap:.75em; padding:.35em .9em; border-bottom:1px solid var(--line); }
+  .bar h1 { font-size:1.05em; color:var(--muted); margin:0; font-weight:600; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .floating { position:fixed; left:50%; bottom:1rem; transform:translateX(-50%); z-index:5; background:#000c; color:var(--ink); border:1px solid #ffffff40; border-radius:999px; padding:.5em 1.1em; font:inherit; cursor:pointer; min-height:44px; }
+  .car .floating { min-height:56px; }
+  .stage { touch-action:pan-y; }
+  .stage.dragging img { transition:none; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; min-width:var(--tap); min-height:var(--tap); padding:0 1.1em;
+         background:var(--surface); border:1px solid var(--line); border-radius:3rem; font-weight:550; color:var(--ink); font:inherit;
+         text-decoration:none; cursor:pointer; }
+  .btn:focus-visible, .thumb:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+  main { display:grid; grid-template-rows:minmax(0,1fr) auto auto; min-height:0; }
+  .gridview main { display:block; }
+  .stage { position:relative; min-height:120px; display:flex; align-items:center; justify-content:center; background:var(--base); overflow:hidden; }
+  /* No letterbox bars: the picture keeps its own aspect ratio on the page background, and a low-res frame is drawn at
+     most 2x its native size instead of being blown up into a blurry screen-filling box. */
+  .stage img { width:100%; height:100%; max-width:calc(var(--nw, 99999) * 2px); max-height:calc(var(--nh, 99999) * 2px);
+               object-fit:contain; display:block; transition:opacity .2s; }
+  .stage.loading img { opacity:.6; }
+  .stage .msg { position:absolute; inset:auto 0 0 0; padding:.5em; text-align:center; background:rgba(0,0,0,.65); color:var(--ink); }
+  .stage .msg:empty { display:none; }
+  .stage .pause { position:absolute; inset:0; margin:auto; width:fit-content; height:fit-content; min-height:56px; padding:0 1.2em; font-size:1.1em; }
+  .stage .nav { position:absolute; top:50%; transform:translateY(-50%); background:var(--surface); padding:0; width:1.9em; height:1.9em; min-height:var(--tap); font-size:1.6em; line-height:1; box-shadow:0 2px 10px rgba(0,0,0,.45); }
+  .stage .prev { left:.4em; } .stage .next { right:.4em; }
+  .empty { padding:2em 1em; text-align:center; color:var(--muted); max-width:40em; margin:auto; }
+  .empty .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:.7em; margin-top:1.2em; }
+  .empty .primary { background:var(--accent); color:var(--on-accent); border-color:var(--accent); }
+  /* camera offline (newest poll is an offline card / blank) and images older than 2 h (muted) */
+  .stage.offline img { display:none; }
+  .stage .off, .thumb .off { display:grid; place-items:center; text-align:center; color:var(--muted); font-weight:600; }
+  .stage .off { position:absolute; inset:0; padding:1em; font-size:1.3em; }
+  .thumb .off { position:absolute; inset:0; font-size:.8em; background:var(--base); }
+  .stage.old img, .thumb.old img { opacity:.45; filter:grayscale(.6); }
+  .thumb .age { position:absolute; top:4px; right:4px; padding:0 .4em; border-radius:1em; background:rgba(24,27,30,.85); color:var(--ink); font-size:.72em; line-height:1.5; }
+  .thumb.old .age, .thumb.old .capage, .info .old { color:var(--warn); }
+  .thumb.near .img { border-style:dashed; } .thumb.near img { opacity:.8; }  /* nearby street camera: secondary */
+  .info { display:flex; flex-wrap:wrap; align-items:center; gap:.4em .9em; padding:.6em .9em; border-top:1px solid var(--line); }
+  .info .name { font-weight:600; font-size:1.1em; }
+  .info .meta, .info .wx { color:var(--muted); }
+  .badge { display:inline-flex; align-items:center; gap:.45em; padding:.25em .65em; border-radius:999px; background:var(--surface);
+           border:1px solid var(--line); font-weight:600; }
+  .dot { width:.75em; height:.75em; border-radius:50%; background:var(--unknown); flex:none; }
+  [data-s="CLOSED"] .dot, [data-s="HT"] .dot { background:var(--closed); }
+  [data-s="R-3"] .dot { background:var(--chain-r3); } [data-s="R-2"] .dot { background:var(--chain-r2); }
+  [data-s="R-1"] .dot { background:var(--chain-r1); } [data-s="none"] .dot { background:var(--clear); }
+  .strip { display:flex; gap:.5em; overflow-x:auto; overscroll-behavior-x:contain; padding:.6em .9em calc(.6em + env(safe-area-inset-bottom));
+           border-top:1px solid var(--line); background:var(--surface); scroll-snap-type:x proximity; }
+  .thumb { flex:none; width:calc((var(--thumb-h) - 6px) * var(--ar, 1.7778) + 6px); border:0; padding:0; background:none; color:var(--ink); text-align:left; cursor:pointer;
+           scroll-snap-align:center; font:inherit; display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start;
+           align-self:start; text-decoration:none; }
+  .thumb .img { display:block; position:relative; width:100%; height:var(--thumb-h); border-radius:8px; overflow:hidden; background:#000;
+                border:3px solid var(--line); }
+  .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+  .thumb .bar { position:absolute; left:0; right:0; bottom:0; height:6px; background:var(--unknown); }
+  .thumb[data-s="CLOSED"] .bar, .thumb[data-s="HT"] .bar { background:var(--closed); }
+  .thumb[data-s="R-3"] .bar { background:var(--chain-r3); } .thumb[data-s="R-2"] .bar { background:var(--chain-r2); }
+  .thumb[data-s="R-1"] .bar { background:var(--chain-r1); } .thumb[data-s="none"] .bar { background:var(--clear); }
+  .thumb[aria-current="true"] .img { border-color:var(--accent); }
+  .thumb .cap { display:block; font-size:.8em; color:var(--muted); margin-top:.25em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .thumb[aria-current="true"] .cap { color:var(--ink); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:.8em; padding:.9em; }
+  .grid .thumb, .grid .thumb .img { width:100%; }
+  .grid .thumb .img { height:auto; aspect-ratio:var(--ar, 16/9); }
+  .grid .thumb .cap { font-size:.9em; white-space:normal; }
+  footer { display:flex; flex-wrap:wrap; gap:.4em 1em; padding:.4em .9em; color:var(--muted); font-size:.85em; border-top:1px solid var(--line); }
+  footer button { background:none; border:0; color:inherit; text-decoration:underline; font:inherit; cursor:pointer; padding:0; min-height:44px; }
+  .car footer button { min-height:56px }
+  /* Tesla / in-car browser: bigger text and targets, image fills the space above the strip */
+  .car { --fs:22px; --thumb-w:200px; --thumb-h:112px; --tap:56px; }
+  .car header { min-height:3.6rem; padding:0 .9em; }
+  /* car floor: no text under 22px */
+  .car .thumb .cap, .car .grid .thumb .cap, .car footer, .car .info .note, .car .thumb .age, .car .thumb .off { font-size:22px; }
+  .car .grid { grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr)); }
+  .car .info { padding:.35em .9em; gap:.25em .9em; }
+  .car .strip { padding-top:.4em; padding-bottom:.4em; }
+  .info .note { color:var(--muted); font-size:.85em; }
+  .old { color:var(--chain-r2); }
+  @media (prefers-reduced-motion: reduce) { .strip { scroll-behavior:auto; } }
+  @media (max-width:600px) { :root { --thumb-w:128px; --thumb-h:72px; } .stage .nav { display:none; } header h1 { display:none; } }
+  /* tall portrait screens: size the image to its 16:9 frame instead of letterboxing a tall black box */
+  @media (max-aspect-ratio:4/5) { body { display:block; height:auto; overflow:visible; } .stage { aspect-ratio:16/9; min-height:0; } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M27 7 21 21 9 29l6-14z" fill="var(--on-accent)"/><circle cx="18" cy="18" r="2.5" fill="currentColor"/></svg>Scout</a>
+  <nav aria-label="Main">
+    <a href="/map">Live map</a>
+    <a href="/routes">Routes</a>
+    <a href="/sources">Sources</a>
+  </nav>
+</header>
+<div class="bar">
+  <h1 id="title">Live road cameras</h1>
+  <a class="btn" id="viewToggle" href="#">Grid</a>
+</div>
+<main id="main"><p class="empty">Loading cameras…</p></main>
+<p id="live" class="sr-only" aria-live="polite"></p>
+<p class="sr-only"><span id="status"></span> <span id="asof"></span></p>
+<button id="resume" class="floating" hidden>Paused to save data · tap to refresh</button>
+<script>
+(() => {
+  "use strict";
+  const qs = new URLSearchParams(location.search);
+  const ua = navigator.userAgent;
+  const car = /Tesla|QtCarBrowser/i.test(ua) || qs.get("car") === "1";
+  if (car) document.documentElement.classList.add("car");
+  const grid = qs.get("view") === "grid";
+  if (grid) document.documentElement.classList.add("gridview");
+  const feedQs = new URLSearchParams(qs);
+  ["cam", "view", "car"].forEach((k) => feedQs.delete(k));
+  const FEED = "/cams.json?" + feedQs.toString();
+  // a driver who is only watching never touches the screen: pause much later in the car
+  const IDLE_MS = (car ? 45 : 10) * 60 * 1000;
+  const OLD_S = 15 * 60;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const conn = navigator.connection;
+  const slow = () => !!conn && (conn.saveData || /(^|-)2g|3g/.test(conn.effectiveType || ""));
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let data = null, sel = 0, etag = "", timer = 0, lastInput = Date.now(), paused = false, inflight = false;
+  let lastOk = 0, offline = false, pfT = 0, io = null;
+
+  const toggle = $("viewToggle");
+  const other = new URLSearchParams(qs);
+  if (grid) { other.delete("view"); toggle.textContent = "Drive view"; } else { other.set("view", "grid"); }
+  toggle.href = "/cams?" + other.toString();
+
+  function age(ts) {
+    if (!ts) return "no recent image";
+    const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60));
+    return m < 1 ? "just now" : m < 90 ? m + " min ago" : m < 2880 ? (m / 60).toFixed(m < 600 ? 1 : 0) + " h ago" : Math.floor(m / 1440) + " days ago";
+  }
+  const isOld = (ts) => !ts || Date.now() / 1000 - ts > OLD_S;
+  // older than 2 h: muted, "Last image 3 days ago"; offline: newest poll was an offline card / blank
+  const MUTE_S = 2 * 3600;
+  const isStale = (c) => !c.frame_ts || Date.now() / 1000 - c.frame_ts > MUTE_S;
+  const ageText = (c) => (c.offline || isStale(c) ? "Last image " : "") + age(c.frame_ts);
+  // Short, clean names for the strip: the name minus a leading road the header already shows ("I-80 at Kingvale" -> "Kingvale")
+  function shortName(c) {
+    const n = String(c.name || "").replace(/_/g, " ").trim();
+    const road = String(c.road || "").trim();
+    if (road && n.toLowerCase().startsWith(road.toLowerCase() + " ")) {
+      const rest = n.slice(road.length).trim().replace(/^(at|@|-|–|:)\s+/i, "").replace(/^(hwy|highway|route|sr)[ -]?\d+[a-z]?\s+(at|@)\s+/i, "").trim();
+      if (rest.length > 2) return rest[0].toUpperCase() + rest.slice(1);
+    }
+    return n;
+  }
+  // "US-50 'Loneliest Road' + Echo Summit (Sacramento - ...)" -> "US-50 'Loneliest Road'": never the raw configured route name
+  const shortTitle = (t) => String(t || "").split(/ \(| \+ | — |, /)[0].trim();
+  function official(c) { return (c.nearest_official_status || "").replace(/^OFFICIAL:\s*/, "Official: "); }
+  function wx(w) {
+    if (!w) return "";
+    const bits = [w.now || "no precipitation now"];
+    if (w.temp_f != null) bits.push(w.temp_f + "°F");
+    if (w.snow_next_12h_in) bits.push(w.snow_next_12h_in + "″ snow next 12 h");
+    if (w.max_gust_next_12h_mph >= 30) bits.push("gusts " + w.max_gust_next_12h_mph + " mph");
+    return bits.join(", ");
+  }
+  // Each image box takes its frame's real aspect ratio (4:3 analog cams, 16:9 HD) once the picture has loaded.
+  document.addEventListener("load", (e) => {
+    const img = e.target;
+    if (img.tagName !== "IMG" || !img.naturalWidth) return;
+    const th = img.closest(".thumb");
+    if (th) th.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(4));
+    if (img.id === "big") { img.style.setProperty("--nw", img.naturalWidth); img.style.setProperty("--nh", img.naturalHeight); }
+  }, true);
+  function mainSrc(c) {
+    if (!c.latest_frame_url) return "";
+    return c.latest_frame_url; // always native resolution
+  }
+  function observer() {
+    if (io) io.disconnect();
+    if (!("IntersectionObserver" in window)) { io = null; return; }
+    io = new IntersectionObserver((es) => {
+      for (const e of es) if (e.isIntersecting) { const img = e.target; img.src = img.dataset.src; io.unobserve(img); }
+    }, grid ? { rootMargin: "600px 0px" } : { root: $("strip"), rootMargin: "0px 400px" });
+  }
+  function lazy(img, src) {
+    if (img.dataset.src === src) return;
+    img.dataset.src = src;
+    if (io && !img.getAttribute("src")) io.observe(img); else img.src = src; // shown once already: swap now (frame changed)
+  }
+
+  function camUrl(c) { const p = new URLSearchParams(qs); p.delete("view"); p.set("cam", c.id); return "/cams?" + p; }
+  function thumbHtml(c, i) {
+    const near = c.on_route === false;  // a town street camera near the route, not on its highway: shown as secondary
+    const cap = (c.mile != null ? "mi " + Math.round(c.mile) + " · " : "") + (near ? "Nearby street · " : "") + shortName(c);
+    const label = `${near ? "Nearby street camera, " : ""}${c.name}${c.mile != null ? ", mile " + Math.round(c.mile) : ""}, ${c.offline ? "camera offline, " : ""}${ageText(c).toLowerCase()}, ${official(c)}`;
+    const tag = grid ? `a href="${esc(camUrl(c))}"` : `button type="button" tabindex="-1"`;
+    const cls = "thumb" + (c.offline || isStale(c) ? " old" : "") + (near ? " near" : "");
+    const pre = c.offline || isStale(c) ? "Last image " : "";
+    // offline: one label ("Offline · last image 81 min ago") instead of two overlapping ones; in the car the age moves
+    // into the caption so no badge covers the small picture
+    const ageSpan = (k) => `<span class="${k}" data-age="${c.frame_ts || ""}" data-prefix="${pre}">${esc(ageText(c))}</span>`;
+    const badge = c.offline ? `<span class="off" data-age="${c.frame_ts || ""}" data-prefix="Offline · last image ">Offline · last image ${esc(age(c.frame_ts))}</span>`
+      : car ? "" : ageSpan("age");
+    return `<${tag} class="${cls}" data-i="${i}" data-s="${esc(c.status)}" aria-label="${esc(label)}">
+      <span class="img"><img alt="" width="320" height="180" decoding="async">${badge}<span class="bar"></span></span>
+      <span class="cap">${car && !c.offline ? ageSpan("capage") + " · " : ""}${esc(cap)}${grid ? `<br>${esc(official(c))}` : ""}</span></${grid ? "a" : "button"}>`;
+  }
+  function emptyText() {
+    const name = shortTitle(data.title);
+    if (data.speakable && /^I don't know/.test(data.speakable)) return data.speakable;
+    if (data.speakable && /not covered/.test(data.speakable)) return `${name || "This road"} is not covered by Scout yet. Check weather.gov and the state 511 site.`;
+    if (data.speakable && /just starting/.test(data.speakable)) return `Scout is just starting to collect conditions${name ? " for " + name : ""}; check again in a few minutes. Until then, check the state 511 site and weather.gov.`;
+    return `No usable live camera images${name ? " on " + name : " here"} right now (night, storm or a feed outage). Official chain controls and closures still apply: check your state 511 site.`;
+  }
+  function emptyHtml() {
+    const reg = qs.get("region");
+    const mapQ = ["route", "pass", "region"].map((k) => qs.get(k) ? k + "=" + encodeURIComponent(qs.get(k)) : "").filter(Boolean)[0];
+    return `<div class="empty"><p>${esc(emptyText())}</p><p class="actions">
+      <a class="btn primary" href="/map${mapQ ? "?" + mapQ : ""}">Open map</a>
+      <a class="btn" href="${reg ? "/r/" + encodeURIComponent(reg) : "/routes"}">${reg ? "Region page" : "All routes"}</a></p></div>`;
+  }
+
+  function render() {
+    const main = $("main");
+    document.title = (data.title ? data.title + " · " : "") + "Live road cameras · Scout";
+    $("title").textContent = data.title || "Live road cameras";
+    if (!data.cameras.length) { main.innerHTML = emptyHtml(); return; }
+    if (grid) {
+      main.innerHTML = `<div class="grid">${data.cameras.map(thumbHtml).join("")}</div>`;
+      observer();
+      main.querySelectorAll(".thumb").forEach((b) => {
+        const c = data.cameras[+b.dataset.i];
+        if (c.latest_frame_url) lazy(b.querySelector("img"), c.latest_frame_url);
+      });
+      return;
+    }
+    main.innerHTML = `
+      <div class="stage" id="stage"><img id="big" alt="" decoding="async">
+        <button class="btn nav prev" id="prev" aria-label="Previous camera">‹</button>
+        <button class="btn nav next" id="next" aria-label="Next camera (ahead)">›</button>
+        <div class="msg" id="msg"></div>
+        <button class="btn pause" id="pause" hidden>Paused to save data · tap to refresh</button></div>
+      <div class="info" id="info"></div>
+      <nav class="strip" id="strip" aria-label="Cameras in route order${data.direction ? ", " + esc(data.direction) : ""}">${data.cameras.map(thumbHtml).join("")}</nav>`;
+    $("prev").onclick = () => select(sel - 1);
+    $("next").onclick = () => select(sel + 1);
+    $("pause").onclick = wake;
+    observer();
+    $("strip").querySelectorAll(".thumb").forEach((b) => {
+      const c = data.cameras[+b.dataset.i];
+      if (c.thumb_url) lazy(b.querySelector("img"), c.thumb_url);
+      b.onclick = () => select(+b.dataset.i);
+    });
+    swipe($("stage"));
+    select(sel, { first: true });
+    showPaused();
+  }
+
+  /** Big image: show the (cached) thumbnail at once, dimmed, then the sharp frame; never another camera's picture. */
+  function setBig(c) {
+    const big = $("big"), stage = $("stage");
+    const src = mainSrc(c);
+    stage.classList.toggle("old", !c.offline && isStale(c));
+    stage.classList.toggle("offline", !!c.offline);
+    const off = stage.querySelector(".off");
+    if (c.offline) {
+      if (off) off.textContent = "Camera offline · " + ageText(c).toLowerCase(); else stage.insertAdjacentHTML("afterbegin", `<div class="off">Camera offline · ${esc(ageText(c).toLowerCase())}</div>`);
+    } else if (off) off.remove();
+    if (big.dataset.src === src) return;
+    big.dataset.src = src;
+    big.alt = `${c.name}, ${ageText(c).toLowerCase()}`;
+    stage.classList.remove("noimg");
+    if (!src) { big.removeAttribute("src"); stage.classList.remove("loading"); msg("No recent image from this camera."); return; }
+    msg("");
+    stage.classList.add("loading");
+    if (c.thumb_url) big.src = c.thumb_url; else big.removeAttribute("src");
+    const full = new Image();
+    full.decoding = "async";
+    full.onload = () => { if (big.dataset.src === src) { big.src = src; stage.classList.remove("loading"); prefetch(); } };
+    full.onerror = () => { if (big.dataset.src === src) { stage.classList.remove("loading"); msg("This camera's image could not be loaded."); } };
+    full.src = src;
+  }
+  function msg(t) { const m = $("msg"); if (m) m.textContent = t || (offline ? offlineText() : ""); }
+  function offlineText() { return "Offline · showing the last images" + (lastOk ? " (checked " + age(lastOk / 1000) + ")" : ""); }
+  /** Warm only the camera ahead, after a short dwell, never on slow / Save-Data connections or hidden tabs. */
+  function prefetch() {
+    clearTimeout(pfT);
+    if (slow()) return;
+    pfT = setTimeout(() => { if (document.hidden) return; const n = data.cameras[sel + 1]; if (n && n.latest_frame_url) new Image().src = mainSrc(n); }, 1500);
+  }
+  function info(c) {
+    $("info").innerHTML = `<span class="name">${esc(c.name)}</span>
+      <span class="meta">${c.on_route === false ? "Nearby street camera · " : ""}${esc(c.route_label)}${c.mile != null ? " · mi " + Math.round(c.mile) : ""} · <span data-age="${c.frame_ts || ""}" data-prefix="${c.offline || isStale(c) ? "Last image " : ""}" class="${isOld(c.frame_ts) ? "old" : ""}">${esc(ageText(c))}</span>${c.offline ? " · camera offline" : c.usable ? "" : " · image may be stale"}</span>
+      <span class="badge" data-s="${esc(c.status)}"><span class="dot"></span>${esc(official(c))}</span>
+      ${c.weather ? `<span class="wx">${esc((c.weather.name ? c.weather.name + ": " : "") + wx(c.weather))}</span>` : ""}
+      ${car ? `<span class="note">Official controls override images.</span>` : ""}`;
+  }
+
+  function select(i, opts = {}) {
+    if (!data || !data.cameras.length) return;
+    const prev = sel;
+    sel = Math.max(0, Math.min(data.cameras.length - 1, i));
+    const c = data.cameras[sel];
+    setBig(c);
+    info(c);
+    const strip = $("strip");
+    strip.querySelectorAll(".thumb").forEach((b) => { const on = +b.dataset.i === sel; b.setAttribute("aria-current", String(on)); b.tabIndex = on ? 0 : -1; });
+    const cur = strip.querySelector(`.thumb[data-i="${sel}"]`);
+    if (cur && opts.scroll !== false) cur.scrollIntoView({ inline: "center", block: "nearest", behavior: opts.first || reduce ? "auto" : "smooth" });
+    if (cur && strip.contains(document.activeElement)) cur.focus({ preventScroll: true });
+    if (opts.first || prev !== sel) {
+      const p = new URLSearchParams(location.search); p.set("cam", c.id);
+      history.replaceState(null, "", "?" + p.toString());
+      if (!opts.first) $("live").textContent = `Camera ${sel + 1} of ${data.cameras.length}, ${c.name}, ${official(c)}`;
+    }
+  }
+
+  function swipe(el) {
+    // Touch screens (Tesla browser, phones) and mouse drags: the picture follows the finger, then flips.
+    let x0 = null, y0 = 0, id = null;
+    const img = () => el.querySelector("img");
+    el.addEventListener("pointerdown", (e) => {
+      if (e.button > 0) return;
+      x0 = e.clientX; y0 = e.clientY; id = e.pointerId; el.classList.add("dragging");
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (x0 == null || e.pointerId !== id) return;
+      const dx = e.clientX - x0;
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { const i = img(); if (i) i.style.transform = `translateX(${dx}px)`; }
+    });
+    const end = (e) => {
+      if (x0 == null || e.pointerId !== id) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null; el.classList.remove("dragging");
+      const i = img(); if (i) i.style.transform = "";
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) select(sel + (dx < 0 ? 1 : -1));
+    };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  }
+  addEventListener("keydown", (e) => {
+    if (grid || e.altKey || e.metaKey || e.ctrlKey || !data) return;
+    const k = { ArrowRight: sel + 1, ArrowLeft: sel - 1, Home: 0, End: data.cameras.length - 1 }[e.key];
+    if (k != null) { select(k); e.preventDefault(); }
+  });
+
+  /** Apply a new feed: keep the selected camera; swap only images whose frame changed; don't move the strip. */
+  function apply(next) {
+    const keepId = data && data.cameras[sel] ? data.cameras[sel].id : qs.get("cam");
+    const sameList = data && data.cameras.length === next.cameras.length && data.cameras.every((c, i) => c.id === next.cameras[i].id && !!c.offline === !!next.cameras[i].offline);
+    const old = data;
+    data = next;
+    const idx = data.cameras.findIndex((c) => c.id === keepId);
+    sel = idx >= 0 ? idx : (old ? Math.min(sel, data.cameras.length - 1) : data.selected || 0);
+    if (!sameList || !data.cameras.length) { render(); }
+    else {
+      document.querySelectorAll(".thumb").forEach((b) => {
+        const i = +b.dataset.i, c = data.cameras[i], o = old.cameras[i];
+        b.dataset.s = c.status;
+        if (c.latest_frame_url !== o.latest_frame_url && c.latest_frame_url) lazy(b.querySelector("img"), grid ? c.latest_frame_url : c.thumb_url);
+      });
+      if (!grid) { setBig(data.cameras[sel]); info(data.cameras[sel]); }
+    }
+  }
+  function stamp() {
+    $("asof").textContent = lastOk ? "Checked " + age(lastOk / 1000) + (data && data.data_as_of ? " · data as of " + new Date(data.data_as_of).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "") : "";
+    if (!grid && $("msg") && !$("msg").textContent.startsWith("No recent") && !$("msg").textContent.startsWith("This camera")) msg("");
+  }
+  function showPaused() { const b = $("pause"); if (b) b.hidden = !paused; $("resume").hidden = !paused || !!b; }
+
+  async function poll() {
+    clearTimeout(timer);
+    if (document.hidden || inflight) return;
+    if (Date.now() - lastInput > IDLE_MS) { paused = true; showPaused(); return; }
+    inflight = true;
+    try {
+      const r = await fetch(FEED, { cache: "no-cache", headers: etag ? { "If-None-Match": etag } : {} });
+      if (r.status === 200) { etag = r.headers.get("ETag") || ""; const j = await r.json(); lastOk = Date.now(); offline = false; apply(j); }
+      else if (r.status === 304) { lastOk = Date.now(); offline = false; }
+      else { offline = true; if (!data) $("main").innerHTML = '<p class="empty">Scout could not load cameras right now. Check your state 511 site.</p>'; }
+    } catch (e) {
+      offline = true;
+      if (!data) $("main").innerHTML = '<p class="empty">No connection. Cameras will load when you are back online.</p>';
+    } finally {
+      inflight = false;
+    }
+    stamp();
+    timer = setTimeout(poll, ((data && data.refresh_s) || 60) * 1000);
+  }
+  function wake() {
+    lastInput = Date.now();
+    if (paused && !document.hidden) { paused = false; showPaused(); poll(); }
+  }
+  ["pointerdown", "keydown", "touchstart", "wheel"].forEach((t) => addEventListener(t, wake, { passive: true }));
+  $("resume").onclick = wake;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { clearTimeout(timer); return; }
+    wake();             // coming back to the tab counts as activity
+    if (!paused) poll();
+  });
+  setInterval(() => {
+    if (document.hidden) return;
+    document.querySelectorAll("[data-age]").forEach((el) => { el.textContent = (el.dataset.prefix || "") + age(+el.dataset.age); el.classList.toggle("old", isOld(+el.dataset.age)); });
+    stamp();
+  }, 30000);
+  poll();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+[Unit]
+Description=route-watch weekly camera-source check (catalog diffs, dead providers, newly set keys; Slack summary)
+# Disabled by default: deploy.sh installs this unit but does not enable it. Enable with
+#   systemctl enable --now route-watch-discovery.timer
+# See docs/CAMERA_SOURCES.md. Reads catalogs only within each provider's declared limits (at most one budgeted call per
+# newly keyed or "recheck" provider per run; the catalog diff itself makes no upstream requests).
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+User=routewatch
+WorkingDirectory=/opt/route-watch/app
+EnvironmentFile=/etc/route-watch.env
+ExecStart=/usr/local/bin/uv run -q --script /opt/route-watch/app/ops/camera_discovery.py
+TimeoutStartSec=600
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/route-watch /opt/route-watch
+PrivateTmp=true

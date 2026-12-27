@@ -1,0 +1,174 @@
+[
+ {
+  "mountainPass": {
+   "mountainPassId": 1,
+   "mountainPassName": "Blewett Pass US 97",
+   "elevation": 4102,
+   "elevationUnit": "Feet",
+   "weatherZone": "WA523 ",
+   "latitude": 47.335298205,
+   "longitude": -120.581068216,
+   "stateRouteId": "097",
+   "srmp": 163.87,
+   "startMP": 158.87,
+   "endMP": 168.87,
+   "friendlyName": "blewett",
+   "defaultCameraId": 1138,
+   "cameras": [
+    1138
+   ]
+  },
+  "condition": {
+   "mountainPassId": 1,
+   "temperature": 26.0,
+   "temperatureUnit": "Fahrenheit",
+   "weather": "Overcast",
+   "roadCondition": "Bare and wet with areas of compact snow, frost, and ice ",
+   "displayDate": "2026-12-27T02:57:43.793Z",
+   "travelAdvisoryFlag": true,
+   "restrictionOne": {
+    "travelDirectionName": "Northbound",
+    "publicPage": "Traction Tires Advised, Oversize Vehicles Prohibited."
+   },
+   "restrictionTwo": {
+    "travelDirectionName": "Southbound",
+    "publicPage": "Traction Tires Advised, Oversize Vehicles Prohibited."
+   }
+  }
+ },
+ {
+  "mountainPass": {
+   "mountainPassId": 3,
+   "mountainPassName": "Chinook Pass SR 410",
+   "elevation": 5430,
+   "elevationUnit": "Feet",
+   "weatherZone": "WA522 ",
+   "latitude": 46.8717,
+   "longitude": -121.515483,
+   "stateRouteId": "410",
+   "srmp": 69.0,
+   "startMP": 57.0,
+   "endMP": 74.5,
+   "friendlyName": "chinook",
+   "defaultCameraId": 0,
+   "cameras": []
+  },
+  "condition": {
+   "mountainPassId": 3,
+   "temperature": null,
+   "temperatureUnit": "Fahrenheit",
+   "weather": "",
+   "roadCondition": "SR 410 Chinook Pass is closed for the season due to adverse conditions and avalanche risk. Eastbound closure is at milepost 57, Crystal Mountain Boulevard, 12 miles west of the summit. Westbound closure is at milepost 74.5, Morse Creek, 5 miles east of the summit.",
+   "displayDate": "2026-12-11T07:40:52.78Z",
+   "travelAdvisoryFlag": true,
+   "restrictionOne": {
+    "travelDirectionName": "Eastbound",
+    "publicPage": "Closed for the season"
+   },
+   "restrictionTwo": {
+    "travelDirectionName": "Westbound",
+    "publicPage": "Closed for the season"
+   }
+  }
+ },
+ {
+  "mountainPass": {
+   "mountainPassId": 10,
+   "mountainPassName": "Stevens Pass US 2",
+   "elevation": 4061,
+   "elevationUnit": "Feet",
+   "weatherZone": "WA568 ",
+   "latitude": 47.745,
+   "longitude": -121.093333,
+   "stateRouteId": "002",
+   "srmp": 64.57,
+   "startMP": 59.57,
+   "endMP": 69.57,
+   "friendlyName": "stevens",
+   "defaultCameraId": 8062,
+   "cameras": [
+    9145,
+    9437,
+    8063,
+    8062,
+    9304,
+    9718,
+    9719,
+    8083
+   ]
+  },
+  "condition": {
+   "mountainPassId": 10,
+   "temperature": 29.0,
+   "temperatureUnit": "Fahrenheit",
+   "weather": "Snowing.",
+   "roadCondition": "Compact snow, slush, and ice.",
+   "displayDate": "2026-12-26T22:05:10.2Z",
+   "travelAdvisoryFlag": true,
+   "restrictionOne": {
+    "travelDirectionName": "Eastbound",
+    "publicPage": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited."
+   },
+   "restrictionTwo": {
+    "travelDirectionName": "Westbound",
+    "publicPage": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited."
+   }
+  }
+ },
+ {
+  "mountainPass": {
+   "mountainPassId": 11,
+   "mountainPassName": "Snoqualmie Pass I-90",
+   "elevation": 3022,
+   "elevationUnit": "Feet",
+   "weatherZone": "WA522 ",
+   "latitude": 47.41,
+   "longitude": -121.405833,
+   "stateRouteId": "090",
+   "srmp": 52.34,
+   "startMP": 34.0,
+   "endMP": 136.0,
+   "friendlyName": "snoqualmie",
+   "defaultCameraId": 1100,
+   "cameras": [
+    1099,
+    1100,
+    1102,
+    1103,
+    1104,
+    1105,
+    8093,
+    8094,
+    8205,
+    9028,
+    9029,
+    9427,
+    9428,
+    9430,
+    9433,
+    9434,
+    9914,
+    9916,
+    9918,
+    9920
+   ]
+  },
+  "condition": {
+   "mountainPassId": 11,
+   "temperature": 32.0,
+   "temperatureUnit": "Fahrenheit",
+   "weather": "Heavy snow",
+   "roadCondition": "Snow and slush on roadway",
+   "displayDate": "2026-12-27T03:18:44.51Z",
+   "travelAdvisoryFlag": true,
+   "restrictionOne": {
+    "travelDirectionName": "Eastbound",
+    "publicPage": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited."
+   },
+   "restrictionTwo": {
+    "travelDirectionName": "Westbound",
+    "publicPage": "Chains required on all vehicles except all wheel drive, Oversize Vehicles Prohibited."
+   }
+  }
+ }
+]

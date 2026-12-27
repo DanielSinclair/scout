@@ -1,0 +1,770 @@
+{
+ "about": "route-watch changelog. One entry per change, UTC. 'resolves' lists request ids marked resolved automatically. Newest last; the MCP changelog tool shows newest first.",
+ "entries": [
+  {
+   "id": "c001",
+   "ts": "2026-12-04T01:21:29Z",
+   "kind": "feature",
+   "title": "route-watch: generic winter route planner, camera monitor, remote MCP service",
+   "details": "",
+   "ref": "70d0ede2e6"
+  },
+  {
+   "id": "c002",
+   "ts": "2026-12-04T01:26:00Z",
+   "kind": "docs",
+   "title": "docs: plan, costs, auth",
+   "details": "watch_route count honors every_mi",
+   "ref": "74880711c9"
+  },
+  {
+   "id": "c003",
+   "ts": "2026-12-04T01:37:47Z",
+   "kind": "feature",
+   "title": "Concurrent collector jobs with deadlines",
+   "details": "MCP allowed hosts; ETA hazard timeline + best departure; change alerts (ntfy optional); ID/AZ providers; more tests",
+   "ref": "86a669bcf8"
+  },
+  {
+   "id": "c004",
+   "ts": "2026-12-04T01:39:00Z",
+   "kind": "feature",
+   "title": "machine_health: ignore idle markers",
+   "details": "test",
+   "ref": "8091f977a1"
+  },
+  {
+   "id": "c005",
+   "ts": "2026-12-04T01:40:47Z",
+   "kind": "feature",
+   "title": "camera_snapshot: live raw image grab via MCP",
+   "details": "shared record_frame; OSM basemap; favicon",
+   "ref": "9715359cb8"
+  },
+  {
+   "id": "c006",
+   "ts": "2026-12-04T01:42:08Z",
+   "kind": "ops",
+   "title": "Tunnel setup script, CONNECT guide, plan updates",
+   "details": "",
+   "ref": "614f0e39e2"
+  },
+  {
+   "id": "c007",
+   "ts": "2026-12-04T01:48:22Z",
+   "kind": "feature",
+   "title": "Eval: grok-cli provider (FAIL, 4 dangerous)",
+   "details": "annotate camera results with official chain controls; MCP instructions: official data overrides vision",
+   "ref": "c43753fe2a"
+  },
+  {
+   "id": "c008",
+   "ts": "2026-12-04T01:48:32Z",
+   "kind": "feature",
+   "title": "PLAN: vision eval results and the official-overrides-vision rule",
+   "details": "",
+   "ref": "b2ffc5f8d0"
+  },
+  {
+   "id": "c009",
+   "ts": "2026-12-04T02:21:18Z",
+   "kind": "data_source",
+   "title": "Safety: dead Caltrans feed => UNKNOWN (never 'clear')",
+   "details": "Caltrans lane/full closures in conditions + ETA timeline; tests",
+   "ref": "449c569e92"
+  },
+  {
+   "id": "c010",
+   "ts": "2026-12-04T02:23:30Z",
+   "kind": "feature",
+   "title": "Service timezone America/Los_Angeles",
+   "details": "",
+   "ref": "e19d0f8a33"
+  },
+  {
+   "id": "c011",
+   "ts": "2026-12-04T03:20:04Z",
+   "kind": "data_source",
+   "title": "Per-route chain_control_districts: outages outside checkpoint districts are informational (Caltrans D4 cc feed 500s)",
+   "details": "",
+   "ref": "ea1e943635"
+  },
+  {
+   "id": "c012",
+   "ts": "2026-12-04T03:23:28Z",
+   "kind": "data_source",
+   "title": "Polite HTTP: shared TTL cache per feed, per-host throttle (4 concurrent, 250ms spacing), host-wide cooldown on 429/503 honouring Retry-After, no retry on 4xx, request accounting",
+   "details": "NWS points snapped+coarser; camera_snapshot reuses frames <60s old",
+   "ref": "ff86fd9bf7"
+  },
+  {
+   "id": "c013",
+   "ts": "2026-12-04T03:34:28Z",
+   "kind": "data_source",
+   "title": "Negative cache for failing feeds",
+   "details": "document upstream etiquette",
+   "ref": "5357831c13"
+  },
+  {
+   "id": "c014",
+   "ts": "2026-12-04T04:31:07Z",
+   "kind": "ops",
+   "title": "Cloudflare Access live: email login, Grok service token, managed OAuth for ChatGPT, bypass for /f and /health",
+   "details": "docs",
+   "ref": "313ae63761"
+  },
+  {
+   "id": "c015",
+   "ts": "2026-12-04T04:34:02Z",
+   "kind": "feature",
+   "title": "Vision eval: Workers AI Mistral Small 3.1 PASSES (0 dangerous, 85%)",
+   "details": "Llama 4 Scout fails; workers-ai classifier with hourly cap (off by default)",
+   "ref": "6099a6dab1"
+  },
+  {
+   "id": "c016",
+   "ts": "2026-12-04T04:52:08Z",
+   "kind": "feature",
+   "title": "Two-day planner: overnight towns config, plan_two_day + add_overnight_town MCP tools, leg scoring, 8h rest, daylight-only",
+   "details": "tests",
+   "ref": "00fb798d88"
+  },
+  {
+   "id": "c017",
+   "ts": "2026-12-04T04:56:21Z",
+   "kind": "docs",
+   "title": "Docs: ntfy alerts, token lifetimes, Grok Bot confirmed",
+   "details": "",
+   "ref": "3e5ef65ca4"
+  },
+  {
+   "id": "c018",
+   "ts": "2026-12-04T04:58:48Z",
+   "kind": "feature",
+   "title": "Push alerts via any plain-text webhook (RW_PUSH_URL, brrr.now)",
+   "details": "docs",
+   "ref": "1b0323cf9a"
+  },
+  {
+   "id": "c019",
+   "ts": "2026-12-04T05:05:23Z",
+   "kind": "data_source",
+   "title": "MCP Events extension (events/list+poll), MCP Skills extension (3 skills, skills/list|get, directory read), condition events (chain controls, camera surface, rain, subscribed-camera feed), camera subsc",
+   "details": "tests",
+   "ref": "1d3f11be9c"
+  },
+  {
+   "id": "c020",
+   "ts": "2026-12-04T05:06:32Z",
+   "kind": "feature",
+   "title": "Agents can file feature / data-source requests (MCP tools + /api/requests), pushed to owner",
+   "details": "Grok client naming",
+   "ref": "b4e0a28e5e"
+  },
+  {
+   "id": "c021",
+   "ts": "2026-12-04T05:07:09Z",
+   "kind": "docs",
+   "title": "Docs: extensions, events, skills, subscriptions, requests, audit, telemetry",
+   "details": "",
+   "ref": "380096f6ba"
+  },
+  {
+   "id": "c022",
+   "ts": "2026-12-04T05:08:58Z",
+   "kind": "fix",
+   "title": "Fix compare_routes: bare --md (needs a filename) broke every call",
+   "details": "accept comma lists; contract test for all script-backed tools",
+   "ref": "58fb54e143"
+  },
+  {
+   "id": "c023",
+   "ts": "2026-12-04T05:14:13Z",
+   "kind": "feature",
+   "title": "compare_routes degrades (terrain + chargers kept) when forecast fails",
+   "details": "test",
+   "ref": "2cab338255"
+  },
+  {
+   "id": "c024",
+   "ts": "2026-12-04T05:15:09Z",
+   "kind": "feature",
+   "title": "telemetry: flush waits for in-flight batch, flush at exit",
+   "details": "tests",
+   "ref": "2b78a7d648"
+  },
+  {
+   "id": "c025",
+   "ts": "2026-12-04T05:17:43Z",
+   "kind": "data_source",
+   "title": "Alerts queued for agents over MCP: get_alerts (per-client cursor), service.alert event (feed down/back, job failures)",
+   "details": "webhook push now optional/off",
+   "ref": "43fede6add"
+  },
+  {
+   "id": "c026",
+   "ts": "2026-12-04T05:29:11Z",
+   "kind": "fix",
+   "title": "Interstate corridors (all UT/NV/CA interstates) tracked",
+   "details": "ZIP hourly+daily forecasts with change alerts; NWS advisory diffs (new/extended/ended) for routes+ZIPs; live MRMS radar (reflectivity, precip type, super-res site, loop); counter reset fix; weather per-route isolation; job alerts debounced",
+   "ref": "975c28e8ba"
+  },
+  {
+   "id": "c027",
+   "ts": "2026-12-04T05:32:07Z",
+   "kind": "docs",
+   "title": "Docs: Grok prompt, data-source proposal, alerts via MCP, PostHog live",
+   "details": "",
+   "ref": "75f5e21f78"
+  },
+  {
+   "id": "c028",
+   "ts": "2026-12-04T05:32:28Z",
+   "kind": "feature",
+   "title": "ZIP: daily ice threshold 0.05in",
+   "details": "route_zips town-level fallback",
+   "ref": "684ffd381d"
+  },
+  {
+   "id": "c029",
+   "ts": "2026-12-04T05:37:14Z",
+   "kind": "fix",
+   "title": "plan_route: flexible multi-day planner (any days, fixed/auto overnights, extra candidates, midway stops w/ dwell, per-day windows, ad-hoc origin/destination/via)",
+   "details": "set_route_tracking, list_tracked_zips, remove_overnight_town; list_routes summary; corridors picked up live",
+   "ref": "9939cc1314"
+  },
+  {
+   "id": "c030",
+   "ts": "2026-12-04T05:37:23Z",
+   "kind": "feature",
+   "title": "Grok prompt + skill: plan_route and tracking tools",
+   "details": "",
+   "ref": "5ed652a63d"
+  },
+  {
+   "id": "c031",
+   "ts": "2026-12-04T05:39:59Z",
+   "kind": "data_source",
+   "title": "Free reliability: NWS gridded forecast fallback for route forecasts + trip weather job",
+   "details": "missing forecast penalised (beyond_forecast=2); corridor weather 3h/60mi; drop paid Open-Meteo recommendation",
+   "ref": "8a57f570b7"
+  },
+  {
+   "id": "c032",
+   "ts": "2026-12-04T05:42:56Z",
+   "kind": "fix",
+   "title": "Fix conditions crash on Caltrans 'Not Reported' coords",
+   "details": "read_skill tool for clients without resources; recent_alerts shows severity from cond_events",
+   "ref": "be710125a4"
+  },
+  {
+   "id": "c033",
+   "ts": "2026-12-04T05:50:08Z",
+   "kind": "data_source",
+   "title": "road_hazards (511/Caltrans road sensors, NOAA WSSI, avalanche.org)",
+   "details": "WSSI in plan scoring; saved trips re-planned every 3h with plan alerts; hazard alerts (storm_impact/avalanche/road_sensor) for trip routes; docs",
+   "ref": "77bf893506"
+  },
+  {
+   "id": "c034",
+   "ts": "2026-12-04T05:55:18Z",
+   "kind": "data_source",
+   "title": "Parse Caltrans highway text report: CLOSED/held/chains/fog/collisions drive route worst status, alerts (new kind 'incident') and near-term plan scoring (direction-aware)",
+   "details": "",
+   "ref": "884c59e111"
+  },
+  {
+   "id": "c035",
+   "ts": "2026-12-04T05:59:47Z",
+   "kind": "ops",
+   "title": "CONNECT: ChatGPT redirect URI allowlist in Access",
+   "details": "",
+   "ref": "48250dc295"
+  },
+  {
+   "id": "c036",
+   "ts": "2026-12-04T06:02:41Z",
+   "kind": "data_source",
+   "title": "Caltrans text: items filtered to the route by geocoded place, 'chains or snow tires'=R-1, ramp/connector closures not mainline",
+   "details": "Latin-1 feed fallback; warm-weather snow camera reads marked UNVERIFIED (sev<=1)",
+   "ref": "ef6621e61a"
+  },
+  {
+   "id": "c037",
+   "ts": "2026-12-04T06:06:50Z",
+   "kind": "feature",
+   "title": "CONNECT: ChatGPT per-connector callback wildcard",
+   "details": "",
+   "ref": "78ad63d32a"
+  },
+  {
+   "id": "c038",
+   "ts": "2026-12-04T06:11:39Z",
+   "kind": "data_source",
+   "title": "Caltrans text items: county-seat fallback when only junctions are named",
+   "details": "",
+   "ref": "7927753c0e"
+  },
+  {
+   "id": "c039",
+   "ts": "2026-12-04T06:19:00Z",
+   "kind": "feature",
+   "title": "Tools run in worker threads (no event-loop stalls across clients)",
+   "details": "road_conditions serves the collector's <12 min snapshot (live=true for fresh); road_hazards 10-min cache pre-warmed by the collector",
+   "ref": "ad43ec2427"
+  },
+  {
+   "id": "c040",
+   "ts": "2026-12-04T06:23:51Z",
+   "kind": "data_source",
+   "title": "Route.locate coarse-to-fine (~20x faster",
+   "details": "plan_route/conditions were spending 35s locating statewide Caltrans records)",
+   "ref": "30f721f649"
+  },
+  {
+   "id": "c041",
+   "ts": "2026-12-04T06:25:31Z",
+   "kind": "policy",
+   "title": "Client log: every tool call (full args, ok/error, duration, result preview",
+   "details": "changes keep what changed) + protocol requests (connect, tool lists, skills, resources, first poll/hour); mcp_activity filters by client/changes/tool; 90-day retention",
+   "ref": "ff8662ec32"
+  },
+  {
+   "id": "c042",
+   "ts": "2026-12-04T06:26:47Z",
+   "kind": "ops",
+   "title": "Storage: full conditions/weather snapshots kept 3 days (summaries 30), client_log 90 days, weekly VACUUM",
+   "details": "",
+   "ref": "172b829079"
+  },
+  {
+   "id": "c043",
+   "ts": "2026-12-04T06:28:14Z",
+   "kind": "policy",
+   "title": "Keep stored weather 7 days",
+   "details": "Superseded minutes later by c044 (keep everything).",
+   "ref": "a28833c2ae"
+  },
+  {
+   "id": "c044",
+   "ts": "2026-12-04T06:29:29Z",
+   "kind": "policy",
+   "title": "Owner policy: never delete data (no frame/snapshot/history retention)",
+   "details": "disk alerts at 70/80/90%; new images stop only at 97% to protect the DB",
+   "ref": "54db97d428"
+  },
+  {
+   "id": "c045",
+   "ts": "2026-12-04T06:31:51Z",
+   "kind": "capability",
+   "title": "Every trip route gets a standing watch (fresh stored conditions/weather/hazards/cameras",
+   "details": "no slow live fallback)",
+   "ref": "28231bd8b7"
+  },
+  {
+   "id": "c046",
+   "ts": "2026-12-04T06:34:52Z",
+   "kind": "capability",
+   "title": "Faster schedules for trip routes (weather 20 min with 7-day hourly horizon, hazards 30, ZIPs 30)",
+   "details": "refresh_now tool forces conditions/weather/hazards/ZIPs immediately (collector kick, 2-min rate limit) and reports freshness + forecast horizon",
+   "ref": "9ed55572cb"
+  },
+  {
+   "id": "c047",
+   "ts": "2026-12-04T06:37:16Z",
+   "kind": "docs",
+   "title": "Agent docs: call refresh_now before go/no-go",
+   "details": "",
+   "ref": "14b3aa7df1"
+  },
+  {
+   "id": "c048",
+   "ts": "2026-12-04T06:43:54Z",
+   "kind": "data_source",
+   "title": "Data provenance: every tool answer carries source + fetch time (live, cached, stored snapshots with upstream sources, subprocess tools)",
+   "details": "",
+   "ref": "8dbf8a75ca"
+  },
+  {
+   "id": "c049",
+   "ts": "2026-12-04T06:46:31Z",
+   "kind": "fix",
+   "title": "Errors: geocoder matched 'St George, UT' to Wales (OSRM 400) - all US states, St/Saint/Mt/Ft variants, never silently another namesake, CONUS sanity check",
+   "details": "collector jobs isolate per-route failures",
+   "ref": "2c751a5eb1"
+  },
+  {
+   "id": "c050",
+   "ts": "2026-12-04T06:48:31Z",
+   "kind": "fix",
+   "title": "Bay Area corridors: dead D4 chain-control feed is informational where no checkpoints exist (explicit [] no longer falls back to all districts)",
+   "details": "geocoder prefers towns",
+   "ref": "073e396caf"
+  },
+  {
+   "id": "c051",
+   "ts": "2026-12-04T06:50:40Z",
+   "kind": "capability",
+   "title": "data_sources tool: full upstream catalog with live status",
+   "details": "agents told to cite provenance",
+   "ref": "9dd2097a2c"
+  },
+  {
+   "id": "c052",
+   "ts": "2026-12-04T06:54:52Z",
+   "kind": "ops",
+   "title": "Admin connection: dedicated Access service token + X-RW-Admin token",
+   "details": "only admin changes request status",
+   "ref": "b1cfb1ad28"
+  },
+  {
+   "id": "c053",
+   "ts": "2026-12-04T06:56:20Z",
+   "kind": "docs",
+   "title": "docs/SETUP.md: full rebuild guide (server, systemd, Cloudflare tunnel + Access, env vars, clients)",
+   "details": "",
+   "ref": "f76619fcec"
+  },
+  {
+   "id": "c054",
+   "ts": "2026-12-04T06:56:28Z",
+   "kind": "policy",
+   "title": "provision: no custom journald cap",
+   "details": "",
+   "ref": "f808d61f44"
+  },
+  {
+   "id": "c055",
+   "ts": "2026-12-04T07:20:00Z",
+   "kind": "capability",
+   "title": "changelog tool + /api/changelog; stateful requests",
+   "details": "New MCP tool `changelog` (since/kind/request_id, text or json) and authenticated GET /api/changelog, fed from docs/CHANGELOG.json (backfilled from every commit). Requests now move open -> planned -> in_progress -> resolved | declined; a changelog entry that lists a request in `resolves` marks it resolved automatically with the time and entry id. list_requests shows active requests by default; re-filing a resolved title opens a new request instead of silently merging.",
+   "resolves": []
+  },
+  {
+   "id": "c056",
+   "ts": "2026-12-04T07:14:00Z",
+   "kind": "data_source",
+   "title": "UDOT 3-hour road-surface forecasts + Road Weather Alert",
+   "details": "New tools/roadwx.py, surfaced by MCP `road_weather` (only=forecast). Reads UDOT's Forecasted Road Weather Conditions map layers (DrivingConditions0To3..21To24): every on-route segment with its 3-h window (converted to UTC from UDOT's local Timeframe and issue time), roadway name and wording (Wet / Slushy roads / Areas of road snow/ice / Snow covered). 'Unknown' never counts as clear: inside 6 h it is missing evidence (verdict UNKNOWN); further out it means beyond UDOT's issuance (verdict TENTATIVE). Also parses the UDOT Road Weather Alert page (forecaster narrative, forecast period, affected routes) and flags lines matching the route's Utah highways. Collector job `roadwx` stores every issuance in `road_forecasts` and alerts (udot_forecast) when a new issuance has slush/snow/ice on a trip route. Challenge noted: the developer API (futuredrivingconditions) needs a key; the public map layers carry the same forecasts keyless.",
+   "resolves": [
+    2
+   ]
+  },
+  {
+   "id": "c057",
+   "ts": "2026-12-04T07:14:10Z",
+   "kind": "data_source",
+   "title": "Snowplow breadcrumbs (UDOT + NDOT) and pavement history",
+   "details": "roadwx.plows reads 511 ServiceVehicles (UDOT and NDOT) and keeps breadcrumbs that were ON the route (<=0.35 mi), dropping parked trucks' stale points (>3 h). The collector stores them in `plow_passes` every 10 min for trip routes, plus every roadside-sensor reading in `sensor_history` (surface status, surface/air temp, precip, gust). New MCP tool `pavement_history(route, hours, from_mi, to_mi)` answers 'when did it get wet / freeze, when did plows last pass, did precip continue after?' from that history and the stored UDOT issuances. Plow passes are labelled supporting evidence only (never proof of bare pavement). The UDOT Statewide Maintenance Forecast page is rendered in JavaScript with no public data endpoint, so it is not scraped; the Road Weather Alert (c056) carries the same forecaster guidance.",
+   "resolves": [
+    3
+   ]
+  },
+  {
+   "id": "c058",
+   "ts": "2026-12-04T07:14:20Z",
+   "kind": "data_source",
+   "title": "NOAA HRRR + NBM probabilities, densely sampled near passes",
+   "details": "New tools/shortrange.py (MCP `road_weather` only=models; also inside plan_route). HRRR 3 km hourly (~48 h): snowfall, rain, temperature, visibility, weather code. NBM (~5 days): P(precip), P(snow), P(freezing rain), P(ice pellets). Both via Open-Meteo with the model run/availability time from Open-Meteo's model metadata in every answer. Sampling: every 10 mi, every 3 mi on stretches above 5000 ft (Scipio, Cove Fort, Beaver, Pequop, Donner). A model with no value at an ETA is reported as 'no data', never zero. Challenged: 1-mile sampling for whole routes would exceed Open-Meteo's free tier (10k location-calls/day), so a shared daily budget guard (lib.om_budget, default 9000) now protects every Open-Meteo forecast call and falls back to NWS when spent; the collector's corridor weather moved to every 6 h and trip weather to hourly (models update hourly at best), with refresh_now still forcing an immediate refresh.",
+   "resolves": [
+    4,
+    5
+   ]
+  },
+  {
+   "id": "c059",
+   "ts": "2026-12-04T07:14:30Z",
+   "kind": "data_source",
+   "title": "WSSI-P (probabilistic winter storm impact, days 1-7) in scoring",
+   "details": "hazards.wssi_prob reads NOAA WPC's WSSI-P MapServer (Overall impact, P(>= Minor/Moderate/Major/Extreme) for 24-h windows every 6 h) along the route; the planner picks the window centred nearest each ETA. Tags: wssip_moderate_p30 (P(Moderate+) >= 30%) and wssip_major_p20 (P(Major+) >= 20%) add to the score and make the verdict at least CAUTION.",
+   "resolves": [
+    7
+   ]
+  },
+  {
+   "id": "c060",
+   "ts": "2026-12-04T07:14:40Z",
+   "kind": "data_source",
+   "title": "MRMS radar precip type now feeds near-term decisions",
+   "details": "Live MRMS reflectivity + precipitation flag along the route already existed (`live_radar`). Now, when a plan's first departure is within 3 h, plan_route samples it and tags points whose ETA is within 2 h: radar_snow_now / radar_heavy_now (snow, mix or any echo above 4500 ft). Radar can only add caution, never clear a road (beam overshoot over mountains, not pavement); stale radar (>20 min) is reported as missing evidence.",
+   "resolves": [
+    6
+   ]
+  },
+  {
+   "id": "c061",
+   "ts": "2026-12-04T07:15:00Z",
+   "kind": "data_source",
+   "title": "Caltrans CSV fallback + changeable message signs",
+   "details": "lib.caltrans('cc', d) falls back to the district's CSV when the JSON feed fails and rebuilds the same record shape; if both fail it still raises, so a dead feed is UNKNOWN, never 'no chain controls'. Checked live: Districts 4, 5 and 12 return HTTP 500 in JSON, CSV and XML alike, and none of them has chain-control checkpoints on our routes, so those stay 'unknown' only where checkpoints exist. New roadwx.cms + `road_weather` only=signs: what Caltrans message signs on the route say right now (CHAIN CONTROL NEXT 9 MILES, END CHAIN CONTROL, closures, crash lane blocks), filtered to safety-relevant wording.",
+   "resolves": [
+    9
+   ]
+  },
+  {
+   "id": "c062",
+   "ts": "2026-12-04T07:15:10Z",
+   "kind": "data_source",
+   "title": "CHP CAD live incidents (closures, spinouts, chain control)",
+   "details": "roadwx.chp drives the cad.chp.ca.gov ASP.NET page (the legacy sa.xml feed is ~8 h stale and truncated, so not used): picks the communication centers for the route's Caltrans districts (e.g. Truckee TKCC, Sacramento, Golden Gate), filters rows to the route's highways and relevant types, opens each incident's details for lat/lon and the dispatcher log, and places it by route mile. Flags: 'closure/hold mentioned', 'ramp/connector closure (not the mainline)' (fixes the Irvine connector-ramp false CLOSED), 'spinouts', 'chain control', 'cleared'. Collector stores incidents in `chp_incidents` and alerts once per new flag.",
+   "resolves": [
+    10
+   ]
+  },
+  {
+   "id": "c063",
+   "ts": "2026-12-04T07:15:20Z",
+   "kind": "capability",
+   "title": "Decision model: VERIFIED OPENING / CAUTION / TENTATIVE / UNKNOWN / NO-GO + delay sensitivity",
+   "details": "plan_route now evaluates every dense point at its ETA against HRRR, NBM, UDOT road forecasts, WSSI-P and (near-term) MRMS, alongside the existing forecasts, closures, chain controls and WSSI. Each ranked plan gets a verdict for a RWD car without chains/snow tires: NO-GO on any veto (closure, chain control, UDOT snow/ice, HRRR heavy snow or freezing rain, NBM P(ice) >= 10%, WSSI Major); UNKNOWN when evidence is missing where it matters (a dead layer, no NBM at ETA, UDOT 'Unknown' within 6 h); CAUTION on snow/slush/wind signals; TENTATIVE when clean but beyond HRRR or UDOT horizons; VERIFIED OPENING only when every layer is present and clean on mountain stretches. The best plan is re-scored at +1/+2/+3 h delay and any vetoes the delay introduces are listed. Model run times are printed with the plan.",
+   "resolves": []
+  },
+  {
+   "id": "c064",
+   "ts": "2026-12-04T07:15:30Z",
+   "kind": "ops",
+   "title": "Synoptic/MesoWest (request #8): own sensor history now, Synoptic needs a key",
+   "details": "Synoptic Data's API requires a token tied to an account; creating one needs the owner's approval, so #8 stays in progress. Meanwhile the collector records every UDOT/NDOT/Caltrans road-sensor reading on trip routes (`sensor_history`), which `pavement_history` turns into 6-24 h pavement trends (when the surface went wet/icy, surface temperature crossing 32F).",
+   "resolves": []
+  },
+  {
+   "id": "c065",
+   "ts": "2026-12-04T07:30:00Z",
+   "kind": "fix",
+   "title": "Dead Caltrans road-sensor feeds are reported, not silently empty",
+   "details": "Found while verifying pavement_history: the Caltrans District 3 RWIS feed (Donner, Blue Canyon) has not published a fresh record since 2026-05-19, District 4 returns HTTP 500 and District 10 returns malformed JSON. ct_rwis used to drop those silently, so road_hazards showed 'no stations' over Donner. Each district now reports 'feed stale, newest record <date>' or 'feed error' as an UNKNOWN row in road_hazards and the briefing. refresh_now also forces and reports the new road layers (plows, UDOT 3-h road forecast, CHP incidents).",
+   "resolves": []
+  },
+  {
+   "id": "c066",
+   "ts": "2026-12-04T07:45:00Z",
+   "kind": "data_source",
+   "title": "Synoptic/MesoWest adapter (dormant until SYNOPTIC_TOKEN is set)",
+   "details": "tools/synoptic.py reads Synoptic's station timeseries along the route (bbox chunks, stations within 2 mi that measure the pavement): pavement and subsurface temperature, surface condition, air temp, 1-h precip, gusts, in English units and UTC. With SYNOPTIC_TOKEN set, the collector's hazards job stores the series in sensor_history (src Synoptic) and pavement_history includes them. Without it, everything reports Synoptic as OFF / UNKNOWN; nothing pretends the pavement is clear. Request #8 stays in progress until the owner supplies a token, because the feed cannot be verified live without one.",
+   "resolves": []
+  },
+  {
+   "id": "c067",
+   "ts": "2026-12-04T08:00:00Z",
+   "kind": "fix",
+   "title": "Ad-hoc routes can be split over nights; 'St George, UT' is the city",
+   "details": "Found by replaying Grok's failed plan_route (SLC -> St George via Price/Moab/Monticello/Kayenta). (1) Overnight candidates came only from config/overnight.json (SLC->Alameda towns), so every other route had zero towns and every multi-day plan was 'no plan fits'. Now any town with a Supercharger within 3 mi of the route (and >60 mi from either end) is a candidate too; that route now has Price, Green River, Moab, Blanding, Kayenta, Page, Kanab. (2) The geocoder returned the first match of the first spelling, and 'St George' alone only finds the airport; it now gathers every spelling variant, then prefers populated places by population. (3) systemd units treat exit 143 (SIGTERM on deploy) as success, so deploys no longer log service failures.",
+   "resolves": []
+  },
+  {
+   "id": "c068",
+   "ts": "2026-12-04T08:20:00Z",
+   "kind": "fix",
+   "title": "Caltrans error storm, mislabelled sources, unexplained I-80 CLOSED",
+   "details": "From Grok's data report. (1) ~119 Caltrans errors/hour: D4/D5/D12 chain controls and D4/D5/D7/D11/D12 road sensors return HTTP 500 permanently, and each tool subprocess re-asked them with 3 tries because the failure memory lived in one process. Failures are now shared on disk across processes for 2 min, and a URL that failed within the last hour gets one try instead of three. (2) Those errors were labelled 'Caltrans changeable message signs' because the sign entry shares the host and the last catalog entry won; the primary entry now owns the host and /cms/ paths are named as signs (the signs feed returns 200 in every district). (3) I-80 'worst CLOSED' vs checkpoints 'R-2' was real data: the Caltrans highway report says westbound is closed from the Nevada stateline to Truckee for spinouts, ahead of the checkpoint feed. Each conditions snapshot now carries worst_reason quoting the source, shown by trip_status/route status. (4) road_weather / pavement_history are listed for Grok's token; a client that doesn't show them has a stale tool list (refresh the connector). The briefing skill now says how to fall back.",
+   "resolves": []
+  },
+  {
+   "id": "c069",
+   "ts": "2026-12-04T08:25:00Z",
+   "kind": "capability",
+   "title": "plan_route: vehicle profiles, alternatives in one call, max_days, fast mode",
+   "details": "So agents can explore creatively: vehicle = rwd_no_chains | carries_chains | awd_snow_tires | awd_snow_tires_chains (relaxes the vetoes that setup can handle to CAUTION, e.g. R-2 for AWD with snow tires; closures, R-3, freezing rain and ice stay vetoes for everyone). alternatives = several paths separated by '|' (via lists or route:<key>), ranked by verdict then score with the best one rendered in full. max_days up to 10 (wait out a storm). detail=fast skips HRRR/NBM/UDOT/WSSI-P for quick sketches and never reaches VERIFIED OPENING. Overnight towns now include every Supercharger town along any route (c067).",
+   "resolves": []
+  },
+  {
+   "id": "c070",
+   "ts": "2026-12-04T08:05:00Z",
+   "kind": "ops",
+   "title": "50 GB volume for camera frames (disk was ~2.8 days from full)",
+   "details": "Camera frames grow ~1.7 GB/day (~71 MB/h, only ~1% duplicate images) and the 10 GB droplet had ~4.8 GB free. With the owner's approval a 50 GiB DigitalOcean volume (route-watch-data, ~$5/mo) now holds the frames: all 4,406 existing files were copied, checksum-verified, and moved (bind mount keeps the path /var/lib/route-watch/frames). Root disk now 42%, volume 1%. Disk alerts and the 97% image-save stop now watch whichever of the data dir or the frames volume is fuller.",
+   "resolves": []
+  },
+  {
+   "id": "c071",
+   "ts": "2026-12-04T08:15:00Z",
+   "kind": "ops",
+   "title": "Politeness: one shared request pace and back-off per site across all processes",
+   "details": "Per-host spacing and 429/503 back-off used to live inside each process, so the collector plus concurrent tool subprocesses could together exceed a site's pace and keep hitting a site that had asked us to back off. Now a locked per-host state file gives every process one shared minimum spacing (0.25 s default; 0.5 s for NWS, NOAA MapServer, Open-Meteo; 1 s for the Caltrans text report, OSRM, avalanche.org, Synoptic; 2 s for CHP CAD and supercharge.info) and one shared back-off honouring Retry-After (60 s - 30 min). Together with c068 (failures shared across processes, no retry storms against permanently-500 feeds) and the existing caches, collector traffic is about 17 req/min to Caltrans (mostly camera images), 13/min to NWS and 10/min each to the UDOT/NDOT 511 sites.",
+   "resolves": []
+  },
+  {
+   "id": "c072",
+   "ts": "2026-12-04T08:25:00Z",
+   "kind": "fix",
+   "title": "refresh_now waits at most 85 s (Cloudflare drops requests at ~100 s)",
+   "details": "A refresh_now with wait_s near 110 could outlive Cloudflare's proxy timeout and the client got an empty response. The wait is capped at 85 s; if a layer is still running it says so and the agent calls again.",
+   "resolves": []
+  },
+  {
+   "id": "c073",
+   "ts": "2026-12-04T08:35:00Z",
+   "kind": "fix",
+   "title": "'database is locked' on list_requests: collector no longer holds the write lock across network calls",
+   "details": "Found by the monitoring loop: list_requests (admin) failed after 30 s with 'database is locked'. The new roadwx and hazards jobs inserted plow/forecast/sensor rows, which opens a SQLite write transaction, then made slow network calls (UDOT forecast tooltips, CHP CAD postbacks, 511 sensors) before the next commit, holding the lock for minutes. Each batch now commits before the next network call; a test asserts another connection can write while the job is mid-fetch.",
+   "resolves": []
+  },
+  {
+   "id": "c074",
+   "ts": "2026-12-04T09:10:00Z",
+   "kind": "feature",
+   "title": "Two Las Vegas route candidates (south_cajon, south_99); eastern approach evaluated and not added",
+   "resolves": [
+    11
+   ],
+   "details": "New candidate routes, plannable with plan_route(route='south_cajon') or alternatives='route:south|route:south_cajon|route:south_99': south_cajon = I-15 Las Vegas, Cajon Pass (4,190 ft), I-210, I-5 Grapevine/Tejon (4,144 ft, often closed for snow), 1,079 mi; south_99 = same passes as south but CA-99 through the Central Valley, 988 mi. Candidates are not auto-watched (no extra polling load) until a trip or watch uses them. Not added: (1) an eastern approach. Any path that goes east first (I-80 to Wyoming, I-70, I-40) has to come back west across Nevada or the Mojave, adds 600+ miles, and crosses higher, colder terrain (Wyoming I-80 tops out at 8,640 ft, often closed for wind), so it never beats a western option. (2) Las Vegas to US-95/US-6/US-395: crosses Montgomery Pass (7,167 ft) and Sherman/Deadman summits (~8,000 ft), worse than I-80. (3) I-40 to Barstow then US-395/CA-14 rejoins CA-58 at Mojave, so it is the existing south route."
+  },
+  {
+   "id": "c075",
+   "ts": "2026-12-04T09:11:00Z",
+   "kind": "feature",
+   "title": "Compatibility path for clients with stale tool lists; documented connector refresh",
+   "resolves": [
+    12
+   ],
+   "details": "road_hazards (present in every client's tool list) now also accepts only=road_weather | pavement | refresh | changelog, which run the newer tools. docs/CONNECT.md explains why clients keep a cached tools/list (stateless HTTP sessions can't receive tools/list_changed) and how to refresh it in ChatGPT, Grok and Claude Code."
+  },
+  {
+   "id": "c076",
+   "ts": "2026-12-04T09:12:00Z",
+   "kind": "fix",
+   "title": "UDOT 'Unknown' rows explained; Road Weather Alert becomes a separate caution; coverage per forecast window",
+   "resolves": [
+    13
+   ],
+   "details": "Checked upstream: all 8 UDOT DrivingConditions layers have 87 segments. 0-15 h is forecast (green/yellow/red); 15-24 h is all grey (Unknown) in every issuance, so Friday afternoon was beyond UDOT's horizon, not a parse error. road_weather now prints coverage per window ('N forecast, M Unknown', 'UDOT has not issued this window: NOT clear') with issue and fetch times. plan_route now parses the UDOT Road Weather Alert period (e.g. '10 PM Thursday Through 10 PM Friday') and tags udot_rwa (caution) on Utah legs ≥ 5000 ft (or all of Utah if the alert names the entire route) during that period, even when segment rows say Unknown. If the alert page can't be read, the verdict says so (tentative), never clear."
+  },
+  {
+   "id": "c077",
+   "ts": "2026-12-04T09:13:00Z",
+   "kind": "fix",
+   "title": "HRRR/NBM: labelled stale-cache fallback instead of UNKNOWN on 429",
+   "resolves": [
+    14
+   ],
+   "details": "If Open-Meteo refuses a model request (429, cooldown or budget), plan_route reuses the last good response for the same points if it is under 3 h old and says so: 'HRRR STALE: live fetch failed (...); using the cached response from N min ago', and the verdict lists it as tentative. Older than 3 h, the layer stays UNKNOWN. Calls were already de-duplicated and cached (20 min) and share the per-host spacing and the shared 429 cooldown across processes (c071), so a multi-route plan reuses grids. Model run and availability times are printed per plan. No paid or NOMADS fallback was added: NOMADS GRIB decoding is heavy for a $4 droplet, and the stale fallback covers the transient 429 case."
+  },
+  {
+   "id": "c078",
+   "ts": "2026-12-04T09:14:00Z",
+   "kind": "feature",
+   "title": "pavement_history: data readiness and no-data semantics",
+   "resolves": [
+    16
+   ],
+   "details": "pavement_history now opens with a coverage section: whether the route is tracked at all; the last road-layer and sensor poll times; feed errors in the last 6 h; reading counts, station or vehicle counts and the history span for sensors and plows; which sensor districts are down (live, from the hazards job). It also explains that 0 plow breadcrumbs means no GPS point seen near the route, not an untreated road, and that a plow pass does not mean bare pavement. Missing data reads as UNKNOWN, never as clear or treated."
+  },
+  {
+   "id": "c079",
+   "ts": "2026-12-04T09:15:00Z",
+   "kind": "fix",
+   "title": "Camera gate: UDOT 'camera is offline' card and night headlight glare are unusable",
+   "resolves": [],
+   "details": "Partial fix for request 15. The UDOT offline card (dark navy gradient) is now detected as a placeholder, and night frames that are only headlight bloom on haze (saturated points, dark median, almost no edges) are flagged night_glare and unusable, so they are never classified. Both of the requester's examples (UT-177613 MP 144 card, UT-177355 Scipio MP 187 glare) are regression fixtures; all 26 labelled real frames still pass. Still open on request 15: excluding opposite-direction or off-route cameras from automatic clearance, and showing quality state in every summary."
+  },
+  {
+   "id": "c080",
+   "ts": "2026-12-04T09:30:00Z",
+   "kind": "fix",
+   "title": "Dead upstream endpoints back off exponentially (2 min up to hourly)",
+   "resolves": [],
+   "details": "The monitoring loop saw Caltrans CWWP2 taking ~108 errors/hour. These were endpoints that are down upstream (RWIS D4/D5/D7/D11/D12 HTTP 500, chain control D4/D5/D12), re-polled at their normal 3-5 min TTL because the shared negative cache lasted only 2 min. Each URL's consecutive failures are now counted in the shared .fail file, and the URL is skipped for 2, 4, 8, 16, 32 min, then hourly. One success resets the count. Healthy Caltrans traffic (~0.25 req/s across all districts, the cadence the feeds publish at) is unchanged."
+  },
+  {
+   "id": "c081",
+   "ts": "2026-12-04T09:45:00Z",
+   "kind": "fix",
+   "title": "road_weather answers within 80 s: layers run in parallel, slow ones reported UNKNOWN and finish in the background",
+   "resolves": [],
+   "details": "The monitoring loop found that road_weather on long routes (south, 977 mi) took ~125 s, so Cloudflare dropped the response and the client got nothing. Forecast, plows, CHP, signs and models now run as parallel jobs with an 80 s budget. A layer still fetching at the budget is listed as 'still fetching: UNKNOWN in this answer, NOT clear, call again in 1-2 min', and keeps running to fill the shared cache, so the next call is fast. Shared per-host spacing means parallel jobs don't add load to any upstream."
+  },
+  {
+   "id": "c082",
+   "ts": "2026-12-04T10:05:00Z",
+   "kind": "fix",
+   "title": "road_weather CHP layer served from the collector's 10-min poll (was ~2 min of live CAD postbacks)",
+   "resolves": [],
+   "details": "CHP CAD needs two ASP.NET postbacks per incident at 2 s spacing, so a live read took ~115 s for the south route and was the layer hitting the 80 s budget, and every call loaded cad.chp.ca.gov. The collector already polls CHP every 10 min for tracked CA routes. road_weather now renders those incidents (only ones seen in the last poll, plus any per-center feed errors) when that poll is under 20 min old, labelled 'collector poll <time>, N min ago'. It goes live only for untracked routes or a stale poll."
+  },
+  {
+   "id": "c083",
+   "ts": "2026-12-04T10:40:00Z",
+   "kind": "fix",
+   "title": "Collector road-layer job stays under its deadline: most overdue routes first, 300 s budget per run",
+   "resolves": [],
+   "details": "The monitoring loop saw 'roadwx timed out after 540s (abandoned thread)'. One run polled every due trip route back to back, and CHP CAD takes ~2 min per California route, so a cold cycle ran past the job deadline (repeated abandoned threads make the collector exit). Routes now go most overdue first, and no new route starts after 300 s. Leftovers run first on the next pass, 60 s later. Total request rate is unchanged."
+  },
+  {
+   "id": "c084",
+   "ts": "2026-12-04T11:10:00Z",
+   "kind": "feature",
+   "title": "Cameras: off-route and opposite/crossing-direction views are labelled 'NOT clearance for your lanes'",
+   "resolves": [
+    15
+   ],
+   "details": "Completes request 15 (with c079's offline-card and night-glare gates). camera_snapshot and route summaries now compare the camera's direction label (NB/SB/EB/WB) with the route's direction of travel at that mile, and its distance from the route line. Opposite-direction, crossing-road and off-route (>0.3 mi) cameras are labelled 'NOT clearance for your lanes: <reason>'. Route summaries list them separately and state that camera images are supporting evidence only and never clear an official closure, chain control or restriction. Quality flags and image age were already in every camera line."
+  },
+  {
+   "id": "c085",
+   "ts": "2026-12-04T12:00:00Z",
+   "kind": "fix",
+   "title": "south_cajon fixed (it was routed over Angeles Crest); closures matched by road and direction; worst_reason quotes the applicable item",
+   "resolves": [
+    17
+   ],
+   "details": "Request 17 was right. c074 put a south_cajon waypoint at (-118.02, 34.31), which is in the San Gabriel Mountains, so the router took SR-2 Angeles Crest Highway (7,041 ft); the SR-2/SR-18 closures it matched were real closures on a road the route should never use. Waypoints are now I-15 Devore, I-210 Pasadena, the I-5/I-210 junction (Sylmar) and Tejon Pass. Checked: the route is on I-210 at Pasadena (0.0 mi off) and 10-15 mi from the SR-2/SR-18 closures. 1,063 mi. Closure matching (Caltrans lane-closure feed): a closure must also be on a highway the router actually drives (refs from OSRM steps, cached with the geometry) and not in the opposite direction of travel at that mile. If the road list can't be read, nothing is filtered. plan_route now prints 'roads (router path): I 15 > I 210 > I 5 > ...' so a route's name can't hide a detour. worst_reason: among items with the same worst status, it quotes the one in the trip's direction of travel that applies to all vehicles, not a truck or double-trailer-only closure, and says how many other items exist."
+  },
+  {
+   "id": "c086",
+   "ts": "2026-12-04T12:01:00Z",
+   "kind": "fix",
+   "title": "plan_route and drive_timeline now agree on ETAs (plan_route was 10% optimistic); drive_timeline gets dense layers, verdict and delay sensitivity",
+   "resolves": [
+    18
+   ],
+   "details": "Root cause of the 76-106 min gap in request 18: plan_route built its timeline with router drive time x 1.0, while drive_timeline used x 1.1 (winter). 10% of 12.7 h (I-80) is 76 min and of 17.7 h (south) is 106 min, exactly the reported gaps. Both now share one default (x 1.1, plus a 25-min stop every 150 mi) and print it as a 'timing assumptions' line, pointing to ev_charge_plan for exact Supercharger charging times. plan_route ETAs therefore move later by ~10% of drive time. drive_timeline for a single departure now adds the same HRRR/NBM/UDOT/WSSI-P/Road Weather Alert layers plan_route uses (dense: every 10 mi, every 3 mi above 5000 ft), prints the verdict and +1/2/3 h delay sensitivity, and says a low score is not a safety clearance. Checked: I-80 leaving Sun 06:00 MST arrives Sun 20:35 PST in both. Charging is still a generic stop model in both tools; ev_charge_plan remains the exact source and is labelled as such."
+  },
+  {
+   "id": "c087",
+   "ts": "2026-12-04T12:40:00Z",
+   "kind": "fix",
+   "title": "Deploys no longer take the MCP server down for ~90 s",
+   "resolves": [],
+   "details": "The monitoring loop found the 11:00Z deploy restart was SIGKILLed after systemd's 90 s stop timeout. uvicorn's graceful shutdown waits without limit for open MCP streams (Events polls), so every restart meant ~90 s of downtime and failed client calls. Graceful shutdown is now capped at 8 s for in-flight requests (clients reconnect) and the unit's TimeoutStopSec is 20 s."
+  },
+  {
+   "id": "c088",
+   "ts": "2026-12-04T14:21:48Z",
+   "kind": "fix",
+   "title": "ev_charge_plan: numeric args fixed, works on every route, per-stop charging minutes and reserve",
+   "resolves": [
+    19
+   ],
+   "details": "Root cause of request 19: the MCP schema takes numbers, so speed_mph=65 arrived as 65.0 and ev.py's argparse (type=int) rejected it (exit 2). ev.py now takes floats, and the server normalizes numbers (65.0 -> '65'). ev_charge_plan was rebuilt: it plans ANY configured route (route= or via=: i80, ca70, us50, south, south_cajon, south_99, ...) or rejects an unknown key with the list of known routes. It picks Superchargers greedily (farthest reachable within 1.5 mi of the route, arriving with >= reserve_pct, default 20% cold-weather reserve), charges each stop only as far as the next hop needs (+5% buffer, capped at charge_target_pct unless a gap forces more), and prints per stop: arrival %, charge-to %, charging minutes (LFP Model 3 RWD charge curve capped at site kW, x0.75 rate below 32F, +3 min plug-in), air temp and next-hop %; plus total charging minutes, drive (router x1.1) and door-to-door hours, and the generic stop allowance that plan_route/drive_timeline use, for comparison. Consumption scales with speed (0.45 + 0.55 (v/75)^2), cold and climbing. No silent substitution: a missing temperature forecast or elevation is stated in the output with the assumption used; an uncoverable gap is NOT FEASIBLE / 'cannot reach' (e.g. US-50 Provo -> Ely -> Zephyr Cove). Live check: I-80 on Sun 12-06 at 65 mph = 5 stops, ~130 min charging, ~16.1 h door to door. New args: route, date, reserve_pct, start_pct."
+  },
+  {
+   "id": "c089",
+   "ts": "2026-12-04T14:25:08Z",
+   "kind": "fix",
+   "title": "Open-Meteo: weighted, per-minute/hour paced budget with a share kept for agents",
+   "resolves": [],
+   "details": "Found while verifying c088: Open-Meteo returned 429 to the droplet (shared 30-min cooldown) with our own counter at 8,994/9,000 by 14:22 UTC. Causes: (1) the counter counted locations only, but Open-Meteo weights calls with >10 variables or >14 forecast days higher, so we under-counted; (2) there was no minute/hour pacing, and one dense compare/plan (HRRR + NBM at 130-200 points per route) can exceed the free 600/minute; (3) background jobs (hourly trip-route forecasts, ~4,200/day) could use the whole day, starving agents' tool calls. Now lib.om_budget weights each call the way Open-Meteo does, keeps a shared minute (450) and hour (4,000) window across processes, waits up to 20 s for the minute window and otherwise fails fast so callers use their existing fallbacks (NWS grid forecast, or a labelled <3 h stale cache), and caps the collector at 70% of the daily budget so 30% stays available for tool calls. machine-wide tally per role in .cache/om_budget.json. ev_charge_plan falls back to NWS daytime temperatures before ever assuming a temperature."
+  },
+  {
+   "id": "c090",
+   "ts": "2026-12-04T15:05:35Z",
+   "kind": "fix",
+   "title": "Caltrans text report: truck-class closures and opposite-direction items no longer close a car trip",
+   "resolves": [
+    20
+   ],
+   "details": "Root cause of request 20: the Caltrans highway-report parser classified every 'Is closed ...' line as CLOSED, so 'Is closed to eastbound traffic single drive axle tractor-semitrailers towing double trailers at Applegate' made route_status(i80) CLOSED. Now a closure whose who-is-closed clause names a vehicle class (tractor-semitrailers, double/triple trailers, trucks, commercial, permit/oversize loads, high-profile, buses, RVs, vehicles over/towing...) is CLOSED_VEHICLE_CLASS: shown in road_conditions and the alerts feed as an advisory with its raw text, never a car veto. 'Is closed ... due to a jackknifed truck' stays CLOSED. The route status also applies text-report items only for the trip's direction of travel (start->end; corridors stay both ways), and the worst_reason lists what was set aside and why ('truck/vehicle class only' or 'opposite direction'). R-2 in both directions from the same 07:02 PST report is preserved, so I-80 now reads R-2. Regression test uses that exact report."
+  },
+  {
+   "id": "c091",
+   "ts": "2026-12-04T15:05:35Z",
+   "kind": "fix",
+   "title": "Missing visibility is UNKNOWN (no more 621,504 mi); alert when Open-Meteo is exhausted or cooling down",
+   "resolves": [
+    21
+   ],
+   "details": "Root cause of request 21's visibility: when the NWS grid fallback had no visibility for an hour, route_status and drive_timeline substituted 1e9 m ('unlimited'), printed as 621504.0 mi. Now a missing or sentinel (>= 1,000 km) visibility is UNKNOWN: route_status says 'visibility UNKNOWN at N of M points' and drive_timeline shows vis 'unknown' and tags vis_unknown (an UNKNOWN-class tag on legs >= 4,000 ft within 72 h, so the verdict cannot be a clearance). Budget: c089 (deployed 14:26Z) weights calls the way Open-Meteo does, paces per minute/hour and keeps 30% of the day for agents' tool calls, so background collection can no longer exhaust the budget. Today's exhaustion happened before that (counter 8,994/9,000 and a 429 cooldown); it resets at 00:00Z. New: the collector raises a service alert (get_alerts / service.alert event) when Open-Meteo is exhausted or cooling down and when it recovers, saying HRRR/NBM layers are then a labelled <3 h stale cache or UNKNOWN and route forecasts use the NWS grid. There is no other free keyless HRRR/NBM source we can call politely, so beyond 3 h the layer stays explicitly UNKNOWN rather than substituted."
+  }
+ ]
+}

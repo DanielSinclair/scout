@@ -1,0 +1,1758 @@
+{
+"_source": "Production Scout conditions snapshots, 2026-12-27 04:24-04:25 UTC (Dec 26 ~8:25 PM PT): Caltrans CWWP2 chain controls + lane closures, Caltrans highway text report (roads.dot.ca.gov 80 / 50). Public DOT data.",
+"i80": {
+"chain_controls": [
+{
+"mi": null,
+"route": "District 4",
+"where": "chain-control feed: HTTPError: HTTP Error 500: Internal Server Error (5 consecutive failure(s), shar",
+"dir": "",
+"elev_ft": null,
+"status": "FEED_DOWN_NONCRITICAL",
+"desc": "",
+"since": ""
+},
+{
+"mi": 519,
+"route": "I-80",
+"where": "Mogul",
+"dir": "West",
+"elev_ft": "4724",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-20 20:07:31"
+},
+{
+"mi": 519,
+"route": "I-80",
+"where": "Mogul",
+"dir": "West",
+"elev_ft": "4724",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-02-27 10:05:07"
+},
+{
+"mi": 519,
+"route": "I-80",
+"where": "Mogul",
+"dir": "West",
+"elev_ft": "4724",
+"status": "TTSD",
+"desc": "All single axle drive trucks pulling a set of doubles are being turned around at the chain control camper due to traction problems over Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 519,
+"route": "I-80",
+"where": "Mogul",
+"dir": "West",
+"elev_ft": "4724",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-03 05:56:23"
+},
+{
+"mi": 524,
+"route": "I-80",
+"where": "CA / NV Stateline - Gold Ranch",
+"dir": "West",
+"elev_ft": "5019",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 17:15:31"
+},
+{
+"mi": 524,
+"route": "I-80",
+"where": "CA / NV Stateline - Gold Ranch",
+"dir": "West",
+"elev_ft": "5019",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-26 10:18:15"
+},
+{
+"mi": 524,
+"route": "I-80",
+"where": "CA / NV Stateline - Gold Ranch",
+"dir": "West",
+"elev_ft": "5019",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 524,
+"route": "I-80",
+"where": "CA / NV Stateline - Gold Ranch",
+"dir": "West",
+"elev_ft": "5019",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-20 20:07:31"
+},
+{
+"mi": 524,
+"route": "I-80",
+"where": "CA / NV Stateline- Gold Ranch (End of Control)",
+"dir": "East",
+"elev_ft": "5006",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:36:54"
+},
+{
+"mi": 532,
+"route": "I-80",
+"where": "Floriston On-ramp",
+"dir": "East",
+"elev_ft": "5387",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:36:54"
+},
+{
+"mi": 532,
+"route": "I-80",
+"where": "Floriston On-ramp",
+"dir": "East",
+"elev_ft": "5387",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:36:54"
+},
+{
+"mi": 532,
+"route": "I-80",
+"where": "Floriston On-ramp",
+"dir": "West",
+"elev_ft": "5403",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 532,
+"route": "I-80",
+"where": "Floriston On-ramp",
+"dir": "West",
+"elev_ft": "5403",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 537,
+"route": "I-80",
+"where": "Boca",
+"dir": "East",
+"elev_ft": "5531",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 537,
+"route": "I-80",
+"where": "Boca",
+"dir": "East",
+"elev_ft": "5531",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 537,
+"route": "I-80",
+"where": "Boca",
+"dir": "West",
+"elev_ft": "5531",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 537,
+"route": "I-80",
+"where": "Boca",
+"dir": "West",
+"elev_ft": "5531",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 541,
+"route": "I-80",
+"where": "Overland Trail - OTL Truck Screens",
+"dir": "West",
+"elev_ft": "5820",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 541,
+"route": "I-80",
+"where": "Overland Trail - OTL Truck Screens",
+"dir": "West",
+"elev_ft": "5820",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 16:20:36"
+},
+{
+"mi": 541,
+"route": "I-80",
+"where": "Overland Trail - OTL Truck Screens",
+"dir": "West",
+"elev_ft": "5820",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-03 21:47:03"
+},
+{
+"mi": 541,
+"route": "I-80",
+"where": "Overland Trail - OTL Truck Screens",
+"dir": "West",
+"elev_ft": "5820",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-21 12:29:19"
+},
+{
+"mi": 543,
+"route": "SR-89",
+"where": "Prosser Dam Road - Truckee",
+"dir": "North",
+"elev_ft": "5977",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:47:09"
+},
+{
+"mi": 543,
+"route": "SR-267",
+"where": "Truckee - Jct I-80 (aka - Bypass)",
+"dir": "South",
+"elev_ft": "5967",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:16:44"
+},
+{
+"mi": 546,
+"route": "SR-89",
+"where": "Truckee - West River St",
+"dir": "South",
+"elev_ft": "5928",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:17:21"
+},
+{
+"mi": 547,
+"route": "I-80",
+"where": "Truckee",
+"dir": "East",
+"elev_ft": "5905",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 547,
+"route": "I-80",
+"where": "Truckee",
+"dir": "East",
+"elev_ft": "5905",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 547,
+"route": "I-80",
+"where": "Truckee",
+"dir": "West",
+"elev_ft": "5905",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 14:34:03"
+},
+{
+"mi": 547,
+"route": "I-80",
+"where": "Truckee",
+"dir": "West",
+"elev_ft": "5905",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 550,
+"route": "I-80",
+"where": "DLI (Donner Lake Interchange)",
+"dir": "West",
+"elev_ft": "6404",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 550,
+"route": "I-80",
+"where": "DLI (Donner Lake Interchange)",
+"dir": "West",
+"elev_ft": "6404",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 550,
+"route": "I-80",
+"where": "DLI (Donner Lake Interchange)",
+"dir": "East",
+"elev_ft": "6361",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 550,
+"route": "I-80",
+"where": "DLI (Donner Lake Interchange)",
+"dir": "East",
+"elev_ft": "6361",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 551,
+"route": "I-40",
+"where": "Donner Summit Canyon",
+"dir": "West",
+"elev_ft": "6200",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 15:29:00"
+},
+{
+"mi": 554,
+"route": "I-80",
+"where": "Castle Peak, (@ DRA Holding only)",
+"dir": "East",
+"elev_ft": "7247",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 560,
+"route": "I-80",
+"where": "Kingvale",
+"dir": "West",
+"elev_ft": "6069",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 560,
+"route": "I-80",
+"where": "Kingvale",
+"dir": "West",
+"elev_ft": "6069",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 560,
+"route": "I-80",
+"where": "Kingvale",
+"dir": "East",
+"elev_ft": "6076",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 560,
+"route": "I-80",
+"where": "Kingvale",
+"dir": "East",
+"elev_ft": "6076",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 563,
+"route": "I-80",
+"where": "Rainbow",
+"dir": "West",
+"elev_ft": "5921",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 563,
+"route": "I-80",
+"where": "Rainbow",
+"dir": "West",
+"elev_ft": "5921",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 565,
+"route": "I-80",
+"where": "Rainbow",
+"dir": "East",
+"elev_ft": "5734",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 565,
+"route": "I-80",
+"where": "Rainbow",
+"dir": "East",
+"elev_ft": "5734",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 566,
+"route": "I-80",
+"where": "Cisco Grove",
+"dir": "East",
+"elev_ft": "5649",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 566,
+"route": "I-80",
+"where": "Cisco Grove",
+"dir": "East",
+"elev_ft": "5649",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:13:57"
+},
+{
+"mi": 566,
+"route": "I-80",
+"where": "Cisco Grove",
+"dir": "West",
+"elev_ft": "5659",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 566,
+"route": "I-80",
+"where": "Cisco Grove",
+"dir": "West",
+"elev_ft": "5659",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 568,
+"route": "I-80",
+"where": "Eagle Lakes",
+"dir": "West",
+"elev_ft": "5449",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 568,
+"route": "I-80",
+"where": "Eagle Lakes",
+"dir": "West",
+"elev_ft": "5449",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 570,
+"route": "SR-20",
+"where": "20/80 Junction",
+"dir": "West",
+"elev_ft": "5492",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:50:31"
+},
+{
+"mi": 570,
+"route": "SR-20",
+"where": "Sr 20-E Onr to I-80 E (20/80 Jct) (FOR I-80 CC)",
+"dir": "East",
+"elev_ft": "5649",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 16:42:43"
+},
+{
+"mi": 570,
+"route": "SR-20",
+"where": "Sr 20-E Onr to I-80 E (20/80 Jct) (FOR I-80 CC)",
+"dir": "East",
+"elev_ft": "5649",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:50:31"
+},
+{
+"mi": 570,
+"route": "I-80",
+"where": "Yuba Gap",
+"dir": "East",
+"elev_ft": "5770",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 570,
+"route": "I-80",
+"where": "Yuba Gap",
+"dir": "East",
+"elev_ft": "5770",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 575,
+"route": "I-80",
+"where": "Nyack",
+"dir": "East",
+"elev_ft": "5393",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 575,
+"route": "I-80",
+"where": "Nyack",
+"dir": "East",
+"elev_ft": "5393",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 575,
+"route": "I-80",
+"where": "Nyack",
+"dir": "West",
+"elev_ft": "5400",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 575,
+"route": "I-80",
+"where": "Nyack",
+"dir": "West",
+"elev_ft": "5400",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 578,
+"route": "I-80",
+"where": "Whitmore",
+"dir": "East",
+"elev_ft": "4770",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 578,
+"route": "I-80",
+"where": "Whitmore",
+"dir": "East",
+"elev_ft": "4770",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 579,
+"route": "I-80",
+"where": "Drum (Whitmore)",
+"dir": "West",
+"elev_ft": "4599",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 579,
+"route": "I-80",
+"where": "Drum (Whitmore)",
+"dir": "West",
+"elev_ft": "4599",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:20:27"
+},
+{
+"mi": 580,
+"route": "I-80",
+"where": "Drum",
+"dir": "East",
+"elev_ft": "4333",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 14:44:24"
+},
+{
+"mi": 580,
+"route": "I-80",
+"where": "Drum",
+"dir": "East",
+"elev_ft": "4333",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 06:24:58"
+},
+{
+"mi": 582,
+"route": "I-80",
+"where": "Baxter",
+"dir": "East",
+"elev_ft": "3897",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 10:16:57"
+},
+{
+"mi": 582,
+"route": "I-80",
+"where": "Baxter",
+"dir": "East",
+"elev_ft": "3897",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 10:16:57"
+},
+{
+"mi": 582,
+"route": "I-80",
+"where": "Baxter",
+"dir": "West",
+"elev_ft": "3923",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-26 10:36:31"
+},
+{
+"mi": 582,
+"route": "I-80",
+"where": "Baxter",
+"dir": "West",
+"elev_ft": "3923",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-26 10:36:31"
+},
+{
+"mi": 585,
+"route": "I-80",
+"where": "Alta",
+"dir": "West",
+"elev_ft": "3379",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 11:49:05"
+},
+{
+"mi": 585,
+"route": "I-80",
+"where": "Alta",
+"dir": "West",
+"elev_ft": "3379",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 11:49:05"
+},
+{
+"mi": 585,
+"route": "I-80",
+"where": "Alta",
+"dir": "East",
+"elev_ft": "3480",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 10:16:57"
+},
+{
+"mi": 585,
+"route": "I-80",
+"where": "Alta",
+"dir": "East",
+"elev_ft": "3480",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 10:16:57"
+},
+{
+"mi": 588,
+"route": "I-80",
+"where": "Gold Run",
+"dir": "East",
+"elev_ft": "3188",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-21 19:33:56"
+},
+{
+"mi": 588,
+"route": "I-80",
+"where": "Gold Run",
+"dir": "East",
+"elev_ft": "3188",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-21 19:33:56"
+},
+{
+"mi": 588,
+"route": "I-80",
+"where": "Gold Run",
+"dir": "West",
+"elev_ft": "3188",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:51:03"
+},
+{
+"mi": 588,
+"route": "I-80",
+"where": "Gold Run",
+"dir": "West",
+"elev_ft": "3188",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:51:03"
+},
+{
+"mi": 595,
+"route": "SR-174",
+"where": "Red Frog",
+"dir": "",
+"elev_ft": "2542",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-02-27 10:05:07"
+},
+{
+"mi": 595,
+"route": "SR-174",
+"where": "Rollins Lake Road (Holding only)",
+"dir": "",
+"elev_ft": "2444",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-02-27 10:05:07"
+},
+{
+"mi": 596,
+"route": "I-80",
+"where": "Colfax",
+"dir": "East",
+"elev_ft": "2421",
+"status": "RC",
+"desc": "Closed to traffic.",
+"since": "2026-12-26 14:44:24"
+},
+{
+"mi": 596,
+"route": "I-80",
+"where": "Colfax",
+"dir": "East",
+"elev_ft": "2421",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-21 19:33:56"
+},
+{
+"mi": 596,
+"route": "I-80",
+"where": "Colfax",
+"dir": "West",
+"elev_ft": "2421",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:51:03"
+},
+{
+"mi": 596,
+"route": "I-80",
+"where": "Colfax",
+"dir": "West",
+"elev_ft": "2421",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:51:03"
+},
+{
+"mi": 603,
+"route": "I-80",
+"where": "Applegate",
+"dir": "East",
+"elev_ft": "2020",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-02-27 10:05:07"
+},
+{
+"mi": 603,
+"route": "I-80",
+"where": "Applegate",
+"dir": "East",
+"elev_ft": "2020",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-04-12 07:11:36"
+},
+{
+"mi": 603,
+"route": "I-80",
+"where": "Applegate",
+"dir": "East",
+"elev_ft": "2020",
+"status": "TTA",
+"desc": "All truck trailer combinations are being turned around at the chain control camper due to traction problems over Donner Summit.",
+"since": "2026-12-26 14:42:27"
+},
+{
+"mi": 603,
+"route": "I-80",
+"where": "Applegate",
+"dir": "East",
+"elev_ft": "2020",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-02-27 10:05:07"
+},
+{
+"mi": 603,
+"route": "I-80",
+"where": "Applegate - End of Control",
+"dir": "West",
+"elev_ft": "2040",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-26 06:20:27"
+}
+],
+"closures": [
+{
+"mi": 620,
+"route": "I-80",
+"where": " to ",
+"dir": "West",
+"type": "Lane",
+"lanes": "3, RShoulder",
+"of_lanes": "3",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798520460.0,
+"end": 1798549260.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 620,
+"route": "I-80",
+"where": " to ",
+"dir": "West",
+"type": "Lane",
+"lanes": "3, RShoulder",
+"of_lanes": "3",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798606860.0,
+"end": 1798635660.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 620,
+"route": "I-80",
+"where": " to ",
+"dir": "West",
+"type": "Lane",
+"lanes": "3, RShoulder",
+"of_lanes": "3",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798693260.0,
+"end": 1798722060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 627,
+"route": "I-80",
+"where": "Lead Hill Blvd to ",
+"dir": "East",
+"type": "Lane",
+"lanes": "5, RShoulder",
+"of_lanes": "5",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798520460.0,
+"end": 1798549260.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 627,
+"route": "I-80",
+"where": "Lead Hill Blvd to ",
+"dir": "East",
+"type": "Lane",
+"lanes": "5, RShoulder",
+"of_lanes": "5",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798606860.0,
+"end": 1798635660.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 627,
+"route": "I-80",
+"where": "Lead Hill Blvd to ",
+"dir": "East",
+"type": "Lane",
+"lanes": "5, RShoulder",
+"of_lanes": "5",
+"work": "Fiber optic installation",
+"delay": "Not Reported",
+"start": 1798693260.0,
+"end": 1798722060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 665,
+"route": "I-80",
+"where": "Route 113 (Lincoln Hwy) to Route 113 (Lincoln Hwy)",
+"dir": "East / West",
+"type": "Alternating Lanes",
+"lanes": "1, 2, 3",
+"of_lanes": "3",
+"work": "Bridge Inspection",
+"delay": "Not Reported",
+"start": 1798563660.0,
+"end": 1798579800.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 677,
+"route": "I-80",
+"where": "Hickory Lane to Pena Adobe Rd/Pleasants Valley Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 682,
+"route": "I-80",
+"where": "N Fairfield to Waterman Blvd/Airbase Pkwy",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 686,
+"route": "I-80",
+"where": "Magellan Rd to Route 12 (Rio Vista)",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 686,
+"route": "I-80",
+"where": "Magellan Rd to Route 12 (Rio Vista)",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798693260.0,
+"end": 1798718460.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 690,
+"route": "I-80",
+"where": "Route 680 Southbound to Red Top Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 690,
+"route": "I-80",
+"where": "Route 680 Southbound to Red Top Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798693260.0,
+"end": 1798718460.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 717,
+"route": "I-80",
+"where": "Cc/Ala Co Ln to S.F.O.B.B. T/Plaza",
+"dir": "West",
+"type": "Moving",
+"lanes": "5, RShoulder",
+"of_lanes": "5",
+"work": "Sweeping Operation",
+"delay": "Not Reported",
+"start": 1798477260.0,
+"end": 1798495260.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 717,
+"route": "I-80",
+"where": "Cc/Ala Co Ln to S.F.O.B.B. T/Plaza",
+"dir": "West",
+"type": "Moving",
+"lanes": "LShoulder, Median, 1",
+"of_lanes": "5",
+"work": "Sweeping Operation",
+"delay": "Not Reported",
+"start": 1798563660.0,
+"end": 1798581660.0,
+"indefinite": false,
+"active_now": false
+}
+],
+"caltrans_text": {
+"80": "This highway information is the latest reported as of Saturday, December 26th, 2026 at 08:24 PM.\nI 80\n[IN THE SAN FRANCISCO BAY AREA - SOLANO CO]\nThere is a dense fog advisory in effect from Alamo Creek /in Vacaville/\n(Solano Co) to the Solano/Yolo Co Line - Motorists are advised to drive with\ncaution\n[IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA]\n**For Eastbound Traffic:\nIs closed to eastbound traffic at Colfax (Placer Co) - Due to spin spinouts - Motorists are advised to use an alternate route\nChains are required on all vehicles except 4-wheel-drive vehicles with snow\ntires on all 4 wheels from 2.1 mi east of Baxter (Placer Co) to\nthe Nevada State line (Nevada Co)\nEastbound trucks are being screened at Applegate (Placer Co) - Drivers must\nhave maximum chains in their possession in order to proceed - Permit loads are\nprohibited\n**For Westbound Traffic:\nIs closed to westbound traffic in Truckee (Nevada Co) at 1430 hrs on\n12/26/26 - Due to spinouts - Motorists are advised to use an alternate route\nIs closed to westbound traffic at the Nevada State Line - Due to spinouts\n- Motorists are advised to use an alternate route\nChains are required on all vehicles except 4-wheel-drive vehicles with snow\ntires on all 4 wheels from Truckee (Nevada Co) to 2.1 mi east of Baxter\n(Placer Co)\nWestbound trucks are being screened 5 mi west of Reno /at Mogul/ (Washoe Co)\n- Drivers must have maximum chains in their possession in order to proceed\n- Permit loads are prohibited\nAll westbound trucks are required to stop at the brake check area\n0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires\n[BUSINESS 80 - CAPITAL CITY FREEWAY]\nNo traffic restrictions are reported for this area."
+},
+"caltrans_items": {
+"80": [
+{
+"dir": "",
+"region": "IN THE SAN FRANCISCO BAY AREA - SOLANO CO",
+"text": "There is a dense fog advisory in effect from Alamo Creek /in Vacaville/ (Solano Co) to the Solano/Yolo Co Line - Motorists are advised to drive with caution",
+"kind": "fog",
+"fresh_min": 1,
+"mountain": false
+},
+{
+"dir": "East",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Is closed to eastbound traffic at Colfax (Placer Co) - Due to spin spinouts - Motorists are advised to use an alternate route",
+"kind": "CLOSED",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "East",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 2.1 mi east of Baxter (Placer Co) to the Nevada State line (Nevada Co)",
+"kind": "R-2",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "East",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Eastbound trucks are being screened at Applegate (Placer Co) - Drivers must have maximum chains in their possession in order to proceed - Permit loads are prohibited",
+"kind": "screening",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "West",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Is closed to westbound traffic in Truckee (Nevada Co) at 1430 hrs on 12/26/26 - Due to spinouts - Motorists are advised to use an alternate route",
+"kind": "CLOSED",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "West",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Is closed to westbound traffic at the Nevada State Line - Due to spinouts - Motorists are advised to use an alternate route",
+"kind": "CLOSED",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "West",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from Truckee (Nevada Co) to 2.1 mi east of Baxter (Placer Co)",
+"kind": "R-2",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "West",
+"region": "IN THE NORTHERN CALIFORNIA AREA & SIERRA NEVADA",
+"text": "All westbound trucks are required to stop at the brake check area 0.5 mi west of Nyack (Placer Co) - To reduced the risk of brake fires",
+"kind": "other",
+"fresh_min": 1,
+"mountain": true
+},
+{
+"dir": "",
+"region": "BUSINESS 80 - CAPITAL CITY FREEWAY",
+"text": "No traffic restrictions are reported for this area.",
+"kind": "other",
+"fresh_min": 1,
+"mountain": false
+}
+]
+},
+"incidents": [],
+"nws_alerts": [
+{
+"from_mi": 544,
+"to_mi": 544,
+"event": "Winter Storm Warning",
+"severity": "Severe",
+"headline": "Winter Storm Warning issued December 26 at 7:32PM PST until December 26 at 10:00PM PST by NWS Reno NV",
+"ends": "2026-12-26T22:00:00-08:00",
+"what": "* CHANGES...None."
+},
+{
+"from_mi": 544,
+"to_mi": 544,
+"event": "Avalanche Warning",
+"severity": "Unknown",
+"headline": "Avalanche Warning issued December 26 at 5:22AM PST by NWS Reno NV",
+"ends": "2026-12-27T05:30:00-08:00",
+"what": "AVWREV"
+},
+{
+"from_mi": 724,
+"to_mi": 724,
+"event": "Coastal Flood Watch",
+"severity": "Moderate",
+"headline": "Coastal Flood Watch issued December 26 at 3:11PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+"ends": "2027-01-01T10:00:00-08:00",
+"what": "* WHAT...For the Coastal Flood Advisory, Up to 2.2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Coastal Flood\nWatch, significant coastal flooding with up to 2.2 ft of\ninundation above ground level is possible in low- lying areas\nnear"
+},
+{
+"from_mi": 724,
+"to_mi": 724,
+"event": "Coastal Flood Advisory",
+"severity": "Minor",
+"headline": "Coastal Flood Advisory issued December 26 at 3:11PM PST until December 29 at 6:00PM PST by NWS San Francisco CA",
+"ends": "2026-12-29T18:00:00-08:00",
+"what": "* WHAT...For the Coastal Flood Advisory, Up to 2.2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Coastal Flood\nWatch, significant coastal flooding with up to 2.2 ft of\ninundation above ground level is possible in low- lying areas\nnear"
+}
+],
+"worst_reason": "Caltrans highway information report (80 Westbound, In The Northern California Area & Sierra Nevada): \"Is closed to westbound traffic in Truckee (Nevada Co) at 1430 hrs on 12/26/26 - Due to spinouts - Motorists are advised to use an alternate route\"; the checkpoint feed shows R-2 (the text report is often ahead of it); 1 other CLOSED item(s) on this route's highways (see road_conditions); not applied to this trip: CLOSED Eastbound \"Is closed to eastbound traffic at Colfax (Placer Co) - Due to spin spinouts - Motorists ar\" (opposite direction)"
+},
+"us50": {
+"chain_controls": [
+{
+"mi": null,
+"route": "District 4",
+"where": "chain-control feed: HTTPError: HTTP Error 500: Internal Server Error (5 consecutive failure(s), shar",
+"dir": "",
+"elev_ft": null,
+"status": "FEED_DOWN_NONCRITICAL",
+"desc": "",
+"since": ""
+},
+{
+"mi": 642,
+"route": "US-50",
+"where": "Meyers",
+"dir": "West",
+"elev_ft": "6341",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 19:42:14"
+},
+{
+"mi": 642,
+"route": "US-50",
+"where": "Meyers",
+"dir": "West",
+"elev_ft": "6341",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 643,
+"route": "US-50",
+"where": "Chiapa (Holding only)",
+"dir": "West",
+"elev_ft": "6453",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 10:21:46"
+},
+{
+"mi": 646,
+"route": "US-50",
+"where": "Echo Summit (Holding only)",
+"dir": "East",
+"elev_ft": "7401",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-26 18:52:47"
+},
+{
+"mi": 646,
+"route": "SR-89",
+"where": "Christmas Valley",
+"dir": "South",
+"elev_ft": "6505",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:16:15"
+},
+{
+"mi": 653,
+"route": "US-50",
+"where": "Twin Bridges",
+"dir": "West",
+"elev_ft": "6158",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:29:08"
+},
+{
+"mi": 653,
+"route": "US-50",
+"where": "Twin Bridges",
+"dir": "West",
+"elev_ft": "6158",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 653,
+"route": "US-50",
+"where": "Twin Bridges",
+"dir": "East",
+"elev_ft": "6158",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 17:09:50"
+},
+{
+"mi": 653,
+"route": "US-50",
+"where": "Twin Bridges",
+"dir": "East",
+"elev_ft": "6158",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 655,
+"route": "US-50",
+"where": "Strawberry",
+"dir": "East",
+"elev_ft": "5728",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:29:08"
+},
+{
+"mi": 655,
+"route": "US-50",
+"where": "Strawberry",
+"dir": "East",
+"elev_ft": "5728",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 657,
+"route": "US-50",
+"where": "Wright's Lake",
+"dir": "East",
+"elev_ft": "5515",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:29:08"
+},
+{
+"mi": 657,
+"route": "US-50",
+"where": "Wright's Lake",
+"dir": "East",
+"elev_ft": "5515",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 660,
+"route": "US-50",
+"where": "Fred's Place",
+"dir": "East",
+"elev_ft": "4957",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 08:29:08"
+},
+{
+"mi": 660,
+"route": "US-50",
+"where": "Fred's Place",
+"dir": "East",
+"elev_ft": "4957",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 665,
+"route": "US-50",
+"where": "Sand Flat",
+"dir": "East",
+"elev_ft": "3953",
+"status": "R-2",
+"desc": "Chains or traction devices are required on all vehicles except four wheel / all wheel drive vehicles with snow-tread tires on all four wheels.  Four wheel / all wheel drive vehicles must carry traction devices in chain control areas.",
+"since": "2026-12-26 19:04:10"
+},
+{
+"mi": 665,
+"route": "US-50",
+"where": "Sand Flat",
+"dir": "East",
+"elev_ft": "3953",
+"status": "MAX",
+"desc": "Truck chain requirements are maximum for all trucks using Donner Summit.",
+"since": "2026-12-26 19:04:48"
+},
+{
+"mi": 674,
+"route": "US-50",
+"where": "Riverton",
+"dir": "West",
+"elev_ft": "3231",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:40:52"
+},
+{
+"mi": 674,
+"route": "US-50",
+"where": "Riverton (unselect for split control)",
+"dir": "East",
+"elev_ft": "3231",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-11-20 11:06:03"
+},
+{
+"mi": 678,
+"route": "US-50",
+"where": "Fresh Pond",
+"dir": "West",
+"elev_ft": "3641",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:40:52"
+},
+{
+"mi": 681,
+"route": "US-50",
+"where": "Pollock Pines (Sly Park)",
+"dir": "East",
+"elev_ft": "3982",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:40:52"
+},
+{
+"mi": 683,
+"route": "US-50",
+"where": "Saw Mill Under Crossing",
+"dir": "West",
+"elev_ft": "3641",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:40:52"
+},
+{
+"mi": 683,
+"route": "US-50",
+"where": "Saw Mill Under Crossing",
+"dir": "East",
+"elev_ft": "3641",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-12-25 08:40:52"
+},
+{
+"mi": 689,
+"route": "US-50",
+"where": "Camino Heights",
+"dir": "West",
+"elev_ft": "2926",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-11-20 11:06:03"
+},
+{
+"mi": 689,
+"route": "US-50",
+"where": "Camino Heights",
+"dir": "East",
+"elev_ft": "2926",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-11-20 11:06:03"
+},
+{
+"mi": 692,
+"route": "US-50",
+"where": "Placerville East City Limits(Pointview)",
+"dir": "East",
+"elev_ft": "2240",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-11-20 11:06:03"
+},
+{
+"mi": 692,
+"route": "US-50",
+"where": "Placerville East City Limits(Pointview)",
+"dir": "East",
+"elev_ft": "2240",
+"status": "R-0",
+"desc": "No chain controls are in effect at this time.",
+"since": "2026-11-20 11:06:03"
+}
+],
+"closures": [
+{
+"mi": 728,
+"route": "US-50",
+"where": "Mayhew Rd to Route 51",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Sign Work",
+"delay": "Not Reported",
+"start": 1798430460.0,
+"end": 1798466340.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 728,
+"route": "US-50",
+"where": "Mayhew Rd to Route 51",
+"dir": "West",
+"type": "Lane",
+"lanes": "4, 5, Auxiliary",
+"of_lanes": "5",
+"work": "Sign Work",
+"delay": "Not Reported",
+"start": 1798430460.0,
+"end": 1798466340.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 735,
+"route": "US-50",
+"where": "Route 51 to Yolo County Line",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Sign Work",
+"delay": "Not Reported",
+"start": 1798430460.0,
+"end": 1798462740.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 735,
+"route": "US-50",
+"where": "Route 51 to Yolo County Line",
+"dir": "West",
+"type": "Lane",
+"lanes": "4, 5, Auxiliary",
+"of_lanes": "5",
+"work": "Sign Work",
+"delay": "Not Reported",
+"start": 1798430460.0,
+"end": 1798462740.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 757,
+"route": "I-80",
+"where": "Route 113 (Lincoln Hwy) to Route 113 (Lincoln Hwy)",
+"dir": "East / West",
+"type": "Alternating Lanes",
+"lanes": "1, 2, 3",
+"of_lanes": "3",
+"work": "Bridge Inspection",
+"delay": "Not Reported",
+"start": 1798563660.0,
+"end": 1798579800.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 769,
+"route": "I-80",
+"where": "Hickory Lane to Pena Adobe Rd/Pleasants Valley Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 774,
+"route": "I-80",
+"where": "N Fairfield to Waterman Blvd/Airbase Pkwy",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 778,
+"route": "I-80",
+"where": "Magellan Rd to Route 12 (Rio Vista)",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 778,
+"route": "I-80",
+"where": "Magellan Rd to Route 12 (Rio Vista)",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798693260.0,
+"end": 1798718460.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 782,
+"route": "I-80",
+"where": "Route 680 Southbound to Red Top Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798606860.0,
+"end": 1798632060.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 782,
+"route": "I-80",
+"where": "Route 680 Southbound to Red Top Rd",
+"dir": "West",
+"type": "Lane",
+"lanes": "1, 2, 3",
+"of_lanes": "5",
+"work": "Maintenance Operation",
+"delay": "0",
+"start": 1798693260.0,
+"end": 1798718460.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 809,
+"route": "I-80",
+"where": "Cc/Ala Co Ln to S.F.O.B.B. T/Plaza",
+"dir": "West",
+"type": "Moving",
+"lanes": "5, RShoulder",
+"of_lanes": "5",
+"work": "Sweeping Operation",
+"delay": "Not Reported",
+"start": 1798477260.0,
+"end": 1798495260.0,
+"indefinite": false,
+"active_now": false
+},
+{
+"mi": 809,
+"route": "I-80",
+"where": "Cc/Ala Co Ln to S.F.O.B.B. T/Plaza",
+"dir": "West",
+"type": "Moving",
+"lanes": "LShoulder, Median, 1",
+"of_lanes": "5",
+"work": "Sweeping Operation",
+"delay": "Not Reported",
+"start": 1798563660.0,
+"end": 1798581660.0,
+"indefinite": false,
+"active_now": false
+}
+],
+"caltrans_text": {
+"50": "This highway information is the latest reported as of Saturday, December 26th, 2026 at 08:22 PM.\nUS 50\n[IN THE SACRAMENTO VALLEY & THE LAKE TAHOE BASIN]\nChains are required on all vehicles except 4-wheel-drive vehicles with snow\ntires on all 4 wheels from 3 mi east of Kyburz to Twin Bridges (El Dorado Co)\n[CAPITAL CITY FREEWAY]\nNo traffic restrictions are reported for this area."
+},
+"caltrans_items": {
+"50": [
+{
+"dir": "",
+"region": "IN THE SACRAMENTO VALLEY & THE LAKE TAHOE BASIN",
+"text": "Chains are required on all vehicles except 4-wheel-drive vehicles with snow tires on all 4 wheels from 3 mi east of Kyburz to Twin Bridges (El Dorado Co)",
+"kind": "R-2",
+"fresh_min": 3,
+"mountain": false
+},
+{
+"dir": "",
+"region": "CAPITAL CITY FREEWAY",
+"text": "No traffic restrictions are reported for this area.",
+"kind": "other",
+"fresh_min": 3,
+"mountain": false
+}
+]
+},
+"incidents": [],
+"nws_alerts": [
+{
+"from_mi": 663,
+"to_mi": 663,
+"event": "Winter Storm Warning",
+"severity": "Severe",
+"headline": "Winter Storm Warning issued December 26 at 4:06PM PST until December 26 at 10:00PM PST by NWS Sacramento CA",
+"ends": "2026-12-26T22:00:00-08:00",
+"what": "* WHAT...Heavy snow. Additional snow accumulations of 6 to 10 inches."
+},
+{
+"from_mi": 820,
+"to_mi": 820,
+"event": "Coastal Flood Watch",
+"severity": "Moderate",
+"headline": "Coastal Flood Watch issued December 26 at 3:11PM PST until January 1 at 10:00AM PST by NWS San Francisco CA",
+"ends": "2027-01-01T10:00:00-08:00",
+"what": "* WHAT...For the Coastal Flood Advisory, Up to 2.2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Coastal Flood\nWatch, significant coastal flooding with up to 2.2 ft of\ninundation above ground level is possible in low- lying areas\nnear"
+},
+{
+"from_mi": 820,
+"to_mi": 820,
+"event": "Coastal Flood Advisory",
+"severity": "Minor",
+"headline": "Coastal Flood Advisory issued December 26 at 3:11PM PST until December 29 at 6:00PM PST by NWS San Francisco CA",
+"ends": "2026-12-29T18:00:00-08:00",
+"what": "* WHAT...For the Coastal Flood Advisory, Up to 2.2 ft of\ninundation above ground level is possible in low-lying areas\nnear shorelines and tidal waterways. For the Coastal Flood\nWatch, significant coastal flooding with up to 2.2 ft of\ninundation above ground level is possible in low- lying areas\nnear"
+}
+],
+"worst_reason": "checkpoint feed: R-2 (8 checkpoint(s))"
+}
+}

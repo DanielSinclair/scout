@@ -1,0 +1,188 @@
+{
+ "_doc": "Overnight stop candidates for two-day plans. Only towns within max_off_mi of a route are used for it. Editable via MCP (add_overnight_town).",
+ "max_off_mi": 5,
+ "towns": [
+  {
+   "name": "Wendover, NV",
+   "lonlat": [
+    -114.037,
+    40.737
+   ]
+  },
+  {
+   "name": "Wells, NV",
+   "lonlat": [
+    -114.964,
+    41.112
+   ]
+  },
+  {
+   "name": "Elko, NV",
+   "lonlat": [
+    -115.763,
+    40.832
+   ]
+  },
+  {
+   "name": "Battle Mountain, NV",
+   "lonlat": [
+    -116.934,
+    40.642
+   ]
+  },
+  {
+   "name": "Winnemucca, NV",
+   "lonlat": [
+    -117.736,
+    40.973
+   ]
+  },
+  {
+   "name": "Lovelock, NV",
+   "lonlat": [
+    -118.473,
+    40.179
+   ]
+  },
+  {
+   "name": "Fernley, NV",
+   "lonlat": [
+    -119.252,
+    39.608
+   ]
+  },
+  {
+   "name": "Reno, NV",
+   "lonlat": [
+    -119.814,
+    39.53
+   ]
+  },
+  {
+   "name": "Truckee, CA",
+   "lonlat": [
+    -120.183,
+    39.328
+   ]
+  },
+  {
+   "name": "Sacramento, CA",
+   "lonlat": [
+    -121.494,
+    38.582
+   ]
+  },
+  {
+   "name": "Ely, NV",
+   "lonlat": [
+    -114.888,
+    39.248
+   ]
+  },
+  {
+   "name": "Eureka, NV",
+   "lonlat": [
+    -115.961,
+    39.512
+   ]
+  },
+  {
+   "name": "Austin, NV",
+   "lonlat": [
+    -117.069,
+    39.493
+   ]
+  },
+  {
+   "name": "Fallon, NV",
+   "lonlat": [
+    -118.777,
+    39.473
+   ]
+  },
+  {
+   "name": "Carson City, NV",
+   "lonlat": [
+    -119.767,
+    39.164
+   ]
+  },
+  {
+   "name": "South Lake Tahoe, CA",
+   "lonlat": [
+    -119.984,
+    38.94
+   ]
+  },
+  {
+   "name": "Susanville, CA",
+   "lonlat": [
+    -120.653,
+    40.416
+   ]
+  },
+  {
+   "name": "Quincy, CA",
+   "lonlat": [
+    -120.946,
+    39.937
+   ]
+  },
+  {
+   "name": "Oroville, CA",
+   "lonlat": [
+    -121.556,
+    39.514
+   ]
+  },
+  {
+   "name": "Tonopah, NV",
+   "lonlat": [
+    -117.23,
+    38.067
+   ]
+  },
+  {
+   "name": "Bishop, CA",
+   "lonlat": [
+    -118.395,
+    37.364
+   ]
+  },
+  {
+   "name": "Las Vegas, NV",
+   "lonlat": [
+    -115.14,
+    36.17
+   ]
+  },
+  {
+   "name": "Barstow, CA",
+   "lonlat": [
+    -117.022,
+    34.896
+   ]
+  },
+  {
+   "name": "Bakersfield, CA",
+   "lonlat": [
+    -119.019,
+    35.373
+   ]
+  },
+  {
+   "name": "St. George, UT",
+   "lonlat": [
+    -113.584,
+    37.096
+   ]
+  },
+  {
+   "name": "Cedar City, UT",
+   "lonlat": [
+    -113.061,
+    37.677
+   ]
+  }
+ ]
+}

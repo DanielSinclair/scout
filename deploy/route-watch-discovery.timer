@@ -1,0 +1,8 @@
+[Unit]
+Description=route-watch weekly camera-source check (disabled by default)
+[Timer]
+OnCalendar=Mon *-*-* 15:20:00 UTC
+RandomizedDelaySec=20min
+Persistent=true
+[Install]
+WantedBy=timers.target

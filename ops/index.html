@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Scout ops (local)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #fff; --ink: #1d1f1e; --muted: #6a6f6c; --line: #e3e1da;
+    --ok: #2f6f4f; --warn: #a86a00; --bad: #b3261e; --bar: #d9d6cc; --accent: #2f6f4f;
+    font-size: 18px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #151716; --card: #1e2120; --ink: #e9ebe8; --muted: #9aa19d; --line: #2f3432; --bar: #3a403d;
+            --ok: #6fbf94; --warn: #e0a640; --bad: #f07167; --accent: #6fbf94; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 1rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  header { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding: 1rem 1.5rem .5rem; }
+  header h1 { font-size: 1.35rem; margin: 0; font-weight: 650; letter-spacing: -.01em; }
+  header .meta { color: var(--muted); font-size: .9rem; }
+  header .status { font-weight: 600; }
+  button { font: inherit; font-size: .85rem; padding: .35rem .8rem; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); cursor: pointer; min-height: 2.2rem; }
+  button:hover { border-color: var(--muted); }
+  main { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr)); gap: 1rem; padding: .5rem 1.5rem 2rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; min-width: 0; }
+  section.wide { grid-column: 1 / -1; }
+  h2 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 .75rem;
+       font-weight: 650; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th { text-align: left; font-weight: 600; color: var(--muted); font-size: .78rem; text-transform: uppercase;
+       letter-spacing: .05em; padding: .3rem .5rem .3rem 0; border-bottom: 1px solid var(--line); }
+  td { padding: .4rem .5rem .4rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:last-child td { border-bottom: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: .85rem; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  tr.bad td { background: color-mix(in srgb, var(--bad) 9%, transparent); }
+  tr.warn td { background: color-mix(in srgb, var(--warn) 9%, transparent); }
+  .dot { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .45rem; background: var(--muted); }
+  .dot.ok { background: var(--ok); } .dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); }
+  .meter { display: grid; grid-template-columns: 7.5rem 1fr 9.5rem; gap: .75rem; align-items: center; margin: .45rem 0; }
+  .meter .lbl { font-weight: 550; }
+  .meter .val { text-align: right; font-variant-numeric: tabular-nums; font-size: .9rem; }
+  .bar { height: .7rem; background: var(--bar); border-radius: 99px; overflow: hidden; }
+  .bar > i { display: block; height: 100%; background: var(--ok); border-radius: 99px; }
+  .bar > i.warn { background: var(--warn); } .bar > i.bad { background: var(--bad); }
+  .kv { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; font-size: .92rem; margin-top: .6rem; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; }
+  .big { font-size: 1.9rem; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .note { font-size: .85rem; color: var(--muted); margin: .5rem 0 0; }
+  .banner { padding: .55rem .8rem; border-radius: 8px; margin-bottom: .75rem; font-size: .9rem;
+            background: color-mix(in srgb, var(--warn) 12%, transparent); }
+  .banner.bad { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+  .err { color: var(--bad); font-size: .9rem; }
+  pre { white-space: pre-wrap; word-break: break-word; font: .8rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+        background: var(--bg); padding: .6rem .7rem; border-radius: 8px; margin: .4rem 0; max-height: 18rem; overflow: auto; }
+  code { font: .85rem ui-monospace, SFMono-Regular, Menlo, monospace; }
+  table.jobs { table-layout: fixed; }
+  table.jobs td.res { overflow-wrap: anywhere; }
+  td .dot { flex: none; }
+  .events { max-height: 34rem; overflow: auto; }
+  .events td:first-child { white-space: nowrap; }
+  .lvl { font-size: .75rem; font-weight: 650; text-transform: uppercase; letter-spacing: .04em; }
+  select { font: inherit; font-size: .85rem; padding: .3rem .5rem; border-radius: 8px; border: 1px solid var(--line);
+           background: var(--card); color: var(--ink); min-height: 2.2rem; }
+  svg.spark { width: 100%; height: 2.4rem; display: block; }
+  svg.spark polyline { fill: none; stroke: var(--accent); stroke-width: 1.5; }
+  svg.spark line { stroke: var(--warn); stroke-dasharray: 3 3; stroke-width: 1; }
+  .sparks { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem; margin: .5rem 0; }
+  .sparks .s { font-size: .85rem; }
+  .banner.info { background: color-mix(in srgb, var(--muted) 10%, transparent); color: var(--muted); }
+  #attention { border-left: 4px solid var(--ok); padding: .8rem 1.2rem; }
+  #attention.sev-warn { border-left-color: var(--warn); } #attention.sev-bad { border-left-color: var(--bad); }
+  #attention ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+  #attention li { display: flex; align-items: baseline; gap: .1rem; }
+  #attention li .dot { transform: translateY(-.05rem); }
+  #attention li b { font-weight: 620; margin-right: .5rem; color: var(--ink); }
+  #attention .clear { font-weight: 600; color: var(--ok); }
+  .cnt { font-variant-numeric: tabular-nums; font-weight: 650; margin-right: .35rem; }
+  details summary { cursor: pointer; color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+  @media (max-width: 40rem) { main { grid-template-columns: 1fr; padding: .5rem .75rem 2rem; } .meter { grid-template-columns: 5.5rem 1fr 7rem; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Scout ops</h1>
+  <span class="status" id="status">loading…</span>
+  <span class="meta" id="meta"></span>
+  <span style="flex:1"></span>
+  <button id="refresh" type="button">Refresh</button>
+</header>
+<main>
+  <section id="attention" class="wide" aria-live="polite"><h2>Needs attention</h2><div class="muted">checking…</div></section>
+  <section id="machine"><h2>Machine</h2><div class="muted">loading…</div></section>
+  <section id="services"><h2>Services</h2><div class="muted">loading…</div></section>
+  <section id="upstreams" class="wide"><h2>Upstreams</h2><div class="muted">loading…</div></section>
+  <section id="backlog" class="wide"><h2>Failing requests</h2><div class="muted">loading…</div></section>
+  <section id="usage" class="wide"><h2>Usage (24 h)</h2><div class="muted">loading…</div></section>
+  <section id="feedback" class="wide"><h2>Feedback</h2><div class="muted">loading…</div></section>
+  <section id="events" class="wide"><h2>Events <select id="level" aria-label="Filter events by level">
+    <option value="-mcp">all but MCP calls</option><option value="">all levels</option><option>error</option><option>warn</option><option>info</option><option>mcp</option>
+  </select></h2><div class="muted">loading…</div></section>
+  <section id="cost"><h2>Cost</h2><div class="muted">loading…</div></section>
+  <section id="scaling"><h2>Scaling</h2><div class="muted">loading…</div></section>
+</main>
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const num = (x, d = 0) => (x == null || isNaN(x)) ? "–" : Number(x).toLocaleString(undefined, {maximumFractionDigits: d, minimumFractionDigits: d});
+const money = (x) => x == null ? "–" : "$" + Number(x).toFixed(2);
+const sev = (p, w = 75, b = 90) => p == null ? "" : p >= b ? "bad" : p >= w ? "warn" : "ok";
+const gb = (bytes) => num(bytes / 2 ** 30, 1) + " GB";
+const ago = (s) => s == null ? "–" : s < 90 ? `${Math.round(s)} s` : s < 5400 ? `${Math.round(s / 60)} min` : s < 172800 ? `${num(s / 3600, 1)} h` : `${num(s / 86400, 1)} d`;
+const tsAgo = (ts) => ago(Math.max(0, Date.now() / 1000 - ts));
+// systemd timestamps look like "Sun 2026-12-27 03:30:25 UTC"
+const sdAgo = (t) => { if (!t) return ""; const m = t.match(/(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) UTC/); if (!m) return esc(t); const ts = Date.parse(`${m[1]}T${m[2]}Z`) / 1000; return `<span title="${esc(t)}">${tsAgo(ts)} ago</span>`; };
+const head = (title, extra = "") => `<h2><span>${esc(title)}</span>${extra}</h2>`;
+const errBox = (e) => `<div class="err">${esc(e)}</div>`;
+
+// A unit is "bad" when it failed or keeps restarting without ever reaching active (crash loop).
+function unitSev(u) {
+  const timer = u.unit.endsWith(".timer"), oneshot = u.active === "inactive" && u.result === "success";
+  if (u.active === "failed" || (u.result && u.result !== "success") || u.sub === "auto-restart") return "bad";
+  if (u.active === "activating" && u.restarts >= 3) return "bad";
+  if (u.active === "active" || (oneshot && !timer)) return "ok";
+  if (u.active === "activating" && !u.restarts) return "ok";  // oneshot running right now (e.g. health check)
+  return "warn";
+}
+function meter(label, pct, valText, w, b) {
+  const p = Math.max(0, Math.min(100, pct || 0));
+  return `<div class="meter"><span class="lbl">${esc(label)}</span><div class="bar" role="meter" aria-valuenow="${num(p)}" aria-valuemin="0" aria-valuemax="100" aria-label="${esc(label)}"><i class="${sev(pct, w, b)}" style="width:${p}%"></i></div><span class="val">${valText}</span></div>`;
+}
+function spark(vals, thr) {
+  if (!vals || vals.length < 2) return `<div class="muted small">not enough samples</div>`;
+  const W = 200, H = 40, max = 100;
+  const pts = vals.map((v, i) => `${(i / (vals.length - 1) * W).toFixed(1)},${(H - Math.min(v, max) / max * H).toFixed(1)}`).join(" ");
+  const y = H - thr / max * H;
+  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${W}" y1="${y}" y2="${y}"/><polyline points="${pts}"/></svg>`;
+}
+async function get(path) {
+  const r = await fetch(path, {cache: "no-store"});
+  if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+  return r.json();
+}
+
+// ------------------------------------------------------------------ Machine + Services
+function renderOverview(o) {
+  const r = o.remote || {}, h = o.health || {}, st = o.storage || {};
+  let m = head("Machine");
+  if (r.error) m += errBox("ssh: " + r.error);
+  else {
+    const cores = r.nproc || 1, [l1, l5, l15] = r.load || [];
+    m += meter("CPU load", (l5 / cores) * 100, `${num(l1, 2)} / ${num(l5, 2)} / ${num(l15, 2)}`, 70, 100);
+    const mem = (r.free || {}).mem || {}, sw = (r.free || {}).swap || {};
+    m += meter("Memory", mem.pct, `${num(mem.total - mem.available)} / ${num(mem.total)} MB`, 80, 90);
+    m += meter("Swap", sw.pct, `${num(sw.used)} / ${num(sw.total)} MB`, 30, 60);
+    for (const d of r.df || []) {
+      const name = d.mount === "/" ? "Disk /" : "Volume";
+      m += meter(name, d.pct, `${gb(d.used)} / ${gb(d.size)}`, 80, 90);
+    }
+    m += `<dl class="kv">`;
+    m += `<dt>Uptime</dt><dd>${ago(r.uptime_s)} · ${cores} vCPU</dd>`;
+    const dfRoot = (r.df || []).find((d) => d.mount === "/");
+    if (h.disk_days_until_full != null) m += `<dt>Disk full in</dt><dd class="${h.disk_days_until_full < 14 ? "warn" : ""}">~${num(h.disk_days_until_full, 1)} days at the current rate</dd>`;
+    if (st.du && st.du.length) {
+      const item = (x, pre) => `${esc(x.path.replace(pre, ""))} <b>${num(x.mb / 1024, 1)} GB</b>`;
+      const big = st.du.filter((x) => x.mb >= 50);
+      const vol = big.filter((x) => x.path.startsWith("/mnt/")), root = big.filter((x) => !x.path.startsWith("/mnt/"));
+      if (root.length) m += `<dt>Data dir</dt><dd>${root.map((x) => item(x, r.datadir + "/")).join(" · ")}</dd>`;
+      if (vol.length) m += `<dt>Volume</dt><dd>${vol.map((x) => item(x, x.path.replace(/[^/]+$/, ""))).join(" · ")}</dd>`;
+    }
+    if (st.datadir_mount) {
+      const onRoot = st.datadir_mount.split(/\s+/)[0] === "/";
+      m += `<dt>Mounted</dt><dd>${esc(r.datadir)} on <code>${esc(st.datadir_mount)}</code>${onRoot && (r.df || []).some((d) => d.mount.startsWith("/mnt/")) ? ` <span class="warn">— on the root disk, not the volume</span>` : ""}</dd>`;
+    }
+    m += `</dl>`;
+  }
+  $("machine").innerHTML = m;
+
+  let s = head("Services");
+  if (r.units) {
+    s += `<table><thead><tr><th>Unit</th><th>State</th><th class="n">Since / last</th><th class="n">Mem</th></tr></thead><tbody>`;
+    const rank = {bad: 0, warn: 1, ok: 2};
+    for (const u of [...r.units].sort((a, b) => rank[unitSev(a)] - rank[unitSev(b)])) {
+      const timer = u.unit.endsWith(".timer"), cls = unitSev(u);
+      const when = timer ? (u.last_trigger ? "ran " + sdAgo(u.last_trigger) : "") : (u.since ? "up " + sdAgo(u.since) : "");
+      s += `<tr class="${cls === "bad" ? "bad" : ""}"><td><span class="dot ${cls}"></span>${esc(u.unit.replace(/\.service$/, ""))}</td><td>${esc(u.active)}/${esc(u.sub)}${u.restarts ? ` <span class="${cls === "bad" ? "bad" : "warn"} small">${u.restarts} restarts${cls === "bad" && u.active === "activating" ? " — crash-looping" : ""}</span>` : ""}${u.result && u.result !== "success" ? ` <span class="bad small">${esc(u.result)}</span>` : ""}</td><td class="n small">${when}</td><td class="n small">${u.memory_mb != null ? num(u.memory_mb) + " MB" : ""}</td></tr>`;
+    }
+    s += `</tbody></table>`;
+  }
+  s += `<dl class="kv">`;
+  if (h.collector_heartbeat != null) s += `<dt>Collector heartbeat</dt><dd class="${h.collector_alive ? "ok" : "bad"}">${esc(h.collector_heartbeat)}${h.collector_alive ? "" : " — stale"}</dd>`;
+  if (h.status) s += `<dt>Self-check</dt><dd class="${h.status === "OK" ? "ok" : "bad"}">${esc(h.status)}</dd>`;
+  // queue / job runner
+  const jdb = r.jobsdb;
+  if (o.jobs) s += `<dt>Jobs (${esc(o.jobs_tool)})</dt><dd><pre>${esc(typeof o.jobs === "string" ? o.jobs : JSON.stringify(o.jobs, null, 1))}</pre></dd>`;
+  else if (jdb) {
+    const q = Object.entries(jdb.queues || {});
+    s += `<dt>Queue (jobs.db)</dt><dd>${q.length ? q.map(([k, v]) => `${esc(k)}: ${v.task || 0} queued, ${v.schedule || 0} scheduled`).join("<br>") : "empty"}</dd>`;
+  } else s += `<dt>Queue</dt><dd class="muted">no job queue yet (waiting on the Huey job runner / job status tool)</dd>`;
+  s += `</dl>`;
+  if (h.jobs && Object.keys(h.jobs).length) {
+    s += `<table class="jobs" style="margin-top:.75rem"><thead><tr><th style="width:7rem">Job</th><th class="n" style="width:6.5rem">Last OK</th><th>Result</th></tr></thead><tbody>`;
+    for (const [k, v] of Object.entries(h.jobs).sort()) {
+      const res = typeof v.result === "string" ? v.result : JSON.stringify(v.result);
+      const bad = /error|fail|403|429|timeout/i.test(res || "");
+      s += `<tr class="${bad ? "warn" : ""}"><td>${esc(k)}</td><td class="n small">${esc(v.last_ok)}</td><td class="small res" title="${esc(res)}">${esc((res || "").replace(/[{}"]/g, "").replace(/,/g, ", ").slice(0, 120))}</td></tr>`;
+    }
+    s += `</tbody></table>`;
+  }
+  if (o.mcp_error) s += errBox("admin MCP: " + o.mcp_error);
+  if (r.journal && r.journal.length) {
+    s += `<details><summary>journal warnings (last ${r.journal.length})</summary><pre>${esc(r.journal.slice(-30).join("\n"))}</pre></details>`;
+  }
+  $("services").innerHTML = s;
+  return h.status;
+}
+
+// ------------------------------------------------------------------ Upstreams
+function renderUsage(u) {
+  let s = head("Upstreams", `<span class="muted small" style="text-transform:none;letter-spacing:0">${u.source === "usage_report" ? "usage_report" : "last hour"}</span>`);
+  if (u.error) { $("upstreams").innerHTML = s + errBox(u.error); return; }
+  const hrank = (h) => h.blocked ? 0 : (h.s403 || h.s429 || h.err) ? 1 : 2;
+  const hosts = [...(u.hosts || [])].sort((a, b) => hrank(a) - hrank(b));
+  const blocked = hosts.filter((h) => h.blocked);
+  if (u.waiting) s += `<div class="banner info">Per-day counts, 403/429, back-off and caps will show here once <code>usage_report</code> is deployed${/not deployed/.test(u.waiting) ? "" : ` (${esc(u.waiting)})`}. For now: last-hour counts from machine_health.</div>`;
+  if (blocked.length) s += `<div class="banner bad"><b>Blocked or backing off:</b> ${blocked.map((h) => esc(h.host)).join(", ")}</div>`;
+  if (u.source === "usage_report") {
+    s += `<table><thead><tr><th>Host</th><th class="n">Requests</th><th class="n">Cache</th><th class="n">Errors</th><th class="n">403</th><th class="n">429</th><th>Back-off until</th><th class="n">Cap used</th></tr></thead><tbody>`;
+    for (const h of hosts) {
+      const errs = (h.s4xx || 0) + (h.s5xx || 0) + (h.neterr || 0);
+      const cls = h.blocked ? "bad" : h.touchy ? "warn" : "";
+      s += `<tr class="${cls}"><td>${esc(h.host)}${h.touchy ? ' <span class="small muted">watch</span>' : ""}</td><td class="n">${num(h.requests)}</td><td class="n">${num(h.cache)}</td><td class="n">${num(errs)}</td><td class="n ${h.s403 ? "bad" : ""}">${num(h.s403)}</td><td class="n ${h.s429 ? "bad" : ""}">${num(h.s429)}</td><td class="small">${h.backoff_until ? esc(h.backoff_until) : ""}</td><td class="n">${h.cap_used_pct != null ? num(h.cap_used_pct) + "%" : ""}</td></tr>`;
+    }
+    s += `</tbody></table>`;
+    if (u.open_meteo) s += `<p class="note">Open-Meteo budget: ${num(u.open_meteo.used_weighted)} / ${num(u.open_meteo.budget)} (${num(u.open_meteo.pct)}%)</p>`;
+    if (u.camera_queue) s += renderCamQueue(u.camera_queue);
+  } else {
+    const kinds = [...new Set(hosts.flatMap((h) => Object.keys(h).filter((k) => !["host", "touchy", "blocked"].includes(k))))];
+    const order = ["net", "cache", "negcache", "err"].filter((k) => kinds.includes(k)).concat(kinds.filter((k) => !["net", "cache", "negcache", "err"].includes(k)));
+    s += `<table><thead><tr><th>Host</th>${order.map((k) => `<th class="n">${esc(k)} / h</th>`).join("")}</tr></thead><tbody>`;
+    for (const h of hosts) {
+      const cls = h.blocked ? "bad" : (h.touchy || h.err) ? "warn" : "";
+      s += `<tr class="${cls}"><td>${esc(h.host)}${h.touchy ? ' <span class="small muted">watch</span>' : ""}</td>${order.map((k) => `<td class="n ${k === "err" && h[k] ? "bad" : ""}">${h[k] ? num(h[k]) : ""}</td>`).join("")}</tr>`;
+    }
+    s += `</tbody></table>`;
+  }
+  $("upstreams").innerHTML = s;
+}
+
+// Camera fetch scheduler (service/camqueue.py): queue depth by tier, waits, per-host rate / errors / breaker.
+function renderCamQueue(q) {
+  if (q.error) return `<h3 class="small">Camera queue</h3>` + errBox(q.error);
+  const qq = q.queue || {}, w = q.wait_s || {}, t = q.totals || {};
+  const age = q.ts ? Math.round(Date.now() / 1000 - q.ts) : null;
+  let s = `<h3 class="small">Camera queue <span class="muted small">${age != null ? `updated ${num(age)} s ago` : ""}</span></h3>`;
+  if (age != null && age > 120) s += `<div class="banner bad">Camera scheduler metrics are ${num(age)} s old: is the collector running?</div>`;
+  if ((qq.overdue || 0) > 0) s += `<div class="banner info">${num(qq.overdue)} camera jobs overdue</div>`;
+  s += `<p class="note">depth ${num(qq.depth || 0)} (${Object.entries(qq.by_tier || {}).map(([k, v]) => `${esc(k)} ${num(v)}`).join(", ") || "empty"}) · in flight ${num(qq.inflight || 0)}/${num((q.limits || {}).workers || 0)} · oldest wait ${num(qq.oldest_wait_s || 0)} s · wait p50 ${w.p50 ?? "-"} s, p95 ${w.p95 ?? "-"} s · since start: fetched ${num(t.fetched || 0)}, 304 ${num(t.not_modified || 0)}, unchanged ${num(t.unchanged || 0)}, errors ${num(t.error || 0)}, expired ${num(t.expired || 0)}, skipped (host blocked) ${num(t.skipped_blocked || 0)}, deduped ${num(t.deduped || 0)}</p>`;
+  const sw = q.sweep || {};
+  if (sw.catalog != null) {
+    const pct = sw.reachable ? Math.round(100 * (sw.checked_60m || 0) / sw.reachable) : 0;
+    s += `<p class="note"><b>Full-catalog sweep</b>${sw.paused ? ' <span class="bad">PAUSED (disk)</span>' : ""}${sw.retention_tight ? " · retention shortened (disk)" : ""}: ${num(sw.catalog)} cameras in catalog, ${num(sw.reachable)} on reachable hosts, ${num(sw.checked_60m || 0)} checked in the last 60 min (${pct}%), 2 h coverage ${sw.coverage_2h != null ? Math.round(sw.coverage_2h * 100) + "%" : "–"}, median age ${sw.median_age_s != null ? num(sw.median_age_s / 60) + " min" : "–"} · CPU ${sw.cpu != null ? Math.round(sw.cpu * 100) + "%" : "–"}, cadence x${sw.adapt ?? 1}</p>`;
+    const sh = Object.entries(sw.hosts || {}).sort((a, b) => b[1].catalog - a[1].catalog);
+    s += `<table><thead><tr><th>Sweep host</th><th class="n">cameras</th><th class="n">checked 60 min</th><th class="n">never</th><th class="n">median age</th><th class="n">oldest</th><th class="n">cadence</th></tr></thead><tbody>`;
+    for (const [h, e] of sh) s += `<tr class="${e.reachable ? "" : "bad"}"><td>${esc(h)}${e.reachable ? "" : ' <span class="small">blocked</span>'}</td><td class="n">${num(e.catalog)}</td><td class="n">${num(e.checked_60m)}</td><td class="n">${num(e.never)}</td><td class="n">${e.median_age_s != null ? num(e.median_age_s / 60) + " min" : "–"}</td><td class="n">${e.oldest_s != null ? num(e.oldest_s / 3600, 1) + " h" : "–"}</td><td class="n">${e.cadence_s != null ? num(e.cadence_s / 60) + " min" : "–"}</td></tr>`;
+    s += `</tbody></table>`;
+  }
+  const hosts = Object.entries(q.hosts || {}).sort((a, b) => (b[1].req_per_min_5m || 0) - (a[1].req_per_min_5m || 0));
+  if (!hosts.length) return s;
+  s += `<table><thead><tr><th>Camera host</th><th class="n">req/min (5 min)</th><th class="n">in flight</th><th class="n">fetched</th><th class="n">304 / same</th><th class="n">errors</th><th class="n">skipped</th><th>Breaker</th></tr></thead><tbody>`;
+  for (const [h, e] of hosts) {
+    const open = e.breaker === "open" || e.shared_backoff_until;
+    const until = e.breaker_until || e.shared_backoff_until;
+    s += `<tr class="${open ? "bad" : e.errors_5m ? "warn" : ""}"><td>${esc(h)}</td><td class="n">${num(e.req_per_min_5m || 0)}</td><td class="n">${num(e.inflight || 0)}/${num((e.policy || {}).concurrency || 1)}</td><td class="n">${num(e.fetched || 0)}</td><td class="n">${num((e.not_modified || 0) + (e.unchanged || 0))}</td><td class="n ${e.errors_5m ? "bad" : ""}">${num(e.error || 0)}</td><td class="n">${num((e.skipped_blocked || 0) + (e.expired || 0))}</td><td class="small">${open ? `OPEN until ${esc(new Date(until * 1000).toISOString().slice(11, 16))}Z${e.breaker_reason ? " · " + esc(e.breaker_reason) : ""}` : esc(e.breaker || "closed")}</td></tr>`;
+  }
+  return s + `</tbody></table>`;
+}
+
+// ------------------------------------------------------------------ Failing requests (docs/REQUEST_BACKLOG.md)
+function renderBacklog(b) {
+  let s = head("Failing requests", `<span class="muted small" style="text-transform:none;letter-spacing:0">last 24 h · docs/REQUEST_BACKLOG.md</span>`);
+  if (b.error) { $("backlog").innerHTML = s + errBox(b.error); return; }
+  const items = b.items || [], open = items.filter((e) => (e.section === "Open" || e.section === "Investigating" || e.recurring) && e.count);
+  const counts = {};
+  for (const e of items) counts[e.section] = (counts[e.section] || 0) + 1;
+  s += `<p class="note">${["Open", "Investigating", "Resolved", "Won't fix"].map((k) => `${esc(k)}: ${counts[k] || 0}`).join(" · ")}</p>`;
+  if (!open.length) { $("backlog").innerHTML = s + `<div class="clear">No open failing requests.</div>`; return; }
+  s += `<table><thead><tr><th class="n">24 h</th><th>Kind</th><th>Host · pattern</th><th>Last</th><th>Status</th></tr></thead><tbody>`;
+  for (const e of open.slice(0, 10)) {
+    const cls = e.recurring || /^(403|429)$/.test(e.kind) ? "bad" : "warn";
+    s += `<tr class="${cls}"><td class="n">${num(e.count)}</td><td>${esc(e.kind)}</td><td>${esc(e.host)}<span class="small muted"> ${esc(e.pattern)}</span></td><td class="small">${e.last ? tsAgo(e.last) + " ago" : ""}</td><td class="small">${e.recurring ? "RECURRING · " : ""}${esc(e.section)}${e.cause && !/to investigate/.test(e.cause) ? " · " + esc(e.cause) : ""}</td></tr>`;
+  }
+  s += `</tbody></table>`;
+  if (open.length > 10) s += `<p class="note">+${open.length - 10} more in docs/REQUEST_BACKLOG.md</p>`;
+  $("backlog").innerHTML = s;
+}
+
+// ------------------------------------------------------------------ Feedback (report_issue / request_route / request_data)
+function renderFeedback(f) {
+  let s = head("Feedback", `<span class="muted small" style="text-transform:none;letter-spacing:0">from users &amp; models · triage with update_feedback</span>`);
+  if (f.error) { $("feedback").innerHTML = s + errBox(f.error); return; }
+  const c = f.counts || {}, items = f.items || [];
+  s += `<p class="note">Open: ${num(c.open || 0)} · Investigating: ${num(c.investigating || 0)} · Resolved: ${num(c.resolved || 0)} · Won't fix: ${num(c.wont_fix || 0)} · last 24 h: ${num(f.last_24h || 0)}</p>`;
+  if (!items.length) { $("feedback").innerHTML = s + `<div class="clear">No open feedback.</div>`; return; }
+  s += `<table><thead><tr><th class="n">#</th><th>When</th><th>Tool · kind</th><th>Where</th><th>Message</th></tr></thead><tbody>`;
+  for (const e of items.slice(0, 10)) {
+    const where = [e.route, e.pass_name, e.camera_id && "cam " + e.camera_id, e.location].filter(Boolean).join(" · ");
+    const cls = e.kind === "broken" || e.kind === "wrong_data" ? "warn" : "";
+    s += `<tr class="${cls}"><td class="n">${num(e.id)}</td><td class="small">${e.ts ? tsAgo(e.ts) + " ago" : ""}</td><td>${esc(e.tool)}<span class="small muted"> ${esc(e.kind || "")} · ${esc(e.source || "")}</span></td><td class="small">${esc(where)}</td><td class="small">${esc(String(e.message || "").slice(0, 200))}</td></tr>`;
+  }
+  s += `</tbody></table>`;
+  if (items.length > 10) s += `<p class="note">+${items.length - 10} more: list_feedback on the admin MCP</p>`;
+  $("feedback").innerHTML = s;
+}
+
+// ------------------------------------------------------------------ Events
+// Collapse "us50: <HTTPError 403>", "i80: <HTTPError 403>"… into one row with a count and the keys.
+function groupEvents(rows) {
+  const by = new Map(), out = [];
+  for (const r of rows) {
+    let m = String(r.msg ?? "").match(/^([^:<>]{1,30}?): (.+)$/s);
+    if (m && /^[\d.,% ]+$/.test(m[2])) m = null;  // "corridors tracked: 24" is a value, not a key prefix
+    const msg = m ? m[2] : String(r.msg ?? ""), key = `${r.level}|${r.source}|${msg}`;
+    let g = by.get(key);
+    if (!g) { g = {level: r.level, source: r.source, msg, ts: r.ts, n: 0, keys: []}; by.set(key, g); out.push(g); }
+    g.n++; g.ts = Math.max(g.ts, r.ts);
+    if (m && !g.keys.includes(m[1])) g.keys.push(m[1]);
+  }
+  return out;
+}
+function renderEvents(e) {
+  const sel = $("level").outerHTML;
+  let s = `<h2><span>Events</span>${sel}</h2>`;
+  if (e.error) s += errBox(e.error);
+  const rows = e.events || [], groups = groupEvents(rows);
+  s += `<div class="events"><table><thead><tr><th style="width:7rem">Last seen</th><th style="width:5rem">Level</th><th style="width:8rem">Source</th><th>Message</th></tr></thead><tbody>`;
+  for (const g of groups) {
+    const cls = /error|crit/.test(g.level) ? "bad" : /warn/.test(g.level) ? "warn" : "muted";
+    const t = new Date(g.ts * 1000);
+    const keys = g.keys.length ? `<span class="muted"> · ${g.keys.slice(0, 8).map(esc).join(", ")}${g.keys.length > 8 ? ` +${g.keys.length - 8}` : ""}</span>` : "";
+    s += `<tr><td class="small" title="${esc(t.toLocaleString())}">${tsAgo(g.ts)} ago</td><td><span class="lvl ${cls}">${esc(g.level)}</span></td><td class="small">${esc(g.source)}</td><td class="small">${g.n > 1 ? `<span class="cnt ${cls}">×${g.n}</span>` : ""}${esc(g.msg)}${keys}</td></tr>`;
+  }
+  if (!rows.length) s += `<tr><td colspan="4" class="muted">no events</td></tr>`;
+  s += `</tbody></table></div>`;
+  if (rows.length) s += `<p class="note">Last ${rows.length} events, repeats grouped (the part before “:” is listed after the message).</p>`;
+  const level = $("level").value;
+  $("events").innerHTML = s;
+  $("level").value = level;
+  $("level").onchange = () => loadEvents();
+}
+
+// ------------------------------------------------------------------ Cost
+function renderCost(c) {
+  let s = head("Cost");
+  if (c.error) { $("cost").innerHTML = s + errBox(c.error); return; }
+  s += `<div style="display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:.5rem">
+    <div><div class="muted small">DigitalOcean month to date</div><div class="big">${money(c.mtd_do)}</div></div>
+    <div><div class="muted small">Run rate / month</div><div class="big">${money(c.run_rate_monthly)}</div></div></div>`;
+  s += `<table><tbody>`;
+  for (const l of c.lines) s += `<tr><td>${esc(l.name)}${l.note ? `<br><span class="muted small">${esc(l.note)}</span>` : ""}</td><td class="n">${money(l.monthly)}/mo</td></tr>`;
+  s += `</tbody></table>`;
+  s += `<p class="note">${num(c.month_elapsed_pct)}% of the month elapsed; DO usage on that pace ≈ ${money(c.projected_do_linear)} (DO balance generated ${esc((c.do_balance || {}).generated_at || "?")}).</p>`;
+  if (c.cloudflare && c.cloudflare.error) s += `<p class="note err">Cloudflare: ${esc(c.cloudflare.error)}</p>`;
+  $("cost").innerHTML = s;
+}
+
+// ------------------------------------------------------------------ Scaling
+function renderScaling(x) {
+  let s = head("Scaling");
+  if (x.error) { $("scaling").innerHTML = s + errBox(x.error); return; }
+  const r = x.recommendation, cur = r.current, ser = x.series || {};
+  const title = r.action === "resize" ? `Resize to ${esc(r.target.slug)} (${money(r.target.price_monthly)}/mo, +${money(r.delta_monthly)})`
+    : r.action === "disk" ? "Root disk filling — free space, don't resize" : "No resize needed";
+  s += `<div class="big ${r.action === "none" ? "ok" : r.action === "resize" ? "warn" : "warn"}" style="font-size:1.35rem">${title}</div>`;
+  const why = [...(r.reasons || []).map(esc), r.disk_warning ? `<span class="warn">${esc(r.disk_warning)}</span>` : ""].filter(Boolean);
+  if (why.length) s += `<p class="small" style="margin:.3rem 0">${why.join(" · ")}</p>`;
+  s += `<p class="small muted" style="margin:.2rem 0">Now: ${esc(cur.slug)} · ${num(cur.memory / 1024, 0)} GB RAM · ${cur.vcpus} vCPU · ${cur.disk} GB disk · ${money(cur.price_monthly)}/mo</p>`;
+  const sp = (name, k, thr) => { const v = ser[k] || {}; return `<div class="s"><b>${name}</b> p95 ${v.p95 != null ? num(v.p95) + "%" : "–"} <span class="muted">max ${v.max != null ? num(v.max) + "%" : "–"} · ${v.n || 0} pts</span>${spark(v.spark, thr)}</div>`; };
+  s += `<div class="sparks">${sp("Memory", "mem", 80)}${sp("CPU", "cpu", 80)}${sp("Disk /", "disk", 80)}</div>`;
+  s += `<p class="note">DigitalOcean monitoring, last ${ser.hours || 24} h. Dashed line = threshold.</p>`;
+  if (r.command) {
+    s += `<pre id="cmd">${esc(r.command)}</pre><button type="button" id="copy">Copy command</button> <span class="muted small">Not run from here. ~1–3 min downtime; no --resize-disk so it can be reversed.</span>`;
+  }
+  for (const n of r.notes || []) s += `<p class="note">${esc(n)}</p>`;
+  s += `<details><summary>sizes offered in this region</summary><p class="small">${(x.region_sizes || []).map(esc).join(", ")}</p></details>`;
+  $("scaling").innerHTML = s;
+  const btn = $("copy");
+  if (btn) btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(r.command); btn.textContent = "Copied"; }
+    catch { const rg = document.createRange(); rg.selectNodeContents($("cmd")); getSelection().removeAllRanges(); getSelection().addRange(rg); btn.textContent = "Selected — press ⌘C"; }
+    setTimeout(() => (btn.textContent = "Copy command"), 2500);
+  };
+}
+
+// ------------------------------------------------------------------ loading
+const S = {};  // last payload per section, for the attention summary
+async function section(id, path, render) {
+  try { const d = await get(path); S[id] = d; return render(d); }
+  catch (e) { S[id] = {error: e.message}; const h = $(id).querySelector("h2"); $(id).innerHTML = (h ? h.outerHTML : "") + errBox(e.message); }
+}
+
+// ------------------------------------------------------------------ Needs attention (problems first)
+function collectIssues() {
+  const out = [], add = (lvl, title, detail = "") => out.push({lvl, title, detail});
+  const o = S.machine || {}, r = o.remote || {}, h = o.health || {};
+  if (o.error) add("bad", "Overview unavailable", o.error);
+  if (r.error) add("bad", "Can't reach the droplet over SSH", r.error);
+  for (const u of r.units || []) {
+    if (unitSev(u) !== "bad") continue;
+    const name = u.unit.replace(/\.service$/, "");
+    add("bad", u.active === "activating" ? `${name} is crash-looping` : `${name} ${u.active === "failed" ? "failed" : "is unhealthy"}`,
+        `${u.active}/${u.sub}${u.restarts ? ` · ${u.restarts} restarts` : ""}${u.result && u.result !== "success" ? ` · ${u.result}` : ""}`);
+  }
+  const selfDisk = h.status && h.status !== "OK" && /disk/i.test(h.status);
+  for (const d of r.df || []) {
+    let lvl = sev(d.pct, 80, 90);
+    if (lvl === "warn" && d.mount === "/" && selfDisk) lvl = "bad";  // the droplet's own self-check already calls it a problem
+    if (lvl !== "ok") add(lvl, `${d.mount === "/" ? "Root disk" : "Volume"} ${num(d.pct)}% full`, `${gb(d.avail)} free${d.mount === "/" && h.disk_days_until_full != null ? ` · ~${num(h.disk_days_until_full, 1)} days to full` : ""}`);
+  }
+  const st = o.storage || {};
+  if (st.datadir_mount && st.datadir_mount.split(/\s+/)[0] === "/" && (r.df || []).some((d) => d.mount.startsWith("/mnt/")))
+    add("warn", "Data dir is on the root disk", `${r.datadir} — the attached volume has room`);
+  const mem = ((r.free || {}).mem || {}).pct, sw = ((r.free || {}).swap || {}).pct;
+  if (mem >= 85) add(sev(mem, 85, 95), `Memory ${num(mem)}% used`);
+  if (sw >= 30) add(sev(sw, 30, 60), `Swap ${num(sw)}% used`);
+  if (h.collector_heartbeat != null && !h.collector_alive) add("bad", "Collector heartbeat is stale", String(h.collector_heartbeat));
+  if (h.status && h.status !== "OK" && !(/disk/i.test(h.status) && out.some((i) => /disk/i.test(i.title))))
+    add("bad", "Self-check: " + h.status);
+  const u = S.upstreams || {};
+  const blocked = (u.hosts || []).filter((x) => x.blocked).map((x) => x.host);
+  if (blocked.length) add("bad", `Upstream blocked or backing off: ${blocked.join(", ")}`);
+  for (const g of S.eventGroups || []) {
+    if (!/error|crit/.test(g.level) || Date.now() / 1000 - g.ts > 3600) continue;
+    if (/40[13]|429|forbidden|too many/i.test(g.msg))
+      add("bad", `${g.source}: ${g.msg.replace(/[<>]/g, "")}`, `${g.n}×${g.keys.length ? ` · ${g.keys.slice(0, 6).join(", ")}${g.keys.length > 6 ? ` +${g.keys.length - 6}` : ""}` : ""} · latest ${tsAgo(g.ts)} ago`);
+  }
+  for (const e of (S.backlog || {}).items || [])
+    if (e.recurring) add("warn", `Resolved request failing again: ${e.host} ${e.pattern} (${e.kind})`, `${num(e.count)}× in 24 h`);
+  const x = S.scaling || {};
+  if (x.recommendation && x.recommendation.action === "resize") add("warn", "Scaling suggests a resize", `to ${x.recommendation.target ? x.recommendation.target.slug : "a larger size"}`);
+  const quiet = [];
+  if (o.mcp_error) quiet.push("admin MCP: " + o.mcp_error);
+  if (u.error) quiet.push("upstream usage: " + u.error);
+  const fbOpen = ((S.feedback || {}).items || []).filter((e) => e.kind === "broken" || e.kind === "wrong_data").length;
+  if (fbOpen) add("warn", `${fbOpen} open user report${fbOpen > 1 ? "s" : ""} of broken or wrong data`, "see Feedback");
+  for (const k of ["cost", "scaling", "events", "backlog", "feedback"]) if ((S[k] || {}).error) quiet.push(`${k}: ${S[k].error}`);
+  return {issues: out.sort((a, b) => (a.lvl === "bad" ? 0 : 1) - (b.lvl === "bad" ? 0 : 1)), quiet};
+}
+function renderAttention() {
+  const {issues, quiet} = collectIssues(), el = $("attention");
+  const worst = issues.some((i) => i.lvl === "bad") ? "bad" : issues.length ? "warn" : "ok";
+  let s = head("Needs attention");
+  s += issues.length ? `<ul>${issues.map((i) => `<li><span class="dot ${i.lvl}"></span><b>${esc(i.title)}</b><span class="muted small">${esc(i.detail)}</span></li>`).join("")}</ul>`
+                     : `<div class="clear">Nothing needs action.</div>`;
+  if (quiet.length) s += `<p class="note">Couldn't load: ${quiet.map(esc).join(" · ")}</p>`;
+  el.innerHTML = s;
+  el.className = "wide sev-" + worst;
+  const st = $("status");
+  const nb = issues.filter((i) => i.lvl === "bad").length;
+  st.textContent = worst === "ok" ? "● all clear" : nb ? `● ${nb} problem${nb > 1 ? "s" : ""}${issues.length > nb ? ` · ${issues.length - nb} warning${issues.length - nb > 1 ? "s" : ""}` : ""}` : `● ${issues.length} warning${issues.length > 1 ? "s" : ""}`;
+  st.className = "status " + worst;
+}
+// ------------------------------------------------------------------ Usage (PostHog headline numbers, or the droplet's client_log)
+function renderUsageStats(u) {
+  let s = head("Usage (24 h)", `<span class="muted small" style="text-transform:none;letter-spacing:0">${esc(u.source || "")}</span>`);
+  if (u.error) { $("usage").innerHTML = s + errBox(u.error); return; }
+  const v = (k) => (u[k] == null ? "–" : num(u[k]));
+  const err = u.mcp_calls_24h ? ` (${((100 * (u.mcp_errors_24h || 0)) / u.mcp_calls_24h).toFixed(1)} %)` : "";
+  s += `<p class="note">MCP calls: ${v("mcp_calls_24h")} · errors: ${v("mcp_errors_24h")}${err} · MCP sessions: ${v("mcp_sessions_24h")} · daily users: ${v("users_24h")}</p>`;
+  if ("landing_views_24h" in u)
+    s += `<p class="note">Landing views: ${v("landing_views_24h")} · Copy MCP URL: ${v("copies_24h")} · rate-limited: ${v("rate_limited_24h")} · upstream blocks: ${v("upstream_blocked_24h")} · events this month: ${v("events_this_month")} / 1,000,000</p>`;
+  const t = u.tools_24h || [];
+  if (t.length) {
+    s += `<table><thead><tr><th>Tool</th><th>Client</th><th class="n">Calls</th></tr></thead><tbody>`;
+    for (const r of t.slice(0, 12)) s += `<tr><td>${esc(r.tool)}</td><td class="small">${esc(r.client)}</td><td class="n">${num(r.calls)}</td></tr>`;
+    s += `</tbody></table>`;
+  }
+  $("usage").innerHTML = s;
+}
+
+function loadEvents() { return section("events", "/api/events?level=" + encodeURIComponent($("level").value), renderEvents); }
+// Attention always counts 403s from the unfiltered feed, whatever the level filter shows.
+async function loadAttnEvents() {
+  try { S.eventGroups = groupEvents((await get("/api/events?level=error")).events || []); } catch { S.eventGroups = []; }
+}
+let busy = false;
+async function loadAll() {
+  if (busy) return; busy = true;
+  $("refresh").disabled = true;
+  const t0 = Date.now();
+  await Promise.all([
+    section("machine", "/api/overview", renderOverview),
+    section("upstreams", "/api/usage", renderUsage),
+    section("backlog", "/api/backlog", renderBacklog),
+    section("feedback", "/api/feedback", renderFeedback),
+    section("usage", "/api/analytics", renderUsageStats),
+    loadEvents(),
+    section("cost", "/api/cost", renderCost),
+    section("scaling", "/api/scaling", renderScaling),
+  ]);
+  await loadAttnEvents();
+  renderAttention();
+  $("meta").textContent = `updated ${new Date().toLocaleTimeString()} · ${((Date.now() - t0) / 1000).toFixed(1)} s · refreshes every 30 s`;
+  $("refresh").disabled = false; busy = false;
+}
+$("refresh").onclick = loadAll;
+loadAll();
+setInterval(() => { if (!document.hidden) loadAll(); }, 30000);
+</script>
+</body>
+</html>

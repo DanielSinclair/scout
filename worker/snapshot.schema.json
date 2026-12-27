@@ -1,0 +1,768 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scout.danielsinclair.me/schema/snapshot-v1.json",
+  "title": "Scout origin snapshot (GET /internal/snapshot.json)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "generated_ts",
+    "routes",
+    "regions",
+    "data_sources",
+    "attribution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "UTC ISO 8601 time the snapshot was built"
+    },
+    "generated_ts": {
+      "type": "number",
+      "description": "same instant, unix seconds"
+    },
+    "collector_heartbeat_ts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "last collector heartbeat (kv 'heartbeat'), unix seconds"
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/route"
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/region"
+      }
+    },
+    "passes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pass"
+      }
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "what"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "cold": {
+      "type": "array",
+      "description": "configured routes the collector is not refreshing now; POST /internal/demand warms one",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "label"
+        ],
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "states": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "storm": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "route keys in the storm set"
+    }
+  },
+  "$defs": {
+    "status": {
+      "enum": [
+        "none",
+        "R-1",
+        "R-2",
+        "R-3",
+        "HT",
+        "CLOSED"
+      ]
+    },
+    "checkpointStatus": {
+      "enum": [
+        "R-0",
+        "R-1",
+        "R-2",
+        "R-3",
+        "HT",
+        "TS",
+        "MAX",
+        "MIN",
+        "FEED_DOWN",
+        "CLOSED"
+      ]
+    },
+    "mile": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "route mile along the configured route geometry"
+    },
+    "frame": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "required": [
+        "path",
+        "ts",
+        "usable",
+        "confidence",
+        "flags"
+      ],
+      "properties": {
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{8}/[A-Za-z0-9._~@:+-]{1,120}\\.(jpe?g|png)$",
+          "description": "frames.path, relative to the frames dir; IMMUTABLE (never rewritten with different bytes)"
+        },
+        "ts": {
+          "type": "number"
+        },
+        "usable": {
+          "type": "boolean"
+        },
+        "confidence": {
+          "type": "string",
+          "description": "frames.confidence: normal | low"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "frames.flags split on ',' (night, night_glare, frozen_feed, placeholder, blank, stale_timestamp, fetch_error, ...)"
+        },
+        "surface": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "server classifier guess (dry/wet/slush/snow/unknown)"
+        },
+        "bytes": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "road",
+        "route_mile",
+        "lat",
+        "lon",
+        "latest_frame"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "road": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "route_mile": {
+          "$ref": "#/$defs/mile"
+        },
+        "off_mi": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "latest_frame": {
+          "$ref": "#/$defs/frame",
+          "description": "newest poll, may be unusable or have no path"
+        },
+        "last_good_frame": {
+          "$ref": "#/$defs/frame",
+          "description": "newest usable frame WITH a stored path (may equal latest_frame)"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "key",
+        "label",
+        "states",
+        "official",
+        "checked_ts",
+        "worst",
+        "chain_controls",
+        "closures",
+        "alerts",
+        "cameras"
+      ],
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "routes.json name"
+        },
+        "kind": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "miles": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "official": {
+          "type": "boolean",
+          "description": "Scout has an official chain-control/closure feed for this route. false => the Worker never reports 'no chain controls' for it"
+        },
+        "checked_ts": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "conditions.ts of the latest snapshot used"
+        },
+        "worst": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/status"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "conditions.worst normalized; null when there is no official data"
+        },
+        "worst_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "feed_down": {
+          "type": "boolean",
+          "description": "any checkpoint FEED_DOWN: status unknown, never clear"
+        },
+        "chain_controls": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "status",
+              "mi",
+              "road",
+              "location",
+              "dir"
+            ],
+            "properties": {
+              "status": {
+                "$ref": "#/$defs/checkpointStatus"
+              },
+              "mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "road": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "dir": {
+                "type": "string"
+              },
+              "since": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "lat": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lon": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "closures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type",
+              "full",
+              "active_now",
+              "mi",
+              "road",
+              "location",
+              "dir"
+            ],
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "full": {
+                "type": "boolean",
+                "description": "all lanes closed in at least one direction (incl. Caltrans CLOSED/HELD items)"
+              },
+              "active_now": {
+                "type": "boolean"
+              },
+              "mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "to_mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "road": {
+                "type": "string"
+              },
+              "location": {
+                "type": "string"
+              },
+              "dir": {
+                "type": "string"
+              },
+              "start": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "end": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "event"
+            ],
+            "properties": {
+              "event": {
+                "type": "string"
+              },
+              "headline": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              },
+              "from_mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "to_mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "ends": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "areas": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "incidents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "mi",
+              "type",
+              "desc"
+            ],
+            "properties": {
+              "mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "type": {
+                "type": "string"
+              },
+              "road": {
+                "type": "string"
+              },
+              "desc": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "weather": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "checked_ts",
+            "points"
+          ],
+          "properties": {
+            "checked_ts": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "points": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "mi",
+                  "now",
+                  "temp_f",
+                  "snow_next_12h_in",
+                  "max_gust_next_12h_mph"
+                ],
+                "properties": {
+                  "mi": {
+                    "type": "number"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "elev_ft": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  },
+                  "now": {
+                    "enum": [
+                      "snowing",
+                      "raining",
+                      "freezing rain",
+                      null
+                    ]
+                  },
+                  "temp_f": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "snow_next_12h_in": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "snow_next_24h_in": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "max_gust_next_12h_mph": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "min_visibility_mi": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "null = unknown, never unlimited"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cameras": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/camera"
+          }
+        },
+        "superchargers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "mi",
+              "stalls",
+              "kw"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "mi": {
+                "$ref": "#/$defs/mile"
+              },
+              "off_mi": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "stalls": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "kw": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "lat": {
+                "type": "number"
+              },
+              "lon": {
+                "type": "number"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "source": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "region": {
+      "type": "object",
+      "required": [
+        "key",
+        "name"
+      ],
+      "description": "config/regions.json entry, passed through",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "blurb": {
+          "type": "string"
+        },
+        "alert": {
+          "type": "string"
+        },
+        "states": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "passes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name",
+              "lat",
+              "lon"
+            ]
+          }
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "questions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "covered": {
+          "enum": [
+            true,
+            false,
+            "partial"
+          ]
+        }
+      }
+    },
+    "pass": {
+      "type": "object",
+      "required": [
+        "key",
+        "name",
+        "routes"
+      ],
+      "description": "server.py _passes() entry + _pass_routes(): configured routes over the pass, best first ([] = not covered)",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "hwy": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lon": {
+          "type": "number"
+        },
+        "seasonal": {
+          "type": "boolean"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "routes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "route",
+              "mi",
+              "off_mi"
+            ],
+            "properties": {
+              "route": {
+                "type": "string"
+              },
+              "mi": {
+                "type": "number"
+              },
+              "off_mi": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

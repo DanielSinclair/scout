@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181b1e">
+<title>Scout — Winter road conditions for your assistant</title>
+<meta name="description" content="Check pass closures, chain controls, road cameras and winter forecasts with Grok, ChatGPT or Claude. Free and open source.">
+<meta property="og:title" content="Scout — Winter road conditions for your assistant">
+<meta property="og:description" content="Chain controls and closures, road cameras, storm alerts and forecasts.">
+<meta property="og:image" content="https://scout.danielsinclair.me/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%238ad2c3'/%3E%3Cpath d='M27 7 21 21 9 29l6-14z' fill='%23142726'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%238ad2c3'/%3E%3C/svg%3E">
+<script>
+  document.documentElement.classList.add('js');
+  // Colour preview while the palette is being chosen: ?theme=amber|glacier|white|orange
+  const THEMES = {amber:['#f2a94a','#1a1205'], glacier:['#7cc4f2','#06141d'], white:['#f4f6f7','#111'], orange:['#ff7a3d','#1c0a02']};
+  const theme = THEMES[new URLSearchParams(location.search).get('theme')];
+  if (theme) { document.documentElement.style.setProperty('--clear', theme[0]); document.documentElement.style.setProperty('--on-accent', theme[1]); }
+  if (/Tesla|QtCarBrowser/i.test(navigator.userAgent) || new URLSearchParams(location.search).get('car') === '1') {
+    document.documentElement.classList.add('car');
+  }
+</script>
+<link rel="preload" href="/static/sierra.webp" as="image">
+<link rel="stylesheet" href="/static/scout.css">
+<script src="/static/relief.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="sheets" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
+</svg>
+<main>
+<section id="hero" aria-label="Sierra Nevada and Lake Tahoe">
+  <div id="terrain" aria-hidden="true"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <svg id="leaders" aria-hidden="true"><line/><circle r="6"/><line/><circle r="5"/></svg>
+<header>
+  <a class="brand" href="/">
+    <svg id="scout-mark" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="18" fill="currentColor"/>
+      <path d="M27 7 21 21 9 29l6-14z" fill="var(--on-accent)"/>
+      <circle cx="18" cy="18" r="2.5" fill="currentColor"/>
+    </svg>
+    Scout
+  </a>
+  <nav aria-label="Main">
+    <a href="/map">Live map</a>
+    <a href="/routes">Routes</a>
+    <a href="/sources">Sources</a>
+  </nav>
+</header>
+  <h1>Live winter road conditions for AI assistants. <span>Free and open source.</span></h1>
+  <section class="setup glass" id="setup" aria-labelledby="connect">
+    <h2 id="connect">Connect Scout</h2>
+    <div class="tabs" aria-label="Choose your assistant" hidden>
+      <button class="tab" id="tab-grok" aria-controls="setup-grok"><i class="logo" style="--logo:url(/static/logos/grok.svg)" aria-hidden="true"></i>Grok</button>
+      <button class="tab" id="tab-grok-bot" aria-controls="setup-grok-bot"><i class="logo" style="--logo:url(/static/logos/grok.svg)" aria-hidden="true"></i>Grok Bot</button>
+      <button class="tab" id="tab-chatgpt" aria-controls="setup-chatgpt"><i class="logo" style="--logo:url(/static/logos/chatgpt.svg)" aria-hidden="true"></i>ChatGPT</button>
+      <button class="tab" id="tab-claude" aria-controls="setup-claude"><i class="logo" style="--logo:url(/static/logos/claude.svg)" aria-hidden="true"></i>Claude</button>
+      <button class="tab" id="tab-mcp-client" aria-controls="setup-mcp-client">MCP</button>
+    </div>
+    <div class="steps" id="setup-grok"><h3>Grok</h3>
+      <ol>
+        <li><a class="primary" href="https://grok.com/connectors" target="_blank" rel="noopener">Open Connector settings<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></li>
+        <li>Choose <b>New Connector</b>, then <b>Custom</b>.</li>
+        <li>Paste the URL and save with auth off.</li>
+      </ol>
+    </div>
+    <div class="steps" id="setup-grok-bot"><h3>Grok Bot</h3>
+      <ol>
+        <li>In the desktop sidebar, open <b>Connect apps</b> → <b>Add a custom connector</b>.</li>
+        <li>Name it Scout, choose <b>Remote HTTPS</b> and paste the URL.</li>
+        <li>Leave authentication off and select <b>Add plugin</b>.</li>
+      </ol>
+    </div>
+    <div class="steps" id="setup-chatgpt"><h3>ChatGPT</h3>
+      <ol>
+        <li><a class="primary" href="https://chatgpt.com/#settings/Connectors" target="_blank" rel="noopener">Open Connector settings<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></li>
+        <li>In <a href="https://chatgpt.com/plugins" target="_blank" rel="noopener">Plugins</a>, choose <b>+</b> → <b>Add custom MCP server</b>. Plugins don’t require Developer Mode.</li>
+        <li>Name it Scout, paste the URL and leave authentication off.</li>
+        <li>Review the warning and select <b>Create as a plugin</b>.</li>
+      </ol>
+    </div>
+    <div class="steps" id="setup-claude"><h3>Claude</h3>
+      <ol>
+        <li><a class="primary" href="https://claude.ai/settings/connectors" target="_blank" rel="noopener">Open Connector settings<svg class="icon" aria-hidden="true"><use href="#external"/></svg></a></li>
+        <li>Choose <b>+ Add</b> → <b>Add custom connector</b>.</li>
+        <li>Paste the URL, select <b>Continue</b>, then choose <b>No sign-in</b> and <b>Add</b>.</li>
+      </ol>
+    </div>
+    <div class="steps" id="setup-mcp-client"><h3>MCP</h3>
+      <p>Use the URL below with <b>Streamable HTTP</b>. No authentication required.</p>
+      <a class="mcp" href="https://modelcontextprotocol.io" target="_blank" rel="noopener"><img src="/static/logos/mcp.svg" alt="" width="20" height="20">Model Context Protocol</a>
+    </div>
+    <div class="address">
+      <span class="visually-hidden">MCP server URL</span>
+      <code id="url">https://scout.danielsinclair.me/mcp</code>
+      <button id="copy" aria-describedby="url">
+        <svg class="icon" aria-hidden="true"><use href="#sheets"/></svg><span>Copy</span>
+      </button>
+    </div>
+    <p id="confirmation" role="status"></p>
+  </section>
+  <div class="band">
+  <div id="pass" class="glass">
+    <div><strong>Sierra Nevada &amp; Lake Tahoe</strong><span>Checking official reports…</span><span id="wx-line" hidden></span></div>
+    <div id="feeds" hidden></div>
+    <p id="pass-summary" class="visually-hidden"></p>
+    <p id="pass-live" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+  </div>
+  <aside id="tooltip" class="glass" aria-label="Road camera" hidden>
+    <div class="row"><strong></strong><button aria-label="Close camera">×</button></div>
+    <div id="location"></div>
+    <div class="frame"><img alt="" loading="lazy" hidden><span></span></div>
+    <div id="frame-age"></div>
+    <div id="nearby"></div>
+  </aside>
+  </div>
+  <div id="pins"></div>
+  <div class="credit">Terrain: Mapzen, USGS · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></div>
+</section>
+<script>
+  // The still: the map's exact opening 3D frame, rendered 2560 CSS px wide with the hero 940 px tall. relief.js sets
+  // the zoom from the hero's height (9.3 + log2(H/800)), so the whole pitched frame scales uniformly with the height:
+  // scaled to the hero's height and centred, the live map swaps in on top of it without a visible change.
+  (() => {
+    const hero = document.getElementById('hero'), H = hero.clientHeight;
+    const z = Math.min(9.65, 9.3 + Math.log2(Math.max(.64, H / 800))), s = Math.pow(2, z - (9.3 + Math.log2(940 / 800)));
+    hero.style.background = `#1a2024 url(/static/sierra.webp) 50% ${(H - 940 * s) / 2}px / ${2560 * s}px auto no-repeat`;
+  })();
+</script>
+<div id="examples-start"></div>
+  <section id="demo" class="section" aria-roledescription="carousel" aria-label="Scout in a Tesla" hidden>
+    <div class="tesla" aria-hidden="true">
+      <div class="fsd">
+        <div class="hud"><span class="gear">P R N <b>D</b></span><span class="speed"><b>38</b><small>mph</small></span><span class="batt">64%</span></div>
+        <svg class="scene" viewBox="0 0 400 420" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="fsd-path" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3e7bff" stop-opacity=".85"/><stop offset="1" stop-color="#3e7bff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="fsd-road" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#4a5056"/><stop offset="1" stop-color="#2a2e32"/></linearGradient></defs>
+          <path d="M-120 420 186 120h28L520 420z" fill="url(#fsd-road)"/>
+          <path d="M120 420 196 120h8L280 420z" fill="url(#fsd-path)"/>
+          <g class="dashes" stroke="#e8ecee" stroke-width="3" stroke-linecap="round"><path d="M40 420 190 120"/><path d="M360 420 210 120"/></g>
+          <path d="M-120 420 186 120M520 420 214 120" stroke="#e8ecee" stroke-width="2.5" opacity=".7"/>
+          <g transform="translate(232 190) scale(0.32)"><path d="M-46 0c0-18 6-34 14-40h64c8 6 14 22 14 40v14c0 4-3 6-6 6H-40c-3 0-6-2-6-6z" fill="#8d959b"/><path d="M-30-38h60l6 16h-72z" fill="#5b6267"/><rect x="-40" y="-6" width="18" height="5" rx="2" fill="#c8262b"/><rect x="22" y="-6" width="18" height="5" rx="2" fill="#c8262b"/></g><g transform="translate(150 246) scale(0.5)"><path d="M-46 0c0-18 6-34 14-40h64c8 6 14 22 14 40v14c0 4-3 6-6 6H-40c-3 0-6-2-6-6z" fill="#8d959b"/><path d="M-30-38h60l6 16h-72z" fill="#5b6267"/><rect x="-40" y="-6" width="18" height="5" rx="2" fill="#c8262b"/><rect x="22" y="-6" width="18" height="5" rx="2" fill="#c8262b"/></g>
+          <g transform="translate(200 404) scale(1.35)"><path d="M-46 0c0-18 6-34 14-40h64c8 6 14 22 14 40v14c0 4-3 6-6 6H-40c-3 0-6-2-6-6z" fill="#f3f5f6"/><path d="M-30-38h60l6 16h-72z" fill="#25303a"/><rect x="-40" y="-6" width="18" height="5" rx="2" fill="#c8262b"/><rect x="22" y="-6" width="18" height="5" rx="2" fill="#c8262b"/></g>
+        </svg>
+      </div>
+      <div class="browser">
+        <div class="urlbar"><span class="lock"></span><span class="addr"></span></div>
+        <div class="page">
+          <figure class="cam"><img alt="" decoding="async"></figure>
+          <div class="strip"><b class="cam-name"></b><span class="cam-age"></span><span class="chip"></span></div>
+        </div>
+      </div>
+      <div class="grok">
+        <div class="grok-head"><i class="logo" style="--logo:url(/static/logos/grok.svg)"></i><span class="wave"><i></i><i></i><i></i><i></i><i></i></span></div>
+        <p class="you"></p>
+        <p class="reply"></p>
+      </div>
+      <div class="dock"><span>⌂</span><span>70°</span><span>♪</span><span>☏</span><span>⚙</span></div>
+    </div>
+    <div class="dots" role="group" aria-label="Choose an example"></div>
+    <p class="visually-hidden" id="demo-text" aria-live="polite"></p>
+  </section>
+<section class="section capabilities">
+  <h2>What Scout can do</h2>
+  <ul class="questions">
+    <li>
+        <div><h3>Is Donner Pass open? Do I need chains?</h3>
+          <p>Check official chain controls, closures and traffic holds along your route.</p></div>
+      </li>
+    <li>
+        <div><h3>What do the cameras show at Echo Summit?</h3>
+          <p>See the latest images in chat, open a camera link or bring up the whole drive on one page.</p></div>
+      </li>
+    <li>
+        <div><h3>Any storm warnings on I-80 to Reno?</h3>
+          <p>Find active watches, warnings and advisories along the route and see when they expire.</p></div>
+      </li>
+    <li>
+        <div><h3>When should I leave for Tahoe?</h3>
+          <p>Plan a trip over the pass. Compare snow, wind and visibility to pick the best time to leave.</p></div>
+      </li>
+    <li>
+        <div><h3>How cold is it at the summit?</h3>
+          <p>Check the wind, snowfall and avalanche outlook. Road weather stations track pavement and air temperatures in real time.</p></div>
+      </li>
+    <li>
+        <div><h3>Where should I charge before the pass?</h3>
+          <p>Find Superchargers and estimate charging time with the cold and the climb factored in.</p></div>
+      </li>
+    <li>
+        <div><h3>Can you report a broken camera?</h3>
+          <p>Flag incorrect information or request a new route, camera or data source for Scout to review.</p></div>
+      </li>
+    <li>
+        <div><h3>Has anything changed on my route?</h3>
+          <p>Your assistant follows a route and tells you what changed since it last checked, like new chain controls, closures or reopenings.</p></div>
+      </li>
+  </ul>
+</section>
+<section class="section" id="agents"><!--AGENTS--></section>
+
+</main>
+<footer><p>Scout is free and open source</p><p class="credits">Map: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a> · <a href="https://openmaptiles.org/">© OpenMapTiles</a> · <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain: Mapzen, USGS</a></p><nav class="devlinks" aria-label="More"><a href="/docs">Docs</a><a href="/sources">Data sources</a><a href="https://github.com/DanielSinclair/scout">GitHub</a></nav></footer>
+<script>
+  // Setup tabs (ARIA tabs pattern). Without JS every assistant's steps show stacked.
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const tablist = document.querySelector('.tabs');
+  tablist.setAttribute('role', 'tablist');
+  tablist.hidden = false;
+  document.querySelector('.setup').classList.add('tabbed');
+  function selectAssistant(index, remember) {
+    tabs.forEach((tab, i) => {
+      const active = index === i;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      panel.hidden = !active;
+      if (active && remember) history.replaceState(null, '', '#' + panel.id);
+    });
+  }
+  tabs.forEach((tab, i) => {
+    tab.onclick = () => selectAssistant(i, true);
+    tab.onkeydown = event => {
+      const n = tabs.length;
+      const moves = {ArrowLeft: (i + n - 1) % n, ArrowRight: (i + 1) % n, Home: 0, End: n - 1};
+      const index = moves[event.key];
+      if (index === undefined) return;
+      event.preventDefault();
+      selectAssistant(index, true);
+      tabs[index].focus();
+    };
+  });
+  const fromHash = () => Math.max(0, tabs.findIndex(t => '#' + t.getAttribute('aria-controls') === location.hash));
+  selectAssistant(fromHash(), false);
+  addEventListener('hashchange', () => selectAssistant(fromHash(), false));
+
+  const copy = document.getElementById('copy');
+  const url = document.getElementById('url');
+  const confirmation = document.getElementById('confirmation');
+  let resetCopy;
+  function showCopyState(copied) {
+    copy.querySelector('use').setAttribute('href', copied ? '#check' : '#sheets');
+    copy.querySelector('span').textContent = copied ? 'Copied' : 'Copy';
+    confirmation.classList.toggle('visually-hidden', copied);
+    confirmation.textContent = copied ? 'Scout MCP URL copied.' : '';
+  }
+  copy.onclick = async () => {
+    clearTimeout(resetCopy);
+    showCopyState(false);
+    try {
+      await navigator.clipboard.writeText(url.textContent);
+    } catch {
+      const selection = window.getSelection();
+      selection.selectAllChildren(url);
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch {}
+      if (!ok) {
+        confirmation.textContent = 'URL selected. Use your device’s Copy command.';
+        return;
+      }
+      selection.removeAllRanges();
+    }
+    showCopyState(true);
+    resetCopy = setTimeout(() => showCopyState(false), 2200);
+  };
+
+  function setupPager(id, change) {
+    const pager = document.getElementById(id);
+    const [prev, next] = pager.querySelectorAll('button');
+    prev.onclick = () => change(-1);
+    next.onclick = () => change(1);
+    return pager;
+  }
+
+  function textElement(tag, value) {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    return element;
+  }
+
+
+
+
+  // "Scout in a Tesla": a native mock of the car screen (driving view, browser, Grok voice panel) that
+  // cycles through real questions, with the browser showing a live Scout camera for each one.
+  async function loadDemo() {
+    const [demoRes, liveRes] = await Promise.all([fetch('/static/demo/demo.json'), fetch('/api/v1/regions/sierra-tahoe/live').catch(() => null)]);
+    if (!demoRes.ok) return;
+    const items = (await demoRes.json()).filter(item => item.question && item.answer);
+    if (!items.length) return;
+    const live = liveRes?.ok ? await liveRes.json() : {cameras: []};
+    const nowS = Date.now() / 1000;
+    const usable = (live.cameras || []).filter(c => c.image && !c.offline && c.ts && nowS - c.ts < 7200);
+    // The car screen shows one picture large: use cameras published at 480 px or wider when there are any.
+    const fresh = usable.filter(c => (c.w || 0) >= 480).length ? usable.filter(c => (c.w || 0) >= 480) : usable;
+    const PLACES = [/donner summit|donner lake|kingvale/i, /echo|meyers|twin bridges/i, /echo|meyers|strawberry/i, /soda springs|castle peak|kingvale/i, /meyers|echo|south lake/i, /truckee|kingvale/i];
+    const ROUTES = ['i80', 'us50', 'us50', 'i80', 'us50', 'i80'];
+    const demo = document.getElementById('demo'), screen = demo.querySelector('.tesla');
+    const q = sel => screen.querySelector(sel);
+    const dots = demo.querySelector('.dots');
+    const ago = ts => { const m = Math.max(0, Math.round((Date.now() / 1000 - ts) / 60)); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : Math.round(m / 60) + ' h ago'; };
+    let index = 0, timer = 0, typing = 0, held = false;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    function camFor(i) {
+      const re = PLACES[i % PLACES.length];
+      return fresh.find(c => re.test(c.name)) || fresh.find(c => c.route === ROUTES[i % ROUTES.length]) || fresh[i % (fresh.length || 1)];
+    }
+    function show(i) {
+      index = (i + items.length) % items.length;
+      const item = items[index], cam = camFor(index);
+      screen.classList.remove('in'); void screen.offsetWidth; screen.classList.add('in');
+      const route = cam?.route || ROUTES[index % ROUTES.length];
+      q('.addr').textContent = location.host + '/cams?route=' + route;
+      const img = q('.cam img');
+      if (cam) { img.src = '/cam/' + encodeURIComponent(cam.id) + '/latest.jpg?t=' + Math.round(cam.ts); img.hidden = false; }
+      else img.hidden = true;
+      q('.cam-name').textContent = cam ? cam.name : 'Road cameras';
+      q('.cam-age').textContent = cam ? ago(cam.ts) : '';
+      const status = cam?.status && cam.status !== 'unknown' ? cam.status : '';
+      const chip = q('.chip');
+      chip.textContent = status === 'CLOSED' ? 'Closed' : /^R-/.test(status) ? status + ' chains' : status === 'clear' ? 'No controls' : '';
+      chip.dataset.s = status;
+      chip.hidden = !chip.textContent;
+      q('.you').textContent = item.question;
+      const reply = q('.reply');
+      clearInterval(typing);
+      if (still.matches) reply.textContent = item.answer;
+      else {
+        const words = item.answer.split(' '); let n = 0; reply.textContent = '';
+        typing = setInterval(() => { reply.textContent = words.slice(0, ++n).join(' '); if (n >= words.length) clearInterval(typing); }, 70);
+      }
+      document.getElementById('demo-text').textContent = item.question + ' Grok: ' + item.answer;
+      [...dots.children].forEach((d, j) => d.setAttribute('aria-current', String(j === index)));
+    }
+    items.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', 'Example ' + (i + 1));
+      dot.onclick = () => { show(i); hold(); };
+      dots.append(dot);
+    });
+    function tick() { clearTimeout(timer); if (!held && !document.hidden && items.length > 1) timer = setTimeout(() => { show(index + 1); tick(); }, 9000); }
+    function hold() { held = true; clearTimeout(timer); setTimeout(() => { held = false; tick(); }, 15000); }
+    let x0 = null;
+    screen.addEventListener('pointerdown', e => { x0 = e.clientX; });
+    screen.addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 40) { show(index + (dx < 0 ? 1 : -1)); hold(); } });
+    demo.addEventListener('pointerenter', () => { held = true; clearTimeout(timer); });
+    demo.addEventListener('pointerleave', () => { held = false; tick(); });
+    document.addEventListener('visibilitychange', tick);
+    dots.hidden = items.length < 2;
+    demo.hidden = false;
+    show(0);
+    tick();
+  }
+  function whenVisible(selector, load) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observer.disconnect();
+      load().catch(() => {});
+    });
+    observer.observe(document.querySelector(selector));
+  }
+  whenVisible('#examples-start', loadDemo);
+</script>
+</body>
+</html>

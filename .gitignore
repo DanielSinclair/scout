@@ -1,0 +1,40 @@
+.cache/
+data/
+cameras/
+radar/
+reports/
+eval/results_*.json
+__pycache__/
+*.pyc
+.DS_Store
+*.tmp
+.env
+.env.*
+!.env.example
+.mcp.json
+*.pem
+.ntfy_topic
+# droplet archive: large blobs live in GitHub Release "droplet-final-20261207"; secrets stay local only
+archive/*/*.zst
+archive/*/*.tgz
+archive/*/*.tar
+archive/*/frames.tar.part*
+archive/*/secret/
+node_modules/
+.wrangler/
+# local secrets / tool state (never commit)
+.dev.vars
+*.key
+*.p12
+.claude/settings.local.json
+# local databases, logs and test caches
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.log
+.pytest_cache/
+.ruff_cache/
+artifacts/
+docs/511_ACCESS.md

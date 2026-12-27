@@ -1,0 +1,82 @@
+[
+ {
+  "file": "00-cover.webp",
+  "file_800": "00-cover-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite: a Tesla's centre screen at night in a Sierra snowstorm, with the Scout home page and its live terrain map open in the car's browser while the car drives behind taillights on a snowy road.",
+  "caption": "Scout: live winter pass conditions for Grok, ChatGPT and Claude.",
+  "question": "",
+  "answer": ""
+ },
+ {
+  "file": "01-donner-closed.webp",
+  "file_800": "01-donner-closed-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite: a Tesla's centre screen at night in heavy snow. Scout's Donner Pass road-camera page fills the browser, and a Grok voice card at lower left answers that I-80 is closed both ways between Colfax and Truckee.",
+  "caption": "Closures, with the camera images Grok was given.",
+  "question": "Is Donner Pass open?",
+  "answer": "Nope. I-80's closed both ways between Colfax and Truckee for spinouts. If you're headed to Tahoe, US-50 over Echo Summit is open, but chains are required."
+ },
+ {
+  "file": "02-chains.webp",
+  "file_800": "02-chains-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite from the passenger seat at dusk in a snowstorm: the Tesla screen shows Scout's live map of US-50 over Echo Summit, and a Grok voice card says R-2 chain controls are in effect both ways.",
+  "caption": "Official Caltrans chain controls.",
+  "question": "Do I need chains on Echo Summit?",
+  "answer": "Yep. R-2 chain controls are up on US-50 over Echo, both directions. You're good without them if you've got AWD with snow tires on all four. It's snowing up top, about 30 degrees."
+ },
+ {
+  "file": "03-cameras.webp",
+  "file_800": "03-cameras-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite at night in a snowstorm: Scout's Echo Summit camera page in the Tesla browser, with a strip of road cameras along US-50, and a Grok voice card describing snow with packed tire tracks.",
+  "caption": "Road cameras: your assistant sees the images; official controls win.",
+  "question": "What does the Echo Summit camera look like?",
+  "answer": "Snow on the road with packed tire tracks. It's dark though, so I wouldn't read too much into the picture. Caltrans has R-2 chain controls up there, and that's what counts."
+ },
+ {
+  "file": "04-storm-alerts.webp",
+  "file_800": "04-storm-alerts-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite from the passenger seat at dusk in a snowstorm: Scout's live map of I-80 over Donner on the Tesla screen, and a Grok voice card listing a Winter Storm Warning at Soda Springs and High avalanche danger.",
+  "caption": "NWS storm alerts and avalanche danger along the route.",
+  "question": "Any storm warnings on I-80 to Reno?",
+  "answer": "Yeah, a couple. Soda Springs is under a Winter Storm Warning until 10 tonight, and avalanche danger in the central Sierra just went up to High. Expect avalanche-control holds on I-80."
+ },
+ {
+  "file": "05-best-departure.webp",
+  "file_800": "05-best-departure-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite at dusk in a snowstorm: Scout's live Sierra and Tahoe map on the Tesla screen, and a Grok voice card suggesting leaving at 7 a.m. or later tomorrow.",
+  "caption": "Best time to leave, from the forecast along the route.",
+  "question": "When should I leave for South Lake Tahoe tomorrow?",
+  "answer": "Aim for 7 a.m. or later. From then on the forecast looks clear along US-50, and you'd get in around 9:36. Chains are still required right now, so check again before you go."
+ },
+ {
+  "file": "06-charging.webp",
+  "file_800": "06-charging-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite at a snowy Supercharger at night: the Tesla screen shows the car charging at 35 percent, Scout's US-50 map in the browser, and a Grok voice card suggesting a ten-minute charge.",
+  "caption": "Supercharger stops adjusted for cold and climbing.",
+  "question": "How long should I charge here?",
+  "answer": "About ten minutes. That gets you from 35 to around 54 percent, which is plenty to get over Echo Summit and into South Lake Tahoe with roughly 25 left."
+ },
+ {
+  "file": "07-any-assistant.webp",
+  "file_800": "07-any-assistant-800.webp",
+  "width": 1600,
+  "height": 900,
+  "alt": "Illustrative photo composite at a snowy Supercharger at night: the Tesla browser shows Scout's Connect panel with the one connector URL and setup tabs for Grok, ChatGPT and Claude.",
+  "caption": "Works in ChatGPT and Claude too. Setup is one URL.",
+  "question": "",
+  "answer": ""
+ }
+]

@@ -1,0 +1,11 @@
+# gitleaks config for this repo (used by scripts/export_public.sh; also works with `gitleaks git` / `gitleaks dir`).
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Known false positives (code, not secrets)"
+regexTarget = "line"
+regexes = [
+  '''TASKS\[kind\]\(key, priority=P_URGENT''',
+  '''"key": "[a-z0-9-]+-20\d\d(-\d\d)*(-\d\d)?"''',  # pin names in config/pinned_demand.json
+]

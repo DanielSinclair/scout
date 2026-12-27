@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%238ad2c3'/%3E%3Cpath d='M27 7 21 21 9 29l6-14z' fill='%23142726'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%238ad2c3'/%3E%3C/svg%3E">
+<title>Live road map — Scout</title>
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#181b1e">
+<script>
+const query = new URLSearchParams(location.search);
+const car = /Tesla|QtCarBrowser/i.test(navigator.userAgent) || query.get('car') === '1';
+if (car) document.documentElement.classList.add('car');
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<style>
+/* Mirror service/landing.html. Keep the map standalone on both hosts. */
+:root {
+    color-scheme: dark;
+    --base: #181b1e;
+    --surface: #22272a;
+    --ink: #f1f3f3;
+    --muted: #b5bfc3;
+    --line: #383f43;
+    --tint: #213634;
+    --accent: #8ad2c3;
+    --on-accent: #142726;
+    /* Shared status palette (mirrors the other Scout pages) */
+    --chain-r1: #ffd27a;
+    --chain-r2: #ffa94d;
+    --chain-r3: #ff7a3d;
+    --closed: #ff6b6b;
+    --clear: #8ad2c3;
+    --warn: #ffce86;
+    --tap: 44px;
+    --gap: 1.25rem;
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--base);
+    -webkit-text-size-adjust: 100%;
+  }
+html.car {font-size:22px; --tap:56px; --gap:1rem}
+html.car .legend, html.car #sources, html.car #preview p, html.car .frame time, html.car #badge, html.car #status {font-size:1rem}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; height:100vh; height:100dvh; display:flex; flex-direction:column}
+a,button,select,input {color:inherit; font:inherit; min-height:var(--tap); background:none; border:0; padding:0; min-width:0}
+button,a,select {display:inline-flex; align-items:center; justify-content:center; gap:.5rem; font-weight:550; cursor:pointer; touch-action:manipulation; text-decoration:none}
+button {min-width:var(--tap)}
+:focus-visible {outline:3px solid var(--accent); outline-offset:2px}
+button:hover,a:hover {color:var(--accent)}
+svg {width:1.3em; height:1.3em; flex:none; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+header {min-height:5rem; padding:.5rem calc(var(--gap) * 1.5); display:flex; align-items:center; gap:1.4rem; border-bottom:1px solid var(--line)}
+.car header {min-height:3.6rem}
+.brand {font-size:2.05rem; font-weight:800; letter-spacing:-.028em; gap:.26em}
+.brand svg {width:1.2em; height:1.2em; color:var(--accent); stroke:none}
+/* Freshness: a small neutral line when live; a calm amber note only when official data is over 30 min old. */
+#status {display:flex; align-items:center; gap:.4rem; font-weight:500; font-size:.85rem; color:var(--muted)}
+#status:before {content:""; width:.45rem; height:.45rem; border-radius:50%; background:var(--clear)}
+#status.delayed {color:var(--warn)}
+#status.delayed:before {background:var(--warn)}
+.picker {position:relative; margin-left:auto; display:flex; align-items:center; gap:.6rem; min-width:0; max-width:min(42vw,22rem)}
+.picker svg:first-child {color:var(--accent)}
+select {width:100%; appearance:none; padding-right:1.7rem; text-overflow:ellipsis}
+option {background:var(--surface)}
+.picker svg:last-child {position:absolute; right:0; pointer-events:none}
+header .mainnav {display:flex; gap:2rem; font-size:1rem; font-weight:500; margin-left:1.6rem}
+header #status {margin-left:auto}
+header .mainnav a {color:var(--ink); text-decoration:none; min-height:var(--tap); display:inline-flex; align-items:center}
+header .mainnav a:hover {color:var(--accent)}
+main {position:relative; flex:1; min-height:0; isolation:isolate}
+#map {position:absolute; inset:0; background:#191e22; font:inherit}
+.box {border:1px solid var(--line); border-radius:.85rem; background:var(--surface); box-shadow:0 3px 14px #0004}
+#search {position:absolute; top:var(--gap); left:var(--gap); width:min(24rem, 100% - 3 * var(--gap) - var(--tap)); display:flex; padding:.15rem .35rem .15rem .95rem; align-items:center; gap:.65rem; z-index:2}
+input {flex:1; width:100%; outline:none!important}
+input::placeholder {color:var(--muted); opacity:1}
+#search:focus-within {border-color:var(--accent); outline:3px solid var(--accent); outline-offset:2px}
+#search>svg {color:var(--muted)}
+#search button {color:var(--accent)}
+#results {position:absolute; top:calc(100% + .5rem); left:0; width:100%; max-height:50vh; overflow:auto; padding:.4rem}
+#results button {width:100%; text-align:left; padding:.4rem .65rem; justify-content:start; color:var(--ink); border-radius:.55rem}
+#results button:hover {background:var(--tint)}
+#tools {position:absolute; top:var(--gap); right:var(--gap); display:grid; gap:.65rem}
+#tools .box {display:grid}
+#tools button {border-radius:.75rem}
+#minus {border-top:1px solid var(--line); border-radius:0 0 .75rem .75rem!important}
+#locate {color:var(--accent)}
+.legend {position:absolute; z-index:5; bottom:2.2rem; left:var(--gap); padding:.72rem 1rem; display:flex; align-items:center; gap:1.15rem; font-size:.9rem; font-weight:550}
+.legend span {display:flex; align-items:center; gap:.4rem}
+.legend i {width:1.1rem; height:4px; background:var(--color); border-radius:1rem}
+.legend svg {color:var(--accent)}
+.credits {position:absolute; bottom:4px; right:4px; z-index:4; color:var(--muted)}
+#info {border-radius:50%; font-size:1.35rem; line-height:1; background:radial-gradient(circle,var(--surface) 49%,transparent 51%)}
+#sources {position:absolute; bottom:0; right:100%; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; width:max-content; max-width:calc(100vw - var(--tap) - 12px); padding:0 .8rem; column-gap:1rem; font-size:.8rem}
+#sources a {text-decoration:underline; text-underline-offset:3px}
+.here {width:18px; height:18px; border-radius:50%; background:#4ea1ff; border:3px solid #fff; box-shadow:0 0 0 6px #4ea1ff40,0 1px 6px #0008; pointer-events:none}
+.pin {border-radius:50%; width:var(--tap); height:var(--tap); background:none}
+.pin span {display:grid; place-items:center; background:#113331; color:var(--accent); box-shadow:0 0 0 2px #071616,0 2px 8px #0009; border:1.5px solid currentColor; border-radius:50%; width:1.8rem; height:1.8rem}
+.pin svg {width:1.05rem; height:1.05rem; stroke-width:2}
+.pin.count span {width:2.15rem; height:2.15rem; font-size:.9rem; font-weight:670; border-color:#59b9ac; background:#133f3b; color:#cefff6}
+.pin.selected, .pin:hover {z-index:1}
+.pin.selected span,.pin:hover span {background:var(--accent); color:var(--on-accent); border-color:#fff; box-shadow:0 0 0 5px #71edda50}
+#panel {position:absolute; bottom:2.2rem; left:var(--gap); width:min(22rem,100% - 2 * var(--gap)); max-height:calc(100% - 7rem); padding:1rem; overflow:auto; overflow-wrap:anywhere}
+#panel:not([hidden]) ~ .legend {display:none}
+#close {float:right; margin:-.6rem -.6rem 0 .2rem}
+h2 {font-size:1.12rem; line-height:1.25; letter-spacing:-.02em; margin:0 0 .3rem}
+#panel p,#results p {font-size:.9rem; color:var(--muted); margin:.25rem 0}
+#panel strong {display:block; margin-top:.55rem}
+#preview {position:absolute; z-index:6; width:min(346px,100% - 16px); max-height:calc(100% - 16px); overflow:auto; overscroll-behavior:contain; padding:12px; border-color:#536064; box-shadow:0 8px 30px #0009; overflow-wrap:anywhere}
+#preview:not(.pinned) {pointer-events:none}
+#preview h2 {margin:.65rem .15rem .2rem; font-size:1rem}
+#preview p {margin:0 .15rem; font-size:.83rem; color:var(--muted); line-height:1.4}
+#frames {display:flex; gap:5px}
+/* The box takes the frame's own aspect ratio once loaded (4:3 analog cams get no letterbox bars), and a low-res frame
+   is drawn at most 2x its native size, centred, instead of being blown up into a big blurry box. */
+.frame {position:relative; flex:1; min-width:0; display:grid; place-items:center; border-radius:.5rem; overflow:hidden; background:#101416; aspect-ratio:16/9; margin-inline:auto; font-size:.86rem; text-align:center; color:var(--muted)}
+.frame img {position:absolute; width:100%; height:100%; object-fit:contain}
+.frame.sized {flex:none; width:min(100%, calc(var(--nw) * 2px)); aspect-ratio:var(--ar)}
+.frame.unclear img {opacity:.35; filter:grayscale(1)}
+.frame.stale img {opacity:.5; filter:grayscale(.7)}
+.frame.stale time {color:var(--warn)}
+.strip .frame time {bottom:3px; right:3px; padding:0 5px; font-size:.65rem}
+.frame .unclear-label {position:absolute; inset:auto 0 50% 0; transform:translateY(50%); padding:0 .6rem; color:var(--ink); font-size:.83rem; font-weight:600}
+#preview .detail {margin-top:.15rem; font-size:.76rem}
+.frame time {position:absolute; bottom:6px; right:6px; color:var(--ink); background:#0b1215e6; padding:2px 8px; font-size:.77rem; border-radius:1rem; font-weight:600}
+.strip .frame {aspect-ratio:auto; height:4.5rem; font-size:.7rem; line-height:1.2}
+.strip .frame.sized {flex:1; width:auto; aspect-ratio:auto}
+.strip img {object-fit:cover}
+#badge {display:inline-block; margin:.6rem .15rem .25rem; padding:.2rem .6rem; font-size:.8rem; font-weight:650; background:#151a1c; color:var(--muted); border-radius:.5rem}
+#badge.neutral {padding:0; background:none; font-weight:500}
+#actions {display:flex; justify-content:space-between; margin-top:.6rem; border-top:1px solid var(--line); font-size:.9rem}
+#actions a,#actions button {padding:0 .55rem; color:var(--accent)}
+#dismiss {margin-left:auto}
+#notice {position:absolute; left:50%; top:48%; transform:translate(-50%,-50%); padding:.8rem 1rem; width:max-content; max-width:90%; text-align:center; pointer-events:none}
+#notice:empty {display:none}
+@media(max-width:780px) {
+  :root {--gap:.75rem}
+  header {min-height:0; flex-wrap:wrap; padding:.4rem 1rem 0; gap:0 .9rem}
+  .brand {font-size:1.55rem}
+  .picker {order:4; max-width:100%; width:100%; border-top:1px solid var(--line); margin-top:.3rem}
+  header>a:last-child {margin-left:auto; border:0; padding:0}
+  #status {font-size:.78rem; padding:.2rem .55rem}
+  #search {padding-inline:.7rem .1rem; gap:.4rem}
+  #search>svg {width:1.1rem}
+  .legend {right:var(--gap); bottom:calc(var(--tap) + 8px); padding:.6rem .75rem; gap:.6rem; justify-content:space-between; font-size:.81rem}
+  .legend span {gap:.3rem}
+  #panel {width:calc(100% - 2 * var(--gap))}
+}
+@media(max-width:365px) { .legend {flex-wrap:wrap} header {gap:0 .5rem} }
+@media(prefers-reduced-motion:reduce) { * {transition:none!important; animation:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M27 7 21 21 9 29l6-14z" fill="var(--on-accent)"/><circle cx="18" cy="18" r="2.5" fill="currentColor"/></svg>Scout</a>
+  <nav aria-label="Main" class="mainnav"><a href="/map" aria-current="page">Live map</a><a href="/routes">Routes</a><a href="/sources">Sources</a></nav>
+  <span id="status" role="status" hidden></span>
+  <label class="picker">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+    <select id="region" aria-label="Map region"><option value="" disabled>Choose a region</option></select>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
+</header>
+<main aria-label="Live road map">
+  <div id="map"></div>
+  <form id="search" class="box" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    <input type="search" id="place" placeholder="City, pass or highway" aria-label="City, pass or highway" autocomplete="off" required minlength="2" maxlength="80">
+    <button aria-label="Search"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <div class="box" id="results" hidden aria-live="polite"></div>
+  </form>
+  <div id="tools">
+    <button class="box" id="locate" aria-label="Use my location" title="Use my location"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg></button>
+    <div class="box">
+      <button id="plus" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button id="minus" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+  </div>
+  <aside class="box" id="panel" hidden aria-live="polite">
+    <button id="close" aria-label="Close details"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+    <div id="details"></div>
+  </aside>
+  <aside id="preview" class="box" hidden aria-live="polite" aria-labelledby="camName">
+    <div id="frames"></div>
+    <h2 id="camName"></h2>
+    <div id="locationInfo">
+      <p id="mileage"></p>
+      <strong id="badge"></strong>
+      <p id="checkpoint"></p>
+      <p id="detail" class="detail" hidden></p>
+    </div>
+    <div id="actions" hidden>
+      <button id="expandCluster" hidden></button>
+    </div>
+  </aside>
+  <div class="credits" id="credits">
+    <button id="info" aria-label="Map attribution" aria-controls="sources" aria-expanded="true">ⓘ</button>
+    <div id="sources" class="box">
+      <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      <a href="https://openmaptiles.org/">© OpenMapTiles</a>
+      <a href="https://openfreemap.org/">OpenFreeMap</a>
+    </div>
+  </div>
+  <div id="notice" class="box" role="status">Loading map…</div>
+</main>
+<script>
+// Standalone preview from config/regions.json. Both servers replace this block at render time.
+const regions = /*REGIONS*/[
+  {"name":"Sierra Nevada & Lake Tahoe","bbox":[-121.2,38.4,-119.6,39.9],"active":true,"alert":"NWS Winter Storm Warning: Sierra Nevada, Lake Tahoe, Greater Reno-Carson","key":"sierra-tahoe"},
+  {"name":"Northern California: Shasta, Lassen & Feather River","bbox":[-123.0,39.4,-120.0,42.2],"active":true,"alert":"NWS Winter Weather Advisory: Mt Shasta and northern Sierra/Cascade foothills","key":"norcal-shasta-lassen"},
+  {"name":"Pacific Northwest interstates","bbox":[-123.2,41.8,-117.5,48.2],"active":true,"alert":"NWS Winter Weather Advisory: WA & OR Cascades, Blue Mountains","key":"pacific-northwest"},
+  {"name":"Cascade mountain passes (WA & OR)","bbox":[-123.2,43.4,-120.4,49.0],"active":true,"alert":"NWS Winter Weather Advisory: WA & OR Cascades","key":"cascades"},
+  {"name":"Idaho & Montana Rockies","bbox":[-117.2,42.0,-110.0,48.0],"active":false,"alert":"","key":"northern-rockies"},
+  {"name":"Central Idaho: US-93 Salmon & Lost Trail Pass","bbox":[-114.4,44.4,-113.7,45.8],"active":false,"alert":"","key":"idaho-salmon"},
+  {"name":"Northeast: New York, Pennsylvania & New England","bbox":[-80.6,39.7,-71.4,45.1],"active":true,"alert":"NWS Winter Storm Watch: Catskills, Adirondacks, Green Mountains","key":"northeast"},
+  {"name":"Adirondacks & Catskills (New York)","bbox":[-75.9,41.5,-73.5,44.8],"active":true,"alert":"NWS Winter Storm Watch: Catskills, Adirondacks","key":"adirondacks-catskills"},
+  {"name":"Green & White Mountains (VT & NH)","bbox":[-73.4,42.7,-71.4,45.1],"active":true,"alert":"NWS Winter Storm Watch: Vermont, New Hampshire","key":"green-mountains"},
+  {"name":"Nor'easter: I-95 rain, flooding & wind","bbox":[-79.0,34.9,-70.9,42.5],"active":true,"alert":"NWS Flood Watch · Coastal Flood Watch · High Wind Watch: I-95 corridor","key":"northeast-noreaster-i95"},
+  {"name":"Appalachians: Virginia, West Virginia, Tennessee & Carolinas","bbox":[-85.5,34.5,-77.0,40.6],"active":true,"alert":"NWS Winter Storm Watch: Virginia highlands · Winter Weather Advisory: NC mountains","key":"appalachians"},
+  {"name":"Virginia & West Virginia highlands","bbox":[-82.3,36.5,-77.6,39.7],"active":true,"alert":"NWS Winter Storm Watch: Virginia highlands","key":"virginia-appalachians"},
+  {"name":"Southeast Alaska: Haines & Klondike highways","bbox":[-136.5,59.1,-135.0,59.8],"active":true,"alert":"NWS Winter Storm Watch: Haines, Klondike Gold Rush area","key":"alaska-haines"}
+]/*ENDREGIONS*/;
+const viewer = /*VIEWER*/null;
+// Approximate location from the Worker (IP geolocation rounded to 0.1°); null on the droplet and locally.
+const where = /*WHERE*/null;
+const $ = id => document.getElementById(id);
+const picker = $('region'), panel = $('panel'), details = $('details'), results = $('results');
+const cssVar = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+const statusColors = {'R-1':cssVar('--chain-r1'),'R-2':cssVar('--chain-r2'),'R-3':cssVar('--chain-r3'),HT:cssVar('--closed'),CLOSED:cssVar('--closed')};
+const labels = {'R-0':'No chain controls','R-1':'R-1 · Chain controls','R-2':'R-2 · Chain controls','R-3':'R-3 · Chain controls',HT:'Traffic held',CLOSED:'Closed'};
+const slug = key => key?.replaceAll('_','-');
+const coords = p => [p.lon,p.lat];
+const valid = p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite) && Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 85;
+const age = ts => {
+  const minutes = Math.max(0, Math.floor((Date.now()/1000-ts)/60));
+  return minutes < 1 ? 'Just now' : minutes < 60 ? minutes+' min ago' : minutes < 48*60 ? Math.floor(minutes/60)+' h ago' :
+    Math.floor(minutes/1440)+' days ago';
+};
+const stateKey = 'scout.map.view';
+const canHover = matchMedia('(hover:hover) and (pointer:fine)');
+const card = $('preview'), frameStrip = $('frames'), thumbnails = new Map(), mileage = new Map();
+let map, data, fetchedAt = 0, reports = [], pins = new Map(), selectedRoad, noticeTimer, preview;
+let autoLocate = false, userMoved = false, here;
+const geoKey = 'scout.geo';
+function notice(message) {
+  clearTimeout(noticeTimer);
+  $('notice').textContent = message;
+  noticeTimer = setTimeout(() => $('notice').textContent = '', 5000);
+}
+function viewBox(box) {
+  return {bounds:box, fitBoundsOptions:{padding:car ? 60 : 42, maxZoom:12}};
+}
+function routeView(key) {
+  const route = Object.entries(data?.routes || {}).find(([k]) => slug(k) === slug(key))?.[1];
+  if (!route?.line.length) return;
+  const bounds = new maplibregl.LngLatBounds();
+  for (const [lat,lon] of route.line) bounds.extend([lon,lat]);
+  return viewBox(bounds);
+}
+function storm(r) {
+  return !r.active ? -1 : /warning/i.test(r.alert) ? 3 : /watch/i.test(r.alert) ? 2 : /advisory/i.test(r.alert) ? 1 : 0;
+}
+function initialView() {
+  const at = query.get('at')?.split(',').map(v => v.trim() ? Number(v) : NaN).reverse();
+  if (valid(at)) return {center:at, zoom:Math.min(18,Math.max(2,Number(query.get('z'))||11))};
+  const region = regions.find(r => r.key === slug(query.get('region')));
+  if (region) {
+    picker.value = region.key;
+    return viewBox(region.bbox);
+  }
+  const route = query.has('route') && routeView(query.get('route'));
+  if (route) return route;
+  // No region, route or point in the URL:
+  // Default view: Donner Pass. If the viewer has already granted location, the map then moves to them.
+  autoLocate = true;
+  return {center:[-120.33,39.316],zoom:10};
+}
+function moved() {
+  const center = map.getCenter().toArray(), zoom = map.getZoom();
+  try { sessionStorage.setItem(stateKey,JSON.stringify({center,zoom})); } catch {}
+  const [lon,lat] = center;
+  const inside = regions.filter(({bbox:[w,s,e,n]}) => w<=lon && lon<=e && s<=lat && lat<=n);
+  picker.value = inside.find(r => r.key === picker.value)?.key || inside[0]?.key || '';
+  cameras();
+}
+function go(view) {
+  if (!map || !view) return notice('No route geometry available here.');
+  closePanel();
+  if (view.bounds) map.fitBounds(view.bounds,{...view.fitBoundsOptions,animate:false});
+  else map.jumpTo(view);
+}
+function roads() {
+  if (!data) return;
+  const rank = Object.keys(statusColors);
+  reports = Object.values(data.routes).flatMap(route => route.reports || []);
+  reports.sort((a,b) => rank.indexOf(a.status)-rank.indexOf(b.status));
+  if (!map?.getSource('roads')) return;
+  const features = [];
+  function line(id,coordinates,color) {
+    if (coordinates.length >= 2) features.push({type:'Feature',properties:{id,color},geometry:{type:'LineString',coordinates}});
+  }
+  for (const [key,route] of Object.entries(data.routes)) {
+    line(key,route.line.map(([lat,lon])=>[lon,lat]),'');
+  }
+  reports.forEach((r,i) => line('@'+i,r.line,statusColors[r.status]));
+  map.getSource('roads').setData({type:'FeatureCollection',features});
+}
+function initRoads() {
+  const layers = map.getStyle().layers;
+  const labels = layers.find(l => l.type === 'symbol' && l['source-layer'] === 'place')?.id;
+  for (const layer of layers) {
+    if (layer.type === 'symbol' && layer.layout?.['text-field']) {
+      map.setPaintProperty(layer.id,'text-color',layer['source-layer']==='place' ? '#dae1e3' : '#9aa5ac');
+      map.setPaintProperty(layer.id,'text-halo-color','#181b1e');
+      map.setPaintProperty(layer.id,'text-halo-width',1.5);
+      if (layer['source-layer']==='place') map.setLayoutProperty(layer.id,'text-size',car ? 18 : 13);
+    }
+    if (layer.type === 'fill' && layer['source-layer']==='water') map.setPaintProperty(layer.id,'fill-color','#233d49');
+    if (layer.type === 'background') map.setPaintProperty(layer.id,'background-color','#181b1e');
+  }
+  map.addSource('roads',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  const base = {type:'line', source:'roads', layout:{'line-cap':'round','line-join':'round'}};
+  map.addLayer({...base,id:'selection',filter:['==','id',''],paint:{'line-width':11,'line-color':'#fff','line-opacity':.7}},labels);
+  // Scout's routes: a muted accent line on a dark casing, so they don't read as basemap highways.
+  map.addLayer({...base,id:'routes-casing',filter:['==','color',''],paint:{'line-color':'#0b1012','line-opacity':.8,
+    'line-width':['interpolate',['linear'],['zoom'],3,3,9,5.6,14,9]}},labels);
+  map.addLayer({...base,id:'routes',filter:['==','color',''],paint:{'line-color':'#8ad2c3','line-opacity':.7,
+    'line-width':['interpolate',['linear'],['zoom'],3,1.2,9,2.8,14,5]}},labels);
+  map.addLayer({...base,id:'controls',filter:['!=','color',''],paint:{'line-color':['get','color'],'line-width':6}},labels);
+  map.addSource('search',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+  map.addLayer({id:'search-area',type:'circle',source:'search',paint:{'circle-radius':['interpolate',['exponential',2],['zoom'],8,30,12,480],
+    'circle-color':'#ffffff','circle-opacity':.06,'circle-stroke-color':'#ffffff','circle-stroke-opacity':.5,'circle-stroke-width':1.5,'circle-pitch-alignment':'map'}},labels);
+  roads();
+  map.on('click',e => {
+    results.hidden = true;
+    const {x,y} = e.point, pad = car ? 28 : 22;
+    const hits = map.queryRenderedFeatures([[x-pad,y-pad],[x+pad,y+pad]],{layers:['controls','routes']});
+    if (!hits.length) return closePanel();
+    const id = (hits.find(h => h.layer.id==='controls') || hits[0]).properties.id;
+    const route = data.routes[id], report = route ? nearest(e.lngLat.toArray(),route.reports) : reports[Number(id.slice(1))];
+    closePanel();
+    selectedRoad = id;
+    map.setFilter('selection',['==','id',id]);
+    show(route ? route.name : report.where);
+    official(report, !route);
+  });
+}
+function nearest(point,items=[]) {
+  let best, distance = 16094; // ten miles, the same radius as the pass report
+  const ll = maplibregl.LngLat.convert(point);
+  for (const r of items) {
+    const d = ll.distanceTo(maplibregl.LngLat.convert(r.point));
+    if (d < distance || (d === distance && best?.ts <= r.ts)) { best = r; distance = d; }
+  }
+  return best;
+}
+function add(tag,text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  details.append(el);
+  return el;
+}
+function show(title) {
+  results.hidden = true;
+  details.replaceChildren();
+  add('h2',title);
+  panel.hidden = false;
+}
+function official(r,segment=false) {
+  if (!r) return add('p','No chain control or closure reported near here.'+(officialStale() ? ' Official road data is out of date: check 511 before traveling.' : ''));
+  const stale = r.stale || Date.now()/1000 > r.expires;
+  const label = stale ? 'Last report · '+labels[r.status] : labels[r.status];
+  const title = add('strong',label);
+  if (!stale && statusColors[r.status]) title.style.color = statusColors[r.status];
+  if (!segment) add('p',r.where);
+  add('p',r.source+' · Updated '+new Date(r.ts*1000).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}));
+  if (segment && !stale) add('p','Highlight shows the report location. Check 511 for exact limits.');
+}
+function closePanel() {
+  panel.hidden = true;
+  if (selectedRoad) map.setFilter('selection',['==','id','']);
+  selectedRoad = undefined;
+}
+function hidePreview() {
+  if (!preview) return;
+  clearTimeout(preview.timer);
+  preview.controller.abort();
+  preview.button.classList.remove('selected');
+  preview.button.removeAttribute('aria-describedby');
+  preview = null;
+  card.hidden = true;
+  frameStrip.replaceChildren();
+}
+function placePreview() {
+  if (card.hidden) return;
+  const rect = $('map').getBoundingClientRect(), pin = preview.button.getBoundingClientRect();
+  const w = card.offsetWidth, h = card.offsetHeight;
+  const x = pin.left + pin.width/2 - rect.left, y = pin.top + pin.height/2 - rect.top;
+  const gap = pin.width/2 + 6;
+  let left = x - w/2, top = y - h/2;
+  if (x + gap + w + 8 <= rect.width) left = x + gap;
+  else if (x - gap - w >= 8) left = x - gap - w;
+  else top = y > rect.height/2 ? y - gap - h : y + gap;
+  card.style.left = Math.round(Math.max(8, Math.min(left,rect.width-w-8)))+'px';
+  card.style.top = Math.round(Math.max(8, Math.min(top,rect.height-h-8)))+'px';
+}
+new ResizeObserver(placePreview).observe(card);
+
+// Only the individual camera feed has route mileage. Keep static metadata separate
+// from timestamps and restrictions, which come from the map's minute snapshots.
+async function loadMileage(c,signal) {
+  if (mileage.has(c.id)) return;
+  try {
+    const id = c.id.replaceAll('_','--');
+    const response = await fetch('/cams.json?'+new URLSearchParams({ids:id}),{signal});
+    if (!response.ok) throw Error();
+    const [cam] = (await response.json()).cameras;
+    if (signal.aborted) return;
+    if (cam) mileage.set(c.id,{route:cam.route,label:cam.route_label || cam.road,mile:cam.mile});
+  } catch {
+    // A missing route should not prevent the image or nearby reports from showing.
+  }
+  if (!signal.aborted) describeCamera(c);
+}
+function officialStale() {
+  const o = data?.official;
+  if (!o) return data ? data.health?.status !== 'OK' : true; // older origin without the freshness field
+  return !o.ts || (o.age_s + (Date.now()-fetchedAt)/1000) > o.stale_after_s;
+}
+// The road a camera is on, from its (cleaned) name, e.g. "I-80 at Leisure Town Rd" -> "I-80".
+function roadOf(c,info) {
+  return c.name?.match(/^((?:I|US|SR|CA|NV|OR|WA|ID|UT|AZ|MT|WY|CO|NY|PA|VT|NH|ME|VA|WV|NC|TN)[- ]\d{1,4}[A-Z]?)\b/)?.[1] || info.road || c.road || '';
+}
+// Nearest town on the basemap itself (OpenMapTiles "place" layer, already loaded for the visible tiles):
+// cities win over towns, towns over villages, nothing beyond 40 km.
+function nearestTown(c) {
+  const source = map && Object.entries(map.getStyle()?.sources || {}).find(([,s]) => s.type === 'vector')?.[0];
+  if (!source) return '';
+  const at = maplibregl.LngLat.convert(coords(c)), weight = {city:.5,town:.8,village:1.4};
+  let best = '', score = Infinity;
+  for (const f of map.querySourceFeatures(source,{sourceLayer:'place'})) {
+    const w = weight[f.properties.class];
+    if (!w || f.geometry.type !== 'Point') continue;
+    const km = at.distanceTo(maplibregl.LngLat.convert(f.geometry.coordinates))/1000;
+    if (km <= 40 && km*w < score) { score = km*w; best = f.properties['name:en'] || f.properties.name_en || f.properties.name || ''; }
+  }
+  return best;
+}
+function describeCamera(c) {
+  const info = mileage.get(c.id) || c;
+  const route = data.routes[info.route] || data.routes[info.route?.replaceAll('-','_')];
+  const road = roadOf(c,info), town = nearestTown(c);
+  const [lon,lat] = coords(c);
+  const where = Number.isFinite(lat) ? Math.abs(lat).toFixed(4)+'° '+(lat<0?'S':'N')+', '+Math.abs(lon).toFixed(4)+'° '+(lon<0?'W':'E') : '';
+  $('mileage').textContent = [town ? (road ? road+' near '+town : 'Near '+town) : road, where].filter(Boolean).join(' · ');
+  // Route mileposts and the configured route's name are details, shown only on a pinned card.
+  const mile = info.mile ?? c.mi;
+  const detail = [Number.isFinite(mile) ? 'Mile '+mile : '', route?.name || info.label].filter(Boolean).join(' · ');
+  $('detail').textContent = detail ? 'Scout route: '+detail : '';
+  $('detail').hidden = !detail || preview?.mode !== 'pin';
+  const report = nearest(coords(c),reports);
+  const stale = report && (report.stale || Date.now()/1000 > report.expires);
+  const badge = $('badge');
+  badge.className = report && !stale ? '' : 'neutral';
+  badge.textContent = !report ? 'No chain control or closure reported near here' : stale ? 'Last report · '+labels[report.status] : labels[report.status];
+  badge.style.color = report && !stale ? statusColors[report.status] || 'var(--accent)' : '';
+  // The source name links out to that agency's own live map.
+  const cp = $('checkpoint'), link = officialLink(report?.source || route?.states?.[0] || '');
+  cp.replaceChildren();
+  if (stale || (!report && officialStale())) {
+    cp.append('Check ');
+    cp.append(link ? anchor(link[0],link[1]) : '511');
+    cp.append(' before traveling.');
+  } else if (report) {
+    cp.append(link ? anchor(report.source || link[0],link[1]) : report.source || '');
+    const rest = [report.where,age(report.ts)].filter(Boolean).join(' · ');
+    if (rest) cp.append((report.source ? ' · ' : '')+rest);
+  }
+}
+const OFFICIAL = [
+  [/caltrans|^CA$|cwwp/i,'Caltrans QuickMap','https://quickmap.dot.ca.gov/'],
+  [/ndot|nvroads|nevada|^NV$/i,'NVRoads','https://www.nvroads.com/'],
+  [/udot|utah|^UT$/i,'UDOT Traffic','https://www.udottraffic.utah.gov/'],
+  [/odot|tripcheck|oregon|^OR$/i,'TripCheck','https://www.tripcheck.com/'],
+  [/wsdot|washington|^WA$/i,'WSDOT','https://wsdot.com/travel/real-time/map/'],
+  [/itd|idaho|^ID$/i,'Idaho 511','https://511.idaho.gov/'],
+  [/adot|az ?511|arizona|^AZ$/i,'AZ 511','https://www.az511.com/'],
+  [/cdot|cotrip|colorado|^CO$/i,'COtrip','https://www.cotrip.org/'],
+  [/mdt|montana|^MT$/i,'MDT 511','https://www.511mt.net/'],
+  [/wydot|wyoming|^WY$/i,'WYDOT 511','https://map.wyoroad.info/'],
+];
+function officialLink(source) {
+  const hit = OFFICIAL.find(([re]) => re.test(source));
+  return hit ? [hit[1],hit[2]] : null;
+}
+function anchor(text,href) {
+  const a = document.createElement('a');
+  a.textContent = text; a.href = href; a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+const expiresAt = c => (c.image_ts ?? c.ts)*1000 + 2*60*60*1000;
+// Images are always the camera's native resolution (the server never resizes); the card scales them with CSS.
+const offline = c => /\b(camera_offline|placeholder|blank)\b/.test(c.flags || '');
+function thumbnailUrl(c) {
+  return c.img && !offline(c) ? c.img : '';
+}
+// An image older than 2 h is stale: still shown (muted) with its age, never as if it were current.
+const staleImage = c => !(expiresAt(c) > Date.now());
+const stampText = c => (staleImage(c) ? 'Last image ' : '')+age(c.image_ts ?? c.ts);
+// Washed-out, grey or near-uniform frames (night, fog) are flagged rather than shown as a normal photo.
+const UNCLEAR_FLAGS = /\b(dark|fog|low_contrast|washed_out|glare)\b/;
+function looksUnclear(image,c) {
+  if (UNCLEAR_FLAGS.test(c.flags || '')) return true;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 32; canvas.height = 24;
+    const g = canvas.getContext('2d',{willReadFrequently:true});
+    g.drawImage(image,0,0,32,24);
+    const px = g.getImageData(0,0,32,24).data;
+    let sum = 0, sq = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      const y = .299*px[i] + .587*px[i+1] + .114*px[i+2];
+      sum += y; sq += y*y;
+    }
+    const n = px.length/4, mean = sum/n;
+    return Math.sqrt(Math.max(0,sq/n - mean*mean)) < 16;
+  } catch { return false; }
+}
+function showFrame(slot,c,strip) {
+  const key = c.id;
+  const url = thumbnailUrl(c);
+  if (slot.dataset.url === url && url) {
+    const stamp = slot.querySelector('time');
+    if (stamp) stamp.textContent = stampText(c);
+    slot.classList.toggle('stale',staleImage(c));
+    return;
+  }
+  slot.cancel?.();
+  slot.dataset.url = url;
+  slot.classList.remove('sized','unclear','stale');
+  if (!url) {
+    // Offline camera (or no usable image): say so, with the last good image's age, instead of a photo.
+    const last = c.image_ts ? (strip ? 'Last image ' : ' · last good image ')+age(c.image_ts) : '';
+    slot.textContent = offline(c) ? (strip ? (last || 'Camera offline') : 'Camera offline'+last) : 'No recent image';
+    return;
+  }
+  slot.textContent = 'Loading…';
+
+  // Reuse the actual loaded image on re-entry. The signed path identifies a
+  // frame, so an unchanged snapshot never needs a new image request.
+  const cached = thumbnails.get(key);
+  function display(image) {
+    slot.replaceChildren(image);
+    if (image.naturalWidth && image.naturalHeight) {
+      slot.style.setProperty('--ar',image.naturalWidth+'/'+image.naturalHeight);
+      slot.style.setProperty('--nw',image.naturalWidth);
+      slot.classList.add('sized');
+    }
+    image.unclear ??= looksUnclear(image,c);
+    slot.classList.toggle('unclear',image.unclear);
+    slot.classList.toggle('stale',staleImage(c));
+    if (image.unclear && !strip) {
+      const label = document.createElement('span');
+      label.className = 'unclear-label';
+      label.textContent = 'Image unclear (night or fog)';
+      slot.append(label);
+    }
+    // Every image carries its age, in the strip too.
+    const stamp = document.createElement('time');
+    stamp.textContent = stampText(c);
+    slot.append(stamp);
+    if (strip) return;
+    // Click the picture for the full-size image (no separate link).
+    image.title = 'Open full image';
+    image.style.cursor = 'zoom-in';
+    image.onclick = () => window.open(c.img, '_blank', 'noopener');
+  }
+  if (cached?.getAttribute('src') === url) return display(cached);
+  const image = new Image();
+  image.crossOrigin = 'anonymous'; // frames are CORS-open: lets looksUnclear() read the pixels
+  image.alt = c.name;
+  const signal = preview.controller.signal;
+  function finish() {
+    image.onload = image.onerror = slot.cancel = null;
+    signal.removeEventListener('abort',cancel);
+  }
+  function cancel() {
+    finish();
+    image.removeAttribute('src');
+  }
+  slot.cancel = cancel;
+  signal.addEventListener('abort',cancel);
+  image.onerror = () => {
+    finish();
+    slot.textContent = 'No recent image';
+  };
+  image.onload = () => {
+    finish();
+    thumbnails.set(key,image);
+    display(image);
+  };
+  image.src = url;
+}
+function refreshFrames(state,now) {
+  // The map poll and the start of a hover rarely line up. An unchanged poll
+  // must not postpone a new frame that arrives just after the first minute.
+  if (now < state.nextFrame) return;
+  state.cams.forEach((cam,i) => {
+    const fresh = state.button.cams.find(c=>c.id===cam.id);
+    if (fresh && fresh.img !== cam.img) {
+      state.cams[i] = fresh;
+      state.nextFrame = now + 60000;
+    }
+  });
+}
+function updatePreview() {
+  if (!preview || card.hidden) return;
+  const now = Date.now();
+  refreshFrames(preview,now);
+  const {cams,nextFrame} = preview;
+  const strip = cams.length > 1;
+  let next = nextFrame > now ? nextFrame : now + 60000;
+  cams.forEach((cam,i) => {
+    showFrame(frameStrip.children[i],cam,strip);
+    const expiry = expiresAt(cam);
+    if (expiry > now) next = Math.min(next,expiry);
+  });
+  if (!strip) describeCamera(cams[0]);
+  clearTimeout(preview.timer);
+  preview.timer = setTimeout(updatePreview,Math.ceil(next-Date.now()));
+}
+function openPreview(button,mode,cams=button.cams) {
+  if (preview?.button === button && !card.hidden) {
+    preview.mode = mode;
+  } else {
+    hidePreview();
+    preview = {button,mode,controller:new AbortController(),cams:cams.slice(0,4)};
+    if (mode === 'hover') {
+      preview.timer = setTimeout(showPreview,150);
+      return;
+    }
+  }
+  showPreview();
+}
+function showPreview() {
+  const {button,cams,mode,controller} = preview;
+  const strip = cams.length > 1, pinned = mode === 'pin';
+  if (pinned) closePanel();
+  card.classList.toggle('pinned',pinned);
+  $('actions').hidden = !pinned;
+  $('detail').hidden = !pinned || !$('detail').textContent;
+  if (card.hidden) {
+    button.classList.add('selected');
+    button.setAttribute('aria-describedby','preview');
+    $('camName').textContent = strip ? button.cams.length+' cameras' : cams[0].name;
+    $('locationInfo').hidden = strip;
+    $('expandCluster').hidden = !strip;
+    $('expandCluster').textContent = map.getZoom() < 18 ? 'Zoom in' : 'List cameras';
+    frameStrip.classList.toggle('strip',strip);
+    for (let i=0; i<cams.length; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'frame';
+      frameStrip.append(slot);
+    }
+    preview.nextFrame = Date.now()+60000;
+    card.hidden = false;
+    updatePreview();
+    if (!strip) loadMileage(cams[0],controller.signal);
+  }
+  placePreview();
+}
+function expandCluster(button) {
+  hidePreview();
+  closePanel();
+  const zoom = map.getZoom();
+  if (zoom < 18) {
+    const bounds = new maplibregl.LngLatBounds();
+    for (const cam of button.cams) bounds.extend(coords(cam));
+    return go({center:bounds.getCenter(),zoom:Math.min(18,zoom+2)});
+  }
+  show(button.cams.length+' cameras');
+  for (const cam of button.cams) add('button',cam.name).onclick = () => openPreview(button,'pin',[cam]);
+}
+function makePin() {
+  const button = document.createElement('button');
+  button.setAttribute('role','button');
+  button.onpointerenter = e => {
+    if (!car && canHover.matches && e.pointerType !== 'touch' && !e.buttons && !map.isMoving() &&
+        preview?.mode !== 'pin' && preview?.button !== button) openPreview(button,'hover');
+  };
+  button.onpointerleave = button.onpointercancel = () => {
+    if (preview?.button === button && preview.mode === 'hover') hidePreview();
+  };
+  button.onfocus = () => {
+    if (button.matches(':focus-visible')) openPreview(button,'focus');
+  };
+  button.onblur = () => {
+    if (preview?.button === button && preview.mode === 'focus') hidePreview();
+  };
+  button.onclick = e => {
+    e.stopPropagation();
+    if (button.cams.length > 1 && !car && canHover.matches && e.pointerType !== 'touch') return expandCluster(button);
+    openPreview(button,'pin');
+  };
+  return button;
+}
+function cameras() {
+  if (!map || !data) return;
+  const nextPins = new Map();
+  const groups = [], zoom = map.getZoom();
+  const separation = (car ? 60 : 48) * (zoom < 9 ? 1.55 : 1);
+  // Anchor each cluster at a real camera. A fixed screen-space gap keeps tap targets
+  // separate even for cameras either side of a grid or tile boundary.
+  const {clientWidth:w,clientHeight:h} = $('map');
+  const top = $('map').getBoundingClientRect().top;
+  const blocked = [...document.querySelectorAll('#search,#tools,.legend,.credits')].map(e=>e.getBoundingClientRect());
+  const cams = data.cameras.filter(c=>valid(coords(c)));
+  for (const cam of cams) {
+    const point = map.project(coords(cam));
+    if (point.x < 16 || point.y < 16 || point.x > w-16 || point.y > h-16) continue;
+    if (blocked.some(b => b.width && point.x>b.left-16 && point.x<b.right+16 && point.y+top>b.top-16 && point.y+top<b.bottom+16)) continue;
+    const group = groups.find(g=>g.point.dist(point)<separation);
+    if (group) group.cams.push(cam);
+    else groups.push({point,cams:[cam]});
+  }
+  for (const {cams} of groups) {
+    const c = cams[0], count = cams.length;
+    // Reuse markers across polls to keep pointer intent and keyboard focus intact.
+    const key = cams.map(cam=>cam.id).join(',');
+    let marker = pins.get(key);
+    if (!marker) {
+      const button = makePin(), circle = document.createElement('span');
+      button.className = count>1 ? 'pin count' : 'pin';
+      button.setAttribute('aria-label',count>1 ? count+' cameras' : c.name);
+      if (count>1) circle.textContent = count;
+      else {
+        const icon = $('camera').cloneNode(true);
+        icon.removeAttribute('id');
+        circle.append(icon);
+      }
+      button.append(circle);
+      marker = new maplibregl.Marker({element:button}).setLngLat(coords(c)).addTo(map);
+    }
+    marker.getElement().cams = cams;
+    nextPins.set(key,marker);
+  }
+  for (const [key,marker] of pins) {
+    if (nextPins.has(key)) continue;
+    if (preview?.button === marker.getElement()) hidePreview();
+    marker.remove();
+  }
+  pins = nextPins;
+  updatePreview();
+}
+// The freshness line: just "Live" (data is fetched on demand); only a failed load says otherwise.
+function freshness() {
+  return data ? ['Live',false] : ['Road data unavailable',true];
+}
+async function refresh() {
+  try {
+    const response = await fetch('/api/state',{cache:'no-store',signal:AbortSignal.timeout(20000)});
+    if (!response.ok) throw Error();
+    data = await response.json();
+    fetchedAt = Date.now();
+    roads();
+    cameras();
+    if (selectedRoad) closePanel();
+  } catch { if (!data) notice('Road reports unavailable. Retrying shortly.'); }
+  const [text,stale] = freshness();
+  $('status').hidden = false;
+  $('status').classList.toggle('delayed',stale);
+  $('status').textContent = text;
+}
+$('search').onsubmit = async e => {
+  e.preventDefault();
+  const q = $('place').value.trim().replaceAll('_','-');
+  if (q.length < 2) return;
+  results.hidden = false;
+  results.textContent = 'Searching…';
+  try {
+    const response = await fetch('/api/search?'+new URLSearchParams({q}));
+    if (!response.ok) throw Error();
+    const hits = await response.json();
+    results.textContent = hits.length ? '' : 'No matches. Try a nearby town.';
+    for (const hit of hits) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = hit.name+(hit.source ? ' · '+hit.source : '');
+      button.onclick = e => {
+        e.preventDefault();
+        results.hidden = true;
+        $('place').value = hit.name;
+        go(hit.route ? routeView(hit.route) : {center:coords(hit),zoom:11});
+        highlight(hit);
+      };
+      results.append(button);
+    }
+  } catch { results.textContent = 'Search unavailable. Try a region.'; }
+};
+$('place').oninput = () => results.hidden = true;
+// Searching highlights what was found: the road itself for a route, or a soft area plus the Scout roads
+// that pass within ~15 km for a place.
+function highlight(hit) {
+  if (!map?.getLayer('selection')) return;
+  const ids = [];
+  if (hit.route) {
+    const key = Object.keys(data?.routes || {}).find(k => slug(k) === slug(hit.route));
+    if (key) ids.push(key);
+  } else {
+    const at = maplibregl.LngLat.convert(coords(hit));
+    for (const [key,r] of Object.entries(data?.routes || {}))
+      if (r.line?.some(([lat,lon],i) => i % 4 === 0 && at.distanceTo(new maplibregl.LngLat(lon,lat)) < 15000)) ids.push(key);
+  }
+  map.setFilter('selection',['in',['get','id'],['literal',ids]]);
+  const area = hit.route ? [] : [{type:'Feature',properties:{},geometry:{type:'Point',coordinates:coords(hit)}}];
+  map.getSource('search')?.setData({type:'FeatureCollection',features:area});
+}
+$('close').onclick = closePanel;
+$('expandCluster').onclick = () => expandCluster(preview.button);
+
+// MapLibre uses OpenFreeMap. Show the linked credits on entry before collapsing.
+const credits = $('credits'), info = $('info'), sources = $('sources'), narrow = matchMedia('(max-width:780px)');
+// On phones and in the car the open credits would cover the legend: start them collapsed.
+if (car || narrow.matches) { info.setAttribute('aria-expanded','false'); sources.hidden = true; }
+let creditTimer, creditHover = false;
+function showCredits(open,hover=false) {
+  clearTimeout(creditTimer);
+  creditHover = hover;
+  info.setAttribute('aria-expanded',String(open));
+  sources.hidden = !open;
+}
+info.onclick = () => showCredits(sources.hidden || creditHover);
+credits.onpointerenter = e => {
+  if (canHover.matches && e.pointerType !== 'touch' && sources.hidden) showCredits(true,true);
+};
+credits.onpointerleave = () => {
+  if (creditHover && !sources.contains(document.activeElement)) showCredits(false);
+};
+credits.onfocusout = e => {
+  if (!credits.contains(e.relatedTarget)) showCredits(false);
+};
+document.addEventListener('pointerdown',e => {
+  if (!credits.contains(e.target)) showCredits(false);
+  if (preview && !card.contains(e.target) && !preview.button.contains(e.target)) hidePreview();
+},true);
+document.onkeydown = e => {
+  if (e.key !== 'Escape') return;
+  if (sources.contains(document.activeElement)) info.focus();
+  if (card.contains(document.activeElement)) preview.button.focus({preventScroll:true});
+  showCredits(false);
+  hidePreview();
+  results.hidden = true;
+  closePanel();
+};
+document.addEventListener('visibilitychange',() => {
+  if (document.hidden) hidePreview();
+});
+$('plus').onclick = () => map?.zoomIn({duration:0});
+$('minus').onclick = () => map?.zoomOut({duration:0});
+function remember(value) {
+  try { localStorage.setItem(geoKey,value); } catch {}
+}
+function showHere(lon,lat) {
+  if (!here) {
+    const dot = document.createElement('div');
+    dot.className = 'here';
+    dot.setAttribute('role','img');
+    dot.setAttribute('aria-label','You are here');
+    here = new maplibregl.Marker({element:dot});
+  }
+  here.setLngLat([lon,lat]).addTo(map);
+}
+// explicit: the locate button. Otherwise the automatic request on load, which never moves a map the user has moved.
+function locate(explicit) {
+  const failed = () => { if (explicit) notice('Location unavailable. Search for a town or pass.'); };
+  if (!navigator.geolocation || !map) return failed();
+  navigator.geolocation.getCurrentPosition(({coords:{latitude,longitude}}) => {
+    remember('granted');
+    showHere(longitude,latitude);
+    if (explicit) setRegionParam('');
+    if (!explicit && userMoved) return;
+    go({center:[longitude,latitude],zoom:Math.max(9,explicit ? map.getZoom() : 0)});
+  }, err => {
+    if (err.code === 1) remember('denied'); // denied or dismissed: don't ask again on load (the button still asks)
+    failed();
+  }, {timeout:10000,maximumAge:300000});
+}
+// First visit: ask. Already granted: use it silently. Denied or dismissed before: don't re-prompt.
+// No geolocation (some car browsers): stay on the approximate IP location.
+async function locateOnLoad() {
+  if (!autoLocate || !navigator.geolocation) return;
+  let state = 'prompt', saved = null;
+  try { saved = localStorage.getItem(geoKey); } catch {}
+  try { state = (await navigator.permissions?.query({name:'geolocation'}))?.state || 'prompt'; } catch {}
+  if (state === 'denied') return remember('denied');
+  if (state !== 'granted') return; // never prompt on load: Donner Pass is the default; the button asks
+  locate(false);
+}
+$('locate').onclick = () => locate(true);
+for (const r of regions) picker.add(new Option(r.name,r.key));
+picker.onchange = () => {
+  $('place').value = '';
+  results.hidden = true;
+  go(viewBox(regions.find(r=>r.key===picker.value).bbox));
+  setRegionParam(picker.value);
+};
+// The chosen region lives in the URL (?region=…) so the view can be shared and reloads land in the same place.
+function setRegionParam(key) {
+  const u = new URL(location.href);
+  for (const k of ['at','z','route']) u.searchParams.delete(k);
+  if (key) u.searchParams.set('region', key); else u.searchParams.delete('region');
+  history.replaceState(null, '', u);
+}
+const first = refresh();
+document.addEventListener('DOMContentLoaded',async () => {
+  try {
+    if (query.has('route') && !query.has('region') && !query.has('at')) await first;
+    const view = initialView();
+    map = new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/dark',
+      ...view, minZoom:2,maxZoom:18,attributionControl:false,dragRotate:false,touchPitch:false,renderWorldCopies:false,fadeDuration:0});
+    map.touchZoomRotate.disableRotation();
+    map.on('movestart',e => {
+      hidePreview();
+      if (e.originalEvent) { showCredits(false); userMoved = true; }
+    });
+    map.on('moveend',moved);
+    map.once('style.load',initRoads);
+    map.once('load',() => $('notice').textContent = '');
+    map.on('error',() => { if (!map.getStyle()) $('notice').textContent = 'Map unavailable. Reload to try again.'; });
+    moved();
+    locateOnLoad();
+    if (!car && !narrow.matches) creditTimer = setTimeout(() => {
+      if (!credits.matches(':hover,:focus-within')) showCredits(false);
+      else creditHover = true;
+    },5000);
+  } catch { $('notice').textContent = 'Map unavailable. Reload to try again.'; }
+  setInterval(() => { if (!document.hidden) refresh(); },60000);
+});
+</script>
+</body>
+</html>

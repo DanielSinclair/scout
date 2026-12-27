@@ -1,0 +1,10 @@
+{"type": "FeatureCollection", "features": [
+ {"type": "Feature", "id": 1032904, "geometry": {"type": "Point", "coordinates": [-93.57194, 41.899673]},
+  "properties": {"device_id": 59679665, "Desc_": "AM - I-35 @ MM 104.3 (E 1st St - Huxley)", "Route": "I-35",
+                 "ImageURL": "https://atmsqf.iowadot.gov/SNAPSHOTS/PUBLIC/Metro/amtv02hd.jpeg"}},
+ {"type": "Feature", "id": 1032905, "geometry": {"type": "Point", "coordinates": [-91.054743, 41.641905]},
+  "properties": {"device_id": 59679357, "Desc_": "Rest Area: I-80 WB MM 270 near Wilton", "Route": "I-80",
+                 "ImageURL": "https://atmsqf.iowadot.gov/snapshots/Public/RestAreas/RA80WB270-01-CENTER.jpg"}},
+ {"type": "Feature", "id": 1032906, "geometry": {"type": "Point", "coordinates": [-91.5, 41.6]},
+  "properties": {"device_id": 59679358, "Desc_": "video only", "Route": "I-380", "ImageURL": null}}
+]}

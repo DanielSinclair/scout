@@ -1,0 +1,76 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "properties": {
+    "report": "Travelers can expect the following: Chains Required For Towing Units westbound until further notice.",
+    "mrm": 2,
+    "dir": "W",
+    "location_description": "I-90 from MP 0.0 to 4.0",
+    "last_update": 1798336593,
+    "headline": "Chains Required",
+    "category": "chains",
+    "event_id": "1170712",
+    "label": "I-90<br />from MP 0.0 to 4.0",
+    "route": "I-90",
+    "enhanced_report": "<b>I-90 WB from MP 0.0 to 4.0</b><br>Chains Required for Towing Units<br>Start Date: 12/26/2026 6:56 PM<br>"
+   },
+   "id": "1170712",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     "-115.671521296397",
+     "47.4339392324588"
+    ]
+   },
+   "type": "Feature"
+  },
+  {
+   "id": "1103395",
+   "properties": {
+    "dir": "B",
+    "location_description": "MT-200S from MP 307.0 to 307.2",
+    "last_update": 1797627953,
+    "report": "Travelers can expect the following: Incident until further notice.<br />Watch for bumps in roadway and loose gravel.",
+    "mrm": 307.1,
+    "headline": "Incident",
+    "category": "incd",
+    "event_id": "1103395",
+    "label": "MT-200S<br />from MP 307.0 to 307.2",
+    "route": "MT-200S",
+    "enhanced_report": "<b>MT-200S  from MP 307.0 to 307.2</b><br>Incident<br>Start Date: 10/2/2026 4:56 PM<br><p><b>Additional Information:</b><br>Watch for bumps in roadway and loose gravel.</p>"
+   },
+   "geometry": {
+    "coordinates": [
+     "-105.105251853915",
+     "47.2038110764021"
+    ],
+    "type": "Point"
+   },
+   "type": "Feature"
+  },
+  {
+   "id": "1114583",
+   "properties": {
+    "label": "Granite Creek Rd.",
+    "enhanced_report": "<b>Granite Creek Rd.</b><br>Incident<br>ROAD CLOSED<br>Start Date: 11/11/2026 10:06 AM<br><p><b>Additional Information:</b><br>Granite Creek Rd. CLOSED FROM HIGHLAND DRIVE TO CHARLES AVE. USE ALTERNATE ROUTE.</p>",
+    "route": "Granite Creek Rd.",
+    "location_description": "Granite Creek Rd.",
+    "last_update": 1794416850,
+    "mrm": 0,
+    "report": "Travelers can expect the following: road closed and Incident until further notice.<br />Granite Creek Rd. CLOSED FROM HIGHLAND DRIVE TO CHARLES AVE. USE ALTERNATE ROUTE.",
+    "event_id": "1114583",
+    "category": "incd",
+    "headline": "Incident"
+   },
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     "-115.529177189869",
+     "48.3274752285979"
+    ]
+   }
+  }
+ ]
+}

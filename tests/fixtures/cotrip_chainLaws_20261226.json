@@ -1,0 +1,434 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "type": "events",
+    "eventType": "standard",
+    "eventDelayed": false,
+    "id": "CDOT-37085596980BOTH",
+    "priority": 2,
+    "startTime": {
+     "time": 1797892451000,
+     "timeZoneId": "America/Denver",
+     "utcOffset": -25200000
+    },
+    "icon": "restrictions-blue-fill-solid",
+    "iconColor": "#0066cc",
+    "tooltip": "US 6 in both directions: Passenger vehicle traction law.",
+    "description": "<div data-test-desc-type='chainLaws'><p> Between Montezuma Road and I-70; Loveland Pass (1 to 10 miles east of the Keystone area) from Mile Point 220 to Mile Point 229. Passenger vehicles that are all-wheel drive (AWD) or four-wheel drive (4WD) must have winter (Mountain Snowflake icon) or mud and snow (M+S or M/S) or manufacturer rated all-weather tires with adequate tread depth of at least 3/16 of an inch. Two-wheel drive (2WD) vehicles are required to have chains or an approved traction device. </p> </div>",
+    "title": "US 6 in both directions: Passenger vehicle traction law.",
+    "updated": 1797892630000,
+    "agency": "Colorado Department of Transportation",
+    "route": "US 6",
+    "active": true,
+    "verified": false,
+    "eventReport": {
+     "id": "CDOT-37085596980BOTH",
+     "situationUpdateKey": null,
+     "eventDescription": {
+      "descriptionHeader": "US 6 in both directions: Passenger vehicle traction law.",
+      "descriptionBrief": "1 to 10 miles east of the Keystone area",
+      "descriptionFull": "<div data-test-desc-type='chainLaws'><p> Between Montezuma Road and I-70; Loveland Pass (1 to 10 miles east of the Keystone area) from Mile Point 220 to Mile Point 229. Passenger vehicles that are all-wheel drive (AWD) or four-wheel drive (4WD) must have winter (Mountain Snowflake icon) or mud and snow (M+S or M/S) or manufacturer rated all-weather tires with adequate tread depth of at least 3/16 of an inch. Two-wheel drive (2WD) vehicles are required to have chains or an approved traction device. </p> </div>",
+      "tooltip": "US 6 in both directions: Passenger vehicle traction law.",
+      "criticalDisruptionHeader": "US 6 in both directions: Passenger vehicle traction law.",
+      "tellMeText": "Passenger vehicle traction law",
+      "headlinePhrase": "Passenger Vehicle Traction Law",
+      "locationDescription": "US 6 in both directions: Between Montezuma Road and I-70; Loveland Pass."
+     },
+     "agencyAttribution": {
+      "agencyName": "Colorado Department of Transportation",
+      "agencyURL": "https://www.codot.gov/",
+      "agencyIconURL": ""
+     },
+     "editorIdentifier": "SYSTEM",
+     "icon": {
+      "image": "/icon-restrictions-blue-fill-solid.png",
+      "width": 28,
+      "height": 28
+     },
+     "headlinePhrase": {
+      "category": 48,
+      "code": 12
+     },
+     "priority": 2,
+     "bounds": {
+      "minLat": 39.635076723016105,
+      "minLon": -105.8945918589715,
+      "maxLat": 39.68112459393096,
+      "maxLon": -105.86737861125158
+     },
+     "location": {
+      "fipsCode": 8,
+      "linkOwnership": "Colorado",
+      "routeDesignator": "US 6",
+      "primaryPoint": {
+       "lat": 39.635076723016,
+       "lon": -105.89447275692335,
+       "linearReference": 219.99962298631988
+      },
+      "secondaryPoint": {
+       "lat": 39.68111007881488,
+       "lon": -105.89195109751971,
+       "linearReference": 228.99849663202585
+      },
+      "linkDirection": "BOTH_DIRECTIONS",
+      "routePositiveBearing": "E"
+     },
+     "updateTime": {
+      "time": null
+     },
+     "beginTime": {
+      "time": 1797892451000,
+      "timeZoneId": "America/Denver",
+      "utcOffset": -25200000
+     },
+     "endTime": null,
+     "timeZoneId": "America/Denver",
+     "quantities": [],
+     "contacts": [],
+     "scheduleOccurrences": [],
+     "laneImpacts": {},
+     "detourIncluded": false,
+     "active": true,
+     "verified": false
+    }
+   },
+   "geometry": {
+    "type": "MultiLineString",
+    "coordinates": [
+     [
+      [
+       -105.894474366162,
+       39.63507603535349
+      ],
+      [
+       -105.89388530608888,
+       39.63532774675735
+      ],
+      [
+       -105.89331807876796,
+       39.635636826348765
+      ],
+      [
+       -105.89237142725644,
+       39.636252918505996
+      ],
+      [
+       -105.89203488952872,
+       39.636429345573085
+      ],
+      [
+       -105.89180079994328,
+       39.63653224722994
+      ],
+      [
+       -105.89131182538132,
+       39.63670450844032
+      ],
+      [
+       -105.89092966195801,
+       39.63680492127077
+      ],
+      [
+       -105.88975678166398,
+       39.636993725084615
+      ],
+      [
+       -105.88912956206917,
+       39.63713690714366
+      ],
+      [
+       -105.88876603076446,
+       39.637256740318
+      ],
+      [
+       -105.88853511169306,
+       39.63735267331951
+      ],
+      [
+       -105.88831658077754,
+       39.6374580337394
+      ],
+      [
+       -105.88801002247678,
+       39.637636470175735
+      ],
+      [
+       -105.8875491382194,
+       39.637978246662186
+      ],
+      [
+       -105.88730449322766,
+       39.63820905273945
+      ],
+      [
+       -105.88708788096771,
+       39.638459361826435
+      ],
+      [
+       -105.88690143267522,
+       39.63872814303443
+      ],
+      [
+       -105.88604058491046,
+       39.64010708777668
+      ],
+      [
+       -105.88578450727488,
+       39.64044470542478
+      ],
+      [
+       -105.88563390578848,
+       39.64060298199932
+      ],
+      [
+       -105.88545999655958,
+       39.64074648707793
+      ],
+      [
+       -105.88516281042261,
+       39.64093252343857
+      ],
+      [
+       -105.88494428771585,
+       39.64103775130203
+      ],
+      [
+       -105.88471004082648,
+       39.64112554785895
+      ],
+      [
+       -105.88433572663313,
+       39.64122268965212
+      ],
+      [
+       -105.88407471746531,
+       39.641261742116846
+      ],
+      [
+       -105.88367626293159,
+       39.641281047677595
+      ],
+      [
+       -105.8826340813455,
+       39.641243406307794
+      ],
+      [
+       -105.88187750527023,
+       39.64119534770635
+      ],
+      [
+       -105.88088862144507,
+       39.641104772519896
+      ],
+      [
+       -105.87942015591167,
+       39.64094597839108
+      ],
+      [
+       -105.87917286074288,
+       39.64094192289718
+      ],
+      [
+       -105.87892777962035,
+       39.640961437602286
+      ],
+      [
+       -105.8785822705368,
+       39.64103134620695
+      ],
+      [
+       -105.87826560602434,
+       39.64113833212831
+      ],
+      [
+       -105.8779774236492,
+       39.64128187237291
+      ],
+      [
+       -105.87743246215912,
+       39.64162004101378
+      ],
+      [
+       -105.87713839244806,
+       39.64175841577762
+      ],
+      [
+       -105.87692856531784,
+       39.641828378245535
+      ]
+     ],
+     [
+      [
+       -105.89196859620294,
+       39.68111024945808
+      ],
+      [
+       -105.89343955661455,
+       39.68112459393096
+      ],
+      [
+       -105.89369016001142,
+       39.681109409427975
+      ],
+      [
+       -105.89392749327233,
+       39.68106584788356
+      ],
+      [
+       -105.89403662654219,
+       39.6810298953684
+      ],
+      [
+       -105.89422821261559,
+       39.680932203622014
+      ],
+      [
+       -105.89438142182864,
+       39.6808062046001
+      ],
+      [
+       -105.8944930037668,
+       39.68065709415905
+      ],
+      [
+       -105.8945624844863,
+       39.68049308876968
+      ],
+      [
+       -105.8945918589715,
+       39.68032350984795
+      ],
+      [
+       -105.89458120883,
+       39.68015488573496
+      ],
+      [
+       -105.89453189038967,
+       39.67999019169114
+      ],
+      [
+       -105.89444060528909,
+       39.679833371337956
+      ],
+      [
+       -105.89430020952246,
+       39.6796973651591
+      ],
+      [
+       -105.89421324470466,
+       39.67964049413744
+      ],
+      [
+       -105.89401412008915,
+       39.679548575734295
+      ],
+      [
+       -105.89368009566455,
+       39.67945113702104
+      ],
+      [
+       -105.89332688615617,
+       39.67938683540489
+      ],
+      [
+       -105.89183764633665,
+       39.67919058163079
+      ],
+      [
+       -105.89068735878445,
+       39.67905113213221
+      ],
+      [
+       -105.89030323730526,
+       39.679017324441844
+      ],
+      [
+       -105.88965999596171,
+       39.67899700911157
+      ],
+      [
+       -105.88851025659127,
+       39.679012811631786
+      ],
+      [
+       -105.88706064951363,
+       39.679126626139606
+      ],
+      [
+       -105.88573793136774,
+       39.67928265146127
+      ],
+      [
+       -105.88419388470497,
+       39.67957081233389
+      ],
+      [
+       -105.88373407235447,
+       39.67962475109559
+      ],
+      [
+       -105.88341024370358,
+       39.679605961368516
+      ],
+      [
+       -105.88320740210763,
+       39.67955993209575
+      ],
+      [
+       -105.88292030942426,
+       39.67943553124259
+      ],
+      [
+       -105.88267120815932,
+       39.679258843599975
+      ],
+      [
+       -105.88253695343633,
+       39.67911981885273
+      ],
+      [
+       -105.8824351702476,
+       39.67896621437461
+      ],
+      [
+       -105.88236410091703,
+       39.678794959898056
+      ],
+      [
+       -105.88227959843326,
+       39.67849615903895
+      ],
+      [
+       -105.88226156141248,
+       39.67830831039022
+      ],
+      [
+       -105.88220425471046,
+       39.678094395379716
+      ],
+      [
+       -105.882159867578,
+       39.67779957055495
+      ],
+      [
+       -105.88191764629397,
+       39.6765993079101
+      ],
+      [
+       -105.88169856873867,
+       39.675813450900876
+      ]
+     ]
+    ]
+   },
+   "bounds": {
+    "minLat": 39.635076723016105,
+    "minLon": -105.8945918589715,
+    "maxLat": 39.68112459393096,
+    "maxLon": -105.86737861125158
+   }
+  }
+ ]
+}

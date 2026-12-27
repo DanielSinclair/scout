@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scout · car simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { --bg:#0b0c0e; --panel:#141519; --line:#26282e; --text:#e8e9ec; --dim:#8b8f98; --accent:#3e6ae1; --ok:#2fb36d; --bad:#e5484d; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:14px/1.4 system-ui, -apple-system, sans-serif; }
+  body { display:grid; grid-template-columns: 1fr 440px; grid-template-rows: auto 1fr; height:100vh; }
+  header { grid-column: 1 / -1; display:flex; gap:10px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header b { font-size:15px; margin-right:6px; }
+  label { color:var(--dim); font-size:12px; display:flex; gap:6px; align-items:center; }
+  input, select, button { font:inherit; color:var(--text); background:#1c1d22; border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
+  button { cursor:pointer; } button:hover { border-color:#3a3d45; } button:disabled { opacity:.45; cursor:default; }
+  #scoutUrl { width:260px; }
+  .pill { font-size:12px; padding:2px 8px; border-radius:99px; background:#1c1d22; color:var(--dim); }
+  .pill.ok { color:var(--ok); } .pill.bad { color:var(--bad); }
+
+  /* ---- car ---- */
+  #stageWrap { display:flex; flex-direction:column; min-width:0; min-height:0; }
+  #addr { display:flex; gap:6px; align-items:center; padding:8px 12px; }
+  #addr input { flex:1; }
+  #addr .chip { font-size:12px; padding:3px 8px; }
+  #stage { position:relative; flex:1; min-height:0; overflow:hidden; }
+  #car { position:absolute; left:50%; top:50%; transform-origin:center; background:#000; border-radius:28px; box-shadow:0 20px 60px #000a, inset 0 0 0 2px #222; }
+  #screen { position:absolute; overflow:hidden; background:#000; border-radius:6px; }
+  #page { position:absolute; overflow:hidden; background:#fff; }
+  #page iframe { border:0; display:block; transform-origin:0 0; background:#fff; }
+  #drive { position:absolute; left:0; top:0; bottom:0; background:radial-gradient(ellipse at 50% 70%, #2a2d33, #121317); color:#9aa0aa; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:20px; font-size:40px; }
+  #drive .speed { font-size:150px; font-weight:300; color:#e8e9ec; line-height:1; }
+  #status { position:absolute; right:0; top:0; height:77px; background:#0d0e10; color:#cfd3da; display:flex; align-items:center; justify-content:flex-end; gap:40px; padding:0 40px; font-size:30px; }
+  #dock { position:absolute; left:0; right:0; bottom:0; height:117px; background:#0d0e10; display:flex; align-items:center; justify-content:center; gap:70px; color:#cfd3da; font-size:44px; border-top:1px solid #1f2125; }
+  #dock .grok { background:#24262b; border-radius:16px; padding:6px 26px; font-size:34px; }
+  #sizeTag { position:absolute; left:12px; bottom:8px; color:var(--dim); font-size:12px; }
+
+  /* ---- grok pane ---- */
+  aside { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; background:var(--panel); }
+  #paneHead { display:flex; gap:8px; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #log { flex:1; overflow:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .msg { padding:8px 11px; border-radius:12px; max-width:92%; white-space:pre-wrap; word-wrap:break-word; }
+  .user { align-self:flex-end; background:var(--accent); color:#fff; }
+  .grok { align-self:flex-start; background:#22242a; }
+  .grok .say { cursor:pointer; color:var(--dim); margin-left:6px; }
+  .meta { align-self:flex-start; color:var(--dim); font-size:12px; }
+  .err { color:var(--bad); font-size:12px; white-space:pre-wrap; }
+  details.tool { align-self:stretch; background:#101114; border:1px solid var(--line); border-radius:8px; padding:6px 9px; font-size:12px; }
+  details.tool summary { cursor:pointer; font-family:ui-monospace, Menlo, monospace; }
+  details.tool summary .st { margin-left:6px; }
+  details.tool pre { white-space:pre-wrap; word-break:break-word; max-height:320px; overflow:auto; margin:6px 0 0; color:#c6c9d0; }
+  details.tool img { max-width:48%; margin:4px 4px 0 0; border-radius:4px; }
+  .open { color:#8fb0ff; cursor:pointer; text-decoration:underline; }
+  #presets { display:flex; gap:6px; flex-wrap:wrap; padding:6px 12px 0; }
+  #presets button { font-size:12px; padding:3px 8px; }
+  #composer { display:flex; gap:6px; padding:10px 12px 12px; }
+  #composer input { flex:1; }
+  #mic.live { background:var(--bad); border-color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <b>Scout · car simulator</b>
+  <label>Scout <input id="scoutUrl" spellcheck="false"></label>
+  <span id="scoutState" class="pill">checking…</span>
+  <label>Car <select id="vehicle"></select></label>
+  <label>Browser <select id="layout"><option value="parked">Parked</option><option value="driving">Driving (beside map)</option><option value="full">Full screen</option></select></label>
+  <label>Pixel ratio <select id="dpr"><option value="1.53">1.53× (since Aug 2026)</option><option value="1">1× (before)</option></select></label>
+</header>
+
+<div id="stageWrap">
+  <div id="addr">
+    <button id="back" title="Back">‹</button>
+    <button id="reload" title="Reload">⟳</button>
+    <input id="url" spellcheck="false">
+    <button class="chip" data-path="/">/</button>
+    <button class="chip" data-path="/map">/map</button>
+    <button class="chip" data-path="/routes">/routes</button>
+    <button class="chip" data-path="/r/sierra_tahoe">/r/sierra_tahoe</button>
+  </div>
+  <div id="stage">
+    <div id="car"><div id="screen">
+      <div id="drive" hidden><div class="speed">65</div><div>mph · Autopilot view</div></div>
+      <div id="status" hidden><span>☁ 31°F</span><span>4:12 PM</span><span>▮▮▮ LTE</span></div>
+      <div id="page"><iframe id="frame" title="Car browser" referrerpolicy="no-referrer"></iframe></div>
+      <div id="dock"><span>🚗</span><span>🎵</span><span class="grok" title="Grok">✦ Grok</span><span>📞</span><span>🌐</span><span>❄ 68°</span></div>
+    </div></div>
+    <div id="sizeTag"></div>
+  </div>
+</div>
+
+<aside>
+  <div id="paneHead">
+    <b>Grok</b>
+    <label>Agent <select id="mode"></select></label>
+    <label><input type="checkbox" id="speak" checked> read aloud</label>
+    <button id="reset" title="Start a new conversation">New chat</button>
+  </div>
+  <div id="log"><div class="meta">Ask like you would from the driver's seat. Hold 🎙 (or Space when the box is empty) to talk.</div></div>
+  <div id="presets"></div>
+  <div id="composer">
+    <button id="mic" title="Hold to talk">🎙</button>
+    <input id="prompt" placeholder="Hey Grok, how's Donner Pass right now?" autocomplete="off">
+    <button id="send">Send</button>
+  </div>
+</aside>
+
+<script>
+// Tesla centre screens and the box a web page gets on each, measured on the cars.
+// Model 3/Y is measured (1256×706 CSS parked, 773×601 driving, at devicePixelRatio 1.53); the others are estimates.
+const CHROME = { dock: 117, status: 77, left: 1920 - 1183, toolbarAndStatus: 1200 - 117 - 920 };
+const landscape = (w, h) => ({ full: { width: w, height: h }, parked: { width: w, height: h - CHROME.dock },
+  driving: { width: w - CHROME.left, height: h - CHROME.dock - CHROME.toolbarAndStatus } });
+const VEHICLES = [
+  { id: "model-3-y", name: "Model 3 / Y (15.4″, measured)", screen: { width: 1920, height: 1200 },
+    page: { full: { width: 1920, height: 1200 }, parked: { width: 1920, height: 1080 }, driving: { width: 1183, height: 920 } } },
+  { id: "model-s-x", name: "Model S / X 2021+ (17″, est.)", screen: { width: 2200, height: 1300 }, page: landscape(2200, 1300) },
+  { id: "cybertruck", name: "Cybertruck (18.5″, est.)", screen: { width: 2560, height: 1440 }, page: landscape(2560, 1440) },
+  { id: "model-s-x-portrait", name: "Model S / X 2016–20 portrait (est.)", screen: { width: 1200, height: 1920 }, portrait: true,
+    page: { full: { width: 1200, height: 1920 }, parked: { width: 1200, height: 1180 }, driving: { width: 1200, height: 1180 } } },
+];
+const BEZEL = 28;
+const $ = (id) => document.getElementById(id);
+const store = { get: (k, d) => localStorage.getItem("scoutsim." + k) ?? d, set: (k, v) => localStorage.setItem("scoutsim." + k, v) };
+let cfg = { scout: "http://localhost:8787", modes: {} }, session = null, history = [];
+
+for (const v of VEHICLES) $("vehicle").add(new Option(v.name, v.id));
+
+function scout() { return $("scoutUrl").value.trim().replace(/\/+$/, ""); }
+
+// ---------------------------------------------------------------- car screen
+function layoutCar() {
+  const v = VEHICLES.find((x) => x.id === $("vehicle").value) || VEHICLES[0];
+  const layout = v.portrait && $("layout").value === "driving" ? "parked" : $("layout").value;
+  const dpr = Number($("dpr").value);
+  const S = v.screen, P = v.page[layout];
+  const car = $("car"), screen = $("screen"), page = $("page"), frame = $("frame");
+  car.style.width = S.width + BEZEL * 2 + "px"; car.style.height = S.height + BEZEL * 2 + "px";
+  Object.assign(screen.style, { left: BEZEL + "px", top: BEZEL + "px", width: S.width + "px", height: S.height + "px" });
+  let left = 0, top = 0;
+  const driving = layout === "driving" && !v.portrait;
+  if (driving) { left = S.width - P.width; top = S.height - CHROME.dock - P.height; }
+  Object.assign(page.style, { left: left + "px", top: top + "px", width: P.width + "px", height: P.height + "px" });
+  // The iframe is laid out at the CSS size the car's browser reports, then scaled by its pixel ratio.
+  const css = { width: Math.round(P.width / dpr), height: Math.round(P.height / dpr) };
+  Object.assign(frame.style, { width: css.width + "px", height: css.height + "px", transform: `scale(${dpr})` });
+  $("drive").hidden = !driving; $("drive").style.width = left + "px";
+  $("status").hidden = !driving; Object.assign($("status").style, { left: left + "px" });
+  $("dock").hidden = layout === "full";
+  const st = $("stage").getBoundingClientRect();
+  const fit = Math.min((st.width - 32) / (S.width + BEZEL * 2), (st.height - 32) / (S.height + BEZEL * 2));
+  car.style.transform = `translate(-50%, -50%) scale(${fit})`;
+  $("sizeTag").textContent = `${v.name} · screen ${S.width}×${S.height} px · page ${css.width}×${css.height} CSS px @ ${dpr}× · shown at ${Math.round(fit * 100)}%`;
+  for (const k of ["vehicle", "layout", "dpr"]) store.set(k, $(k).value);
+}
+
+function go(pathOrUrl) {
+  let url = pathOrUrl.trim();
+  if (!url) return;
+  if (url.startsWith("/")) url = scout() + url;
+  else if (!/^https?:\/\//.test(url)) url = "https://" + url;
+  $("url").value = url;
+  $("frame").src = url;
+  history.push(url);
+}
+$("url").addEventListener("keydown", (e) => { if (e.key === "Enter") go($("url").value); });
+$("reload").onclick = () => { $("frame").src = $("url").value; };
+$("back").onclick = () => { if (history.length > 1) { history.pop(); const u = history.pop(); go(u); } };
+document.querySelectorAll("#addr .chip").forEach((b) => (b.onclick = () => go(b.dataset.path)));
+for (const k of ["vehicle", "layout", "dpr"]) $(k).addEventListener("change", layoutCar);
+new ResizeObserver(layoutCar).observe($("stage"));
+
+async function checkScout() {
+  const el = $("scoutState");
+  el.className = "pill"; el.textContent = "checking…";
+  try {
+    const r = await (await fetch("/api/scout?scout=" + encodeURIComponent(scout()))).json();
+    el.className = "pill " + (r.ok ? "ok" : "bad");
+    el.textContent = r.ok ? `up · ${r.tools.length} public tools` : "down";
+    el.title = r.ok ? r.tools.join(", ") : r.error;
+  } catch (e) { el.className = "pill bad"; el.textContent = "sim server down"; }
+}
+$("scoutUrl").addEventListener("change", () => { store.set("scout", scout()); checkScout(); go("/"); });
+
+// ---------------------------------------------------------------- grok pane
+const log = $("log");
+function add(cls, text) { const d = document.createElement("div"); d.className = cls; d.textContent = text; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+function esc(s) { return s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]); }
+function linkify(text) {
+  // Frame / page URLs on the Scout origin get an "open on screen" link, like Grok opening a page in the car browser.
+  return esc(text).replace(/https?:\/\/[^\s)\]"']+/g, (u) => {
+    const img = /\/f\/[0-9a-f]+\/.*\.(jpe?g|png|gif)$/i.test(u) ? ` <img src="${u}" loading="lazy">` : "";
+    return `<span class="open" data-url="${u}">${u}</span>${img}`;
+  });
+}
+log.addEventListener("click", (e) => {
+  const u = e.target.closest(".open")?.dataset.url; if (u) go(u);
+  if (e.target.classList.contains("say")) say(e.target.parentElement.dataset.text);
+});
+
+function say(text) {
+  if (!("speechSynthesis" in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; speechSynthesis.speak(u);
+}
+
+const PRESETS = ["How's Donner Pass right now?", "Do I need chains on I-80 to Truckee?", "What do the cameras on Echo Summit look like?",
+  "Is Highway 88 over Carson Pass open?", "Put the Sierra conditions on my screen.", "What changed in the last few hours?"];
+for (const p of PRESETS) { const b = document.createElement("button"); b.textContent = p; b.onclick = () => ask(p); $("presets").append(b); }
+
+let busy = false;
+async function ask(prompt) {
+  prompt = (prompt ?? $("prompt").value).trim();
+  if (!prompt || busy) return;
+  busy = true; $("send").disabled = true; $("prompt").value = "";
+  add("msg user", prompt);
+  const tools = {}; let live = null, liveText = "";
+  try {
+    const res = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ prompt, mode: $("mode").value, scout: scout(), session }) });
+    if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+    const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+    let carry = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      const lines = (carry + value).split("\n"); carry = lines.pop();
+      for (const line of lines) {
+        if (!line.trim()) continue;
+        const ev = JSON.parse(line);
+        if (ev.t === "tool_call") {
+          live = null; liveText = "";
+          const d = document.createElement("details"); d.className = "tool";
+          const meta = ev.name === "search_tool";
+          d.innerHTML = `<summary>${meta ? "🔎" : "🛠"} ${esc(ev.name)}(${esc(JSON.stringify(ev.args))})<span class="st">…</span></summary>`;
+          log.append(d); tools[ev.id] = d; log.scrollTop = log.scrollHeight;
+        } else if (ev.t === "tool_result") {
+          const d = tools[ev.id] || log.appendChild(Object.assign(document.createElement("details"), { className: "tool", innerHTML: `<summary>${esc(ev.name)}</summary>` }));
+          d.querySelector(".st") && (d.querySelector(".st").textContent = ev.ok ? " ✓" : " ✗");
+          const pre = document.createElement("pre"); pre.innerHTML = linkify(ev.text || "(empty)"); d.append(pre);
+          for (const src of ev.images || []) { const i = document.createElement("img"); i.src = src; d.append(i); }
+          if (!ev.ok) d.open = true;
+        } else if (ev.t === "text") {
+          liveText += ev.delta;
+          if (!live) live = add("msg grok", "");
+          live.textContent = liveText;
+          log.scrollTop = log.scrollHeight;
+        } else if (ev.t === "answer") {
+          if (live) live.remove();
+          const d = add("msg grok", ""); d.dataset.text = ev.text;
+          d.innerHTML = linkify(ev.text || "(no reply)") + ' <span class="say" title="Read aloud">🔊</span>';
+          if (ev.screen) { add("meta", "📺 opened on the car screen: " + ev.screen); go(ev.screen); }
+          if ($("speak").checked) say(ev.text);
+        } else if (ev.t === "session") { session = ev.id;
+        } else if (ev.t === "log") { add("meta", ev.text);
+        } else if (ev.t === "error") { add("err", ev.text); }
+      }
+    }
+  } catch (e) { add("err", String(e)); }
+  busy = false; $("send").disabled = false; $("prompt").focus();
+}
+$("send").onclick = () => ask();
+$("prompt").addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
+$("reset").onclick = () => { session = null; log.innerHTML = ""; add("meta", "New conversation."); };
+$("mode").addEventListener("change", () => { store.set("mode", $("mode").value); session = null; });
+
+// Push-to-talk with the browser's speech recognition (Chrome / Edge / Safari): in the car it's all voice.
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function startTalk() {
+  if (!SR) { add("err", "This browser has no speech recognition; type instead."); return; }
+  if (rec) return;
+  speechSynthesis?.cancel();
+  rec = new SR(); rec.lang = "en-US"; rec.interimResults = true;
+  let finalText = "";
+  rec.onresult = (e) => { finalText = [...e.results].map((r) => r[0].transcript).join(" "); $("prompt").value = finalText; };
+  rec.onend = () => { $("mic").classList.remove("live"); rec = null; if (finalText.trim()) ask(finalText); };
+  rec.onerror = (e) => add("err", "mic: " + e.error);
+  rec.start(); $("mic").classList.add("live");
+}
+function stopTalk() { rec?.stop(); }
+$("mic").addEventListener("pointerdown", startTalk);
+$("mic").addEventListener("pointerup", stopTalk);
+$("mic").addEventListener("pointerleave", stopTalk);
+document.addEventListener("keydown", (e) => { if (e.code === "Space" && !e.repeat && document.activeElement === $("prompt") && !$("prompt").value) { e.preventDefault(); startTalk(); } });
+document.addEventListener("keyup", (e) => { if (e.code === "Space" && rec) stopTalk(); });
+
+// ---------------------------------------------------------------- boot
+(async () => {
+  try { cfg = await (await fetch("/api/config")).json(); } catch {}
+  $("scoutUrl").value = store.get("scout", cfg.scout);
+  for (const [m, why] of Object.entries(cfg.modes)) {
+    const o = new Option(m + (why ? ` (${why})` : ""), m); o.disabled = !!why; $("mode").add(o);
+  }
+  const saved = store.get("mode", cfg.default_mode);
+  $("mode").value = cfg.modes[saved] === null ? saved : cfg.default_mode;
+  for (const k of ["vehicle", "layout", "dpr"]) { const s = store.get(k); if (s) $(k).value = s; }
+  layoutCar(); checkScout(); go("/");
+})();
+</script>
+</body>
+</html>

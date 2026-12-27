@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routes · Scout</title>
+<link rel="alternate" type="text/markdown" href="/routes.md">
+<link rel="alternate" type="application/json" href="/routes.json">
+<link rel="stylesheet" href="/static/scout.css">
+<script>
+if (/Tesla|QtCarBrowser/i.test(navigator.userAgent) || new URLSearchParams(location.search).get('car')==='1') document.documentElement.classList.add('car');
+</script>
+</head>
+<body class="routes">
+<header>
+  <a class="brand" href="/">
+    <svg id="scout-mark" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="18" fill="currentColor"/>
+      <path d="M27 7 21 21 9 29l6-14z" fill="var(--on-accent)"/>
+      <circle cx="18" cy="18" r="2.5" fill="currentColor"/>
+    </svg>
+    Scout
+  </a>
+  <nav aria-label="Main"><a href="/map">Live map</a><a aria-current="page" href="/routes">Routes</a><a href="/sources">Sources</a></nav></header>
+<main><!--ROUTES--></main>
+<script>
+async function refresh() {
+  if (document.hidden) return;
+  try {
+    const response = await fetch(location.href, {cache:'no-cache',headers:{Accept:'text/html'}});
+    if (!response.ok) throw Error();
+    const next = new DOMParser().parseFromString(await response.text(), 'text/html').querySelector('main');
+    const main = document.querySelector('main');
+    if (next && next.innerHTML !== main.innerHTML) {
+      const active = document.activeElement;
+      main.replaceWith(next);
+      if (active.href) Array.from(next.querySelectorAll('a')).find(a=>a.href===active.href)?.focus({preventScroll:true});
+    }
+  } catch {
+    document.querySelector('main').textContent = 'Reports unavailable. Conditions are unknown. Retrying in two minutes.';
+  }
+}
+setInterval(refresh,120000);
+document.addEventListener('visibilitychange',refresh);
+</script>
+</body>
+</html>

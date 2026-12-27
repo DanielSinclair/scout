@@ -1,0 +1,17 @@
+{
+ "_doc": "Pinned demand (service/demand.py): keeps an area's cameras (bbox [west, south, east, north] and/or a camera id list) and its routes (for conditions) WARM until 'expires' (ISO-8601 UTC or epoch seconds), as if someone kept asking. Nothing else is polled unless a person or agent asks. To change it on the droplet without a deploy, write the same format to $RW_DATA/pinned_demand.json (it replaces this file entirely; read every minute). every_min = camera refresh interval.",
+ "pins": [
+  {"key": "sierra-tahoe-ski-season-2026-27",
+   "label": "Sierra / Lake Tahoe ski season: I-80 Colfax-Donner-Truckee-Reno, US-50 Placerville-Echo Summit-South Lake Tahoe, SR-89, SR-267, SR-28, US-395/I-580 Reno-Carson City, SR-88 Carson Pass",
+   "bbox": [-121.0, 38.55, -119.65, 39.65],
+   "routes": ["i80", "us50", "us50tahoe", "ca89", "ca89tahoe", "ca267", "ca28", "i580nv", "ca88", "nv431"],
+   "every_min": 10,
+   "expires": "2027-04-15T00:00:00Z"},
+  {"key": "colorado-i70-ski-season-2026-27",
+   "label": "Colorado ski country: I-70 Denver-Eisenhower-Vail Pass-Vail, CO-9 Breckenridge, US-6 Loveland Pass, US-40 Berthoud Pass",
+   "bbox": [-106.65, 39.2, -105.2, 39.95],
+   "routes": ["i70co", "co9", "us6loveland", "us40berthoud"],
+   "every_min": 10,
+   "expires": "2027-04-15T00:00:00Z"}
+ ]
+}

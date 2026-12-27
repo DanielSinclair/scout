@@ -1,0 +1,63 @@
+// Scout public front end. Deploy: see docs/WORKER.md. Secrets (never in this file):
+//   npx wrangler secret put ORIGIN_KEY      # shared with the droplet (X-Scout-Origin-Key)
+//   npx wrangler secret put POSTHOG_KEY     # optional, enables telemetry
+//   npx wrangler secret put TELEMETRY_SALT  # REQUIRED: salts anonymous ids and rate-limit keys (/mcp, /api/v1 fail closed without it)
+//   npx wrangler secret put CURSOR_SECRET   # REQUIRED for watch_route / route_updates: signs watch cursors
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "scout",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  // Lead enables this (creates the custom domain + DNS record for scout.danielsinclair.me on deploy):
+  // "routes": [{ "pattern": "scout.danielsinclair.me", "custom_domain": true }],
+  "vars": {
+    "ORIGIN_URL": "https://scout-origin.danielsinclair.me",
+    "PUBLIC_URL": "https://scout.danielsinclair.me",
+    "POSTHOG_HOST": "https://us.i.posthog.com",
+    // Analytics sample rates per event (src/analytics.ts RATES; docs/ANALYTICS.md has the volume estimate)
+    "ANALYTICS_SAMPLE": "mcp_tool_call=1,mcp_session_start=1,rest_request=0.25,page_view=0.5,frame_served=0.01,rate_limited=0.1"
+  },
+  // Workers Rate Limiting bindings (free, per colo, approximate). MCP_LIMITER: 300 /mcp requests per minute per client (raised from 60 until platform UAs are confirmed)
+  // (hashed CF-Connecting-IP; IPv6 by /64).
+  // namespace_id is any positive integer unique within the account.
+  // FEEDBACK_LIMITER: report_issue / request_route / request_data, 5 per minute per client (the droplet also caps
+  // 10 per hour per anonymous id and 200 per hour overall).
+  "ratelimits": [
+    { "name": "MCP_LIMITER", "namespace_id": "4721", "simple": { "limit": 300, "period": 60 } },
+    // REST_LIMITER: /api/v1 per client network (AI-platform egress uses MCP_SHARED_LIMITER instead)
+    { "name": "REST_LIMITER", "namespace_id": "4727", "simple": { "limit": 120, "period": 60 } },
+    // ADMIN_LIMITER: /admin/* per client network, every request counted (caps bearer-token guessing at the edge)
+    { "name": "ADMIN_LIMITER", "namespace_id": "4726", "simple": { "limit": 60, "period": 60 } },
+    { "name": "FEEDBACK_LIMITER", "namespace_id": "4722", "simple": { "limit": 5, "period": 60 } },
+    // AI-platform egress (Grok/ChatGPT/Claude call /mcp from their own servers, so one address = many drivers):
+    // a separate, larger bucket per egress address. See src/limits.ts.
+    { "name": "MCP_SHARED_LIMITER", "namespace_id": "4723", "simple": { "limit": 1800, "period": 60 } },
+    // /f/ cache misses (origin fetches) per client: stops made-up frame paths from reaching the droplet one by one
+    { "name": "FRAME_LIMITER", "namespace_id": "4724", "simple": { "limit": 60, "period": 60 } },
+    // from/to drive lookups that miss the edge cache (/cams.json?from=&to=, camera_page from_place/to_place): each costs a
+    // droplet geocode, so a few new pairs per minute per client; cached pairs are free
+    { "name": "DRIVE_LIMITER", "namespace_id": "4725", "simple": { "limit": 6, "period": 60 } }
+  ],
+  // OG rendering (satori + resvg wasm) needs more than the free plan's 10 ms CPU; Workers Paid default is 30 s.
+  // "limits": { "cpu_ms": 5000 },   // Workers Paid only; the paid default (30 s) is already enough
+  "rules": [
+    { "type": "Data", "globs": ["**/*.woff", "**/*.ttf"], "fallthrough": true },
+    // service/static/cams.html: the drive view, one file served by both the droplet and the Worker
+    { "type": "Text", "globs": ["**/*.html", "**/*.css"], "fallthrough": true }
+  ],
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+  // Route watches (src/hub.ts): SQLite-backed Durable Objects. RouteHub = one per watch (descriptor, last state,
+  // last 100 changes); WatchIndex = singleton (active watches, MCP Events webhook subscriptions). Both sleep unless a
+  // tick finds a change or someone calls watch_route / route_updates without a cursor. Workers Paid includes them.
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROUTE_HUB", "class_name": "RouteHub" },
+      { "name": "WATCH_INDEX", "class_name": "WatchIndex" }
+    ]
+  },
+  "migrations": [{ "tag": "v1-route-watches", "new_sqlite_classes": ["RouteHub", "WatchIndex"] }],
+  // Every minute: diff active watches only, deliver webhooks (src/watch-cron.ts). ~43k invocations/month.
+  "triggers": { "crons": ["* * * * *"] }
+}

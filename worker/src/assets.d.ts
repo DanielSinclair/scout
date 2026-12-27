@@ -1,0 +1,12 @@
+declare module "*.woff" {
+  const data: ArrayBuffer;
+  export default data;
+}
+declare module "*.html" {
+  const text: string;
+  export default text;
+}
+declare module "*.css" {
+  const text: string;
+  export default text;
+}

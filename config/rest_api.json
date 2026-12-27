@@ -1,0 +1,82 @@
+{
+  "_comment": "Scout REST API v1: friendly paths for the public MCP tools. Read by worker/src/rest.ts and service/rest_api.py, so both servers expose the same URLs. Each server serves only the entries whose tool it registers on its public /mcp; every public tool is also reachable at /api/v1/tools/{tool-name} (underscores become hyphens). {name} segments are tool arguments taken from the path; every other argument is a query parameter (GET) or a JSON body field (POST). Public URLs never contain underscores. `examples` are the arguments /docs uses for each tool's example call.",
+  "version": "v1",
+  "endpoints": [
+    { "tool": "list_routes", "method": "GET", "path": "/api/v1/routes", "summary": "Routes Scout tracks, with the worst official status now" },
+    { "tool": "route_status", "method": "GET", "path": "/api/v1/routes/{route}", "summary": "Official conditions for one route" },
+    { "tool": "pass_status", "method": "GET", "path": "/api/v1/passes/{pass_name}", "summary": "One pass right now: closures, chain controls, weather" },
+    { "tool": "regions", "method": "GET", "path": "/api/v1/regions", "summary": "Regions with winter weather now and Scout's coverage" },
+    { "tool": "region_status", "method": "GET", "path": "/api/v1/regions/{region}", "summary": "Summary for one region" },
+    { "tool": "road_cameras", "method": "GET", "path": "/api/v1/cameras", "summary": "Latest usable road-camera images for a pass or route" },
+    { "tool": "camera_page", "method": "GET", "path": "/api/v1/camera-page", "summary": "Drive-view page URL plus stable latest-image links" },
+    { "tool": "alerts", "method": "GET", "path": "/api/v1/alerts", "summary": "Active NWS alerts along a route or across a region" },
+    { "tool": "find_superchargers", "method": "GET", "path": "/api/v1/superchargers", "summary": "Tesla Superchargers along a route" },
+    { "tool": "find_gas_stations", "method": "GET", "path": "/api/v1/gas-stations", "summary": "Gas stations along a route or near a place, open now, drivers' reports" },
+    { "tool": "report_station", "method": "POST", "path": "/api/v1/station-reports", "summary": "Report a gas station closed or out of fuel, or a charger offline or full (temporary, shareable)" },
+    { "tool": "data_sources", "method": "GET", "path": "/api/v1/sources", "summary": "Where Scout's data comes from, freshness and attribution" },
+    { "tool": "watch_route", "method": "POST", "path": "/api/v1/watches", "summary": "Start watching a drive; returns a watch id and a cursor" },
+    { "tool": "route_updates", "method": "GET", "path": "/api/v1/route-updates", "summary": "What changed on a watched drive since a cursor" },
+    { "tool": "report_issue", "method": "POST", "path": "/api/v1/feedback", "summary": "Report wrong or missing data, or something broken" },
+    { "tool": "request_route", "method": "POST", "path": "/api/v1/route-requests", "summary": "Ask Scout to cover a new drive" },
+    { "tool": "request_cameras", "method": "POST", "path": "/api/v1/camera-requests", "summary": "Ask Scout to add traffic cameras for a road or pass" },
+    { "tool": "request_data", "method": "POST", "path": "/api/v1/data-requests", "summary": "Ask Scout to add missing data or coverage" }
+  ],
+  "examples": {
+    "pass_status": {
+      "pass_name": "snoqualmie"
+    },
+    "route_status": {
+      "route": "i70co"
+    },
+    "region_status": {
+      "region": "pacific-northwest"
+    },
+    "road_cameras": {
+      "route_or_pass": "eisenhower",
+      "limit": 2
+    },
+    "camera_page": {
+      "pass_name": "stevens",
+      "max_cameras": 6
+    },
+    "alerts": {
+      "route_or_region": "cascades"
+    },
+    "find_gas_stations": {
+      "route": "us50tahoe"
+    },
+    "report_station": {
+      "station_id": "osm:w406505098",
+      "status": "no_fuel",
+      "note": "pumps bagged, attendant says tanker due at noon"
+    },
+    "request_cameras": {
+      "where": "US-395 between Bridgeport and Lee Vining, CA",
+      "why": "no views of Conway Summit"
+    },
+    "find_superchargers": {
+      "route": "i90wa"
+    },
+    "watch_route": {
+      "origin": "Denver, CO",
+      "destination": "Vail, CO"
+    },
+    "route_updates": {
+      "watch": "i70co"
+    },
+    "report_issue": {
+      "kind": "wrong_data",
+      "message": "Scout said Mt Rose had no chain controls at 7:10, but the signs at the summit showed R-2.",
+      "pass_name": "mt rose"
+    },
+    "request_route": {
+      "origin": "Bend, OR",
+      "destination": "Boise, ID",
+      "why": "weekly ski trip"
+    },
+    "request_data": {
+      "region_or_state": "NV",
+      "what": "cameras on US-395 north of Reno"
+    }
+  }
+}

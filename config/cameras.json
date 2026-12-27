@@ -1,0 +1,4 @@
+{
+ "_doc": "Extra cameras not in any DOT feed (e.g. resort or private webcams). Added/removed via MCP add_camera/remove_camera. lonlat = [lon, lat]; url must return a still JPEG/PNG.",
+ "cameras": []
+}

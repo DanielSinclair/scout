@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181b1e">
+<title>$title</title>
+<meta name="description" content="$description">
+<link rel="canonical" href="$url">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scout">
+<meta property="og:title" content="$title">
+<meta property="og:description" content="$description">
+<meta property="og:url" content="$url">
+<meta property="og:image" content="$og_image">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="$title">
+<meta name="twitter:description" content="$description">
+<meta name="twitter:image" content="$og_image">
+<meta http-equiv="refresh" content="300">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%238ad2c3'/%3E%3Cpath d='M27 7 21 21 9 29l6-14z' fill='%23142726'/%3E%3Ccircle cx='18' cy='18' r='2.5' fill='%238ad2c3'/%3E%3C/svg%3E">
+<script>
+  if (/Tesla|QtCarBrowser/i.test(navigator.userAgent) || new URLSearchParams(location.search).get('car') === '1') {
+    document.documentElement.classList.add('car');
+  }
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --base: #181b1e;
+    --surface: #22272a;
+    --ink: #f1f3f3;
+    --muted: #b5bfc3;
+    --line: #383f43;
+    --tint: #213634;
+    --accent: #8ad2c3;
+    --on-accent: #142726;
+    /* status palette: same values in docs.css, static/cams.html, landing.html and the OG renderers */
+    --chain-r1: #ffd27a;
+    --chain-r2: #ffa94d;
+    --chain-r3: #ff7a3d;
+    --closed: #ff6b6b;
+    --clear: #8ad2c3;
+    --warn: #ffce86;
+    --warn-bg: #382e20;
+    --tap: 44px;
+    --gutter: clamp(20px, 5vw, 60px);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--base);
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box }
+  [hidden] { display: none !important }
+  body, h1, h2, h3, p, ol, ul { margin: 0 }
+  body { width: min(1096px, 100% - 2 * var(--gutter)); margin: auto; padding-bottom: 1rem }
+  h1, h2, h3, strong, b { font-weight: 620 }
+  h2 { font-size: 1.55rem; line-height: 1.25; letter-spacing: -.025em }
+  a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px }
+  a, button, summary, select {
+    min-height: var(--tap);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  button, select { background: none; border: 0; padding: 0; font: inherit; color: inherit }
+  button, a, summary { font-weight: 550 }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: .3rem }
+  img { display: block; max-width: 100%; height: auto }
+  .icon {
+    width: 1.3em; height: 1.3em; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+  }
+  .row, header, footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+  header { min-height: 5rem; border-bottom: 1px solid var(--line) }
+  .brand { color:var(--ink); text-decoration:none; display: flex; align-items: center; gap: .55rem; font-size: 1.78rem; font-weight: 720; letter-spacing: -.05em }
+  #scout-mark { width: 1.2em; color: var(--accent) }
+  nav { display: flex; gap: 2rem }
+  nav a, footer a { color: var(--ink); text-decoration: none; font-size: .96rem }
+
+  /* Shared droplet and Worker shell. Match service/landing.html. */
+  h1 { font-size:2rem; line-height:1.16; letter-spacing:-.04em; text-wrap:balance }
+  h2 { margin:2rem 0 1rem }
+  .heading { margin:2rem 0 1.35rem; flex-wrap:wrap }
+  .actions { justify-content:flex-start; gap:.5rem 1.6rem }
+  .footer-links { flex:none; gap:1.4rem }
+  .intro { font-size:1.14rem; max-width:74ch; text-wrap:pretty }
+  .primary { flex:none; background:var(--accent); color:var(--on-accent); padding:0 1.3rem; border-radius:3rem; text-decoration:none }
+  .alert, .stale, .soon, .ask { padding:1rem 1.2rem; background:var(--tint); border-radius:.85rem; margin-top:1rem }
+  /* NWS warnings: warn colours + a warning icon (teal is for actions and "clear" only) */
+  .alert { display:flex; align-items:center; gap:.7rem; font-weight:550; color:var(--warn); background:var(--warn-bg) }
+  .alert::before { content:""; flex:none; width:1.3em; height:1.3em; background:currentColor;
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4M12 17h.01'/%3E%3C/svg%3E") center/contain no-repeat }
+  .stale { color:var(--warn); background:var(--warn-bg) }
+  .soon { color:var(--muted); background:var(--surface) }
+  .mut, footer { color:var(--muted); font-size:.91rem; margin-top:.25rem }
+  table { border-collapse:collapse; table-layout:fixed; width:100% }
+  th,td { vertical-align:middle; text-align:left; border-bottom:1px solid var(--line); padding:.9rem .75rem .9rem 0; overflow-wrap:anywhere }
+  th { font-weight:550; color:var(--muted); padding-block:.45rem }
+  th:first-child { width:42% }
+  td:first-child a { justify-content:flex-start; color:var(--ink); text-decoration:none }
+  td:first-child .mut { margin-top:-.2rem }
+  .b { display:inline-block; width:fit-content; padding:.24rem .8rem; border-radius:1.5rem; font-size:.9rem; font-weight:600; color:var(--warn); background:var(--warn-bg) }
+  .s-R-1 { color:var(--chain-r1) }
+  .s-R-2 { color:var(--chain-r2) }
+  .s-R-3 { color:var(--chain-r3) }
+  .s-none { background:var(--tint); color:var(--clear) }
+  .s-nodata { background:var(--surface); color:var(--muted) }
+  .s-HT,.s-CLOSED { color:var(--closed); background:#45292c }
+  .passes .b.s-nodata { background:none; padding-inline:0 }  /* same colour as the card: no phantom indent */
+  .grid,.passes { display:grid; gap:1.1rem; grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr)); margin-top:1.65rem }
+  .card,figure,.passes li { display:block; overflow:hidden; margin:0; border-radius:1.1rem; border:1px solid var(--line); background:var(--surface); color:var(--ink); text-decoration:none }
+  .card:hover { border-color:var(--accent) }
+  .card strong { display:block; line-height:1.25; font-size:1.14rem; letter-spacing:-.018em }
+  .card .mut { margin-top:.55rem; font-weight:400 }
+  .card>div, figcaption, .passes li { padding:1rem 1.15rem }
+  /* /regions cards: a plain status strip instead of a shrunken OG thumbnail */
+  .status-strip { display:flex; flex-wrap:wrap; gap:.35rem 1.2rem; margin-top:.95rem; padding-top:.8rem; border-top:1px solid var(--line); color:var(--muted); font-size:.91rem }
+  .status-strip .st { display:inline-flex; align-items:center; gap:.45rem; font-weight:600; background:none }
+  .status-strip .dot { width:.7em; height:.7em; border-radius:50%; background:currentColor; flex:none }
+  .status-strip .al { color:var(--warn) }
+  figure a { display:flex; background:var(--base) }
+  figure img { width:100%; height:auto }  /* native resolution, the frame's own aspect ratio: no letterbox bars */
+  figure .offline { display:grid; place-items:center; aspect-ratio:16/9; background:var(--base); color:var(--muted); font-weight:600 }
+  figure.old img { opacity:.45; filter:grayscale(.6) }  /* older than 2 h: "Last image 3 days ago" */
+  .passes { list-style:none; padding:0 }
+  .passes li { display:flex; flex-direction:column; align-items:start; gap:.5rem }
+  .passes a { margin-top:auto }
+  .ask { margin-top:2rem; border-radius:1.25rem; padding:1.5rem }
+  .ask h2 { margin:0 0 .5rem }
+  .ask ul { padding-left:1.25rem; margin:.6rem 0 }
+  .ask li { padding-block:.25rem }
+  code { overflow-wrap:anywhere; font:.95em/1.4 ui-monospace,"SFMono-Regular",Consolas,monospace }
+  footer { border-top:1px solid var(--line); margin-top:1.7rem; padding-top:1.15rem; text-wrap:pretty }
+  .fine { margin-top:1.3rem }
+  @media (hover:hover) {
+    nav a:hover, td a:hover, footer a:hover { color:var(--accent); text-decoration:underline }
+    .primary:hover { background:#a2dfd2 }
+  }
+  html.car { font-size:22px; --tap:56px; --gutter:3.5vw }
+  .car body { max-width:1300px; width:93% }
+  .car header { min-height:3.6rem }
+  .car .heading { margin:1.3rem 0 1rem }
+  .car .intro { font-size:1.08rem }
+  /* car floor: no text under 22px, no target under 56px */
+  .car .mut, .car .b, .car nav a, .car footer, .car footer a, .car code, .car .status-strip { font-size:1rem }
+  @media(max-width:580px) {
+    header { min-height:4.1rem; gap:.5rem; flex-wrap:wrap }
+    .brand { font-size:1.4rem; gap:.35rem }
+    nav { gap:.9rem }
+    nav a { font-size:.87rem }
+    h1 { font-size:1.7rem }
+    h2 { font-size:1.32rem }
+    .heading { margin:1.25rem 0 1rem }
+    .intro { font-size:1.045rem }
+    .grid,.passes { grid-template-columns:1fr }
+    th { display:none }
+    tr,td { display:block }
+    td { padding:.25rem 0 1rem }
+    td:first-child { border:0; padding:.6rem 0 .25rem }
+    footer { flex-direction:column; align-items:flex-start; gap:.4rem }
+  }
+  @media(max-width:380px) { :root { --gutter:14px } nav { gap:.55rem } }
+  @media(prefers-reduced-motion:reduce) { * { scroll-behavior:auto } }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <svg id="scout-mark" viewBox="0 0 36 36" aria-hidden="true">
+      <circle cx="18" cy="18" r="18" fill="currentColor"/>
+      <path d="M27 7 21 21 9 29l6-14z" fill="var(--on-accent)"/>
+      <circle cx="18" cy="18" r="2.5" fill="currentColor"/>
+    </svg>Scout
+  </a>
+  <nav aria-label="Main">
+    <a href="/map">Live map</a>
+    <a href="/routes">Routes</a>
+  </nav>
+</header>
+<main>
+  <div class="row heading">
+    <h1>$name</h1>
+    <a class="primary" href="/map?region=$slug">Open map</a>
+  </div>
+  <p class="intro">$blurb</p>
+  $alert_html
+  $coverage_html
+  <h2>Official chain controls &amp; closures</h2>
+  $routes_html
+  <h2>Live cameras</h2>
+  $cams_html
+  <h2>Mountain passes</h2>
+  $passes_html
+  <section class="ask">
+    <h2>Ask your assistant</h2>
+    <p>Add <code>$mcp_url</code> to Grok, ChatGPT or Claude.</p>
+    <ul>$questions_html</ul>
+    <a href="/">Set up Scout →</a>
+  </section>
+  <p class="fine mut">Updated $updated. Camera images and official reports can lag. Follow posted signs and check 511 before traveling.</p>
+</main>
+<footer>
+  <p>Scout is an independent open-source project. Not affiliated with, endorsed by or sponsored by Tesla, Anthropic, OpenAI, xAI or the Model Context Protocol project. Claude, ChatGPT, Grok and Model Context Protocol are trademarks of their respective owners.</p>
+  <span class="row footer-links"><a href="/docs">Docs</a><a href="https://github.com/DanielSinclair/scout">GitHub</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,432 @@
+{
+ "fields": [
+  {
+   "name": "id",
+   "alias": "Road Weather Report ID",
+   "type": "esriFieldTypeOID"
+  },
+  {
+   "name": "iconType",
+   "alias": "Icon Type",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "activeReport",
+   "alias": "Report Active Flag",
+   "type": "esriFieldTypeString",
+   "length": 5
+  },
+  {
+   "name": "activeSnowZoneCount",
+   "alias": "Active Snow Zone Count",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "chainRestrictionCode",
+   "alias": "Chain Restriction Code",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "chainRestrictionDesc",
+   "alias": "Chain Restriction Description",
+   "type": "esriFieldTypeString",
+   "length": 200
+  },
+  {
+   "name": "chainRestrictionStartMP",
+   "alias": "Chain Restriction Start Mile Point",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "chainRestrictionEndMP",
+   "alias": "Chain Restriction End Mile Point",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "commercialRestrictionCode",
+   "alias": "Commercial Restriction Code",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "commercialRestrictionDesc",
+   "alias": "Commercial Restriction Description",
+   "type": "esriFieldTypeString",
+   "length": 200
+  },
+  {
+   "name": "furtherText",
+   "alias": "Comments",
+   "type": "esriFieldTypeString",
+   "length": 2000
+  },
+  {
+   "name": "linkId",
+   "alias": "State Highway Id",
+   "type": "esriFieldTypeString",
+   "length": 10
+  },
+  {
+   "name": "linkName",
+   "alias": "Route Code",
+   "type": "esriFieldTypeString",
+   "length": 6
+  },
+  {
+   "name": "linkStartMP",
+   "alias": "Start Mile Point",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "linkEndMP",
+   "alias": "End Mile Point",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "locationName",
+   "alias": "Reporting Station Name",
+   "type": "esriFieldTypeString",
+   "length": 30
+  },
+  {
+   "name": "pavementConditionCode",
+   "alias": "Pavement Condition Code",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "pavementConditionDesc",
+   "alias": "Pavement Condition Description",
+   "type": "esriFieldTypeString",
+   "length": 150
+  },
+  {
+   "name": "rain1hr",
+   "alias": "Rainfall Per Hour in Inches",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "snowfall",
+   "alias": "New Snow Thickness in Inches",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "snowDepth",
+   "alias": "Total Snow Thickness in Inches",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "tempCurr",
+   "alias": "Current Temperature in Degrees Fahrenheit",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "tempHigh",
+   "alias": "Highest Temperature in Degrees Fahrenheit",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "tempLow",
+   "alias": "Lowest Temperature in Degrees Fahrenheit",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "weatherConditionCode",
+   "alias": "Weather Condition Code",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "weatherConditionDesc",
+   "alias": "Weather Condition Description",
+   "type": "esriFieldTypeString",
+   "length": 150
+  },
+  {
+   "name": "entryTime",
+   "alias": "Last Update Date and Time",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "expirationTime",
+   "alias": "Expiration Date and Time",
+   "type": "esriFieldTypeDate"
+  },
+  {
+   "name": "snowZones",
+   "alias": "Associated Snow Zones",
+   "type": "esriFieldTypeString",
+   "length": 200
+  }
+ ],
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 3857
+ },
+ "features": [
+  {
+   "attributes": {
+    "id": 170,
+    "iconType": 12,
+    "activeReport": true,
+    "activeSnowZoneCount": 1,
+    "chainRestrictionCode": 1,
+    "chainRestrictionDesc": "Carry Chains or Traction Tires",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "",
+    "linkId": "372",
+    "linkName": "HWY372",
+    "linkStartMP": 9.0,
+    "linkEndMP": 21.98,
+    "locationName": "MT BACHELOR",
+    "pavementConditionCode": 2,
+    "pavementConditionDesc": "Spots of Ice",
+    "rain1hr": null,
+    "snowfall": 3,
+    "snowDepth": 30,
+    "tempCurr": 28,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 3,
+    "weatherConditionDesc": "Overcast",
+    "entryTime": "2026-12-26T15:21:47.533-08:00",
+    "expirationTime": "2026-12-26T23:21:47.243-08:00",
+    "snowZones": [
+     {
+      "id": 2,
+      "route": "Hwy372",
+      "startMP": 9.0,
+      "endMP": 21.98,
+      "description": "Century Drive - West of Bend to Mt. Bachelor Ski Area",
+      "active": true
+     }
+    ]
+   },
+   "geometry": {
+    "x": -13543139.266778614,
+    "y": 5464649.884954367
+   }
+  },
+  {
+   "attributes": {
+    "id": 44,
+    "iconType": 13,
+    "activeReport": true,
+    "activeSnowZoneCount": 1,
+    "chainRestrictionCode": 1,
+    "chainRestrictionDesc": "Carry Chains or Traction Tires",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "",
+    "linkId": "1",
+    "linkName": "I-5",
+    "linkStartMP": 114.4,
+    "linkEndMP": 118.69,
+    "locationName": "ROBERTS MT HILL",
+    "pavementConditionCode": 1,
+    "pavementConditionDesc": "Bare Pavement",
+    "rain1hr": null,
+    "snowfall": 0,
+    "snowDepth": 0,
+    "tempCurr": 50,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 3,
+    "weatherConditionDesc": "Overcast",
+    "entryTime": "2026-12-26T15:30:06.38-08:00",
+    "expirationTime": "2026-12-26T23:30:00-08:00",
+    "snowZones": [
+     {
+      "id": 89,
+      "route": "I-5",
+      "startMP": 114.4,
+      "endMP": 118.69,
+      "description": "Roberts Mountain Hill (Elev. 1000')",
+      "active": true
+     }
+    ]
+   },
+   "geometry": {
+    "x": -13731782.389045544,
+    "y": 5328882.468386922
+   }
+  },
+  {
+   "attributes": {
+    "id": 45,
+    "iconType": 13,
+    "activeReport": true,
+    "activeSnowZoneCount": 1,
+    "chainRestrictionCode": 1,
+    "chainRestrictionDesc": "Carry Chains or Traction Tires",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "",
+    "linkId": "1",
+    "linkName": "I-5",
+    "linkStartMP": 87.4,
+    "linkEndMP": 99.1,
+    "locationName": "CANYON CREEK PASS",
+    "pavementConditionCode": 1,
+    "pavementConditionDesc": "Bare Pavement",
+    "rain1hr": null,
+    "snowfall": null,
+    "snowDepth": null,
+    "tempCurr": 44,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 3,
+    "weatherConditionDesc": "Overcast",
+    "entryTime": "2026-12-26T15:30:18.467-08:00",
+    "expirationTime": "2026-12-26T23:30:00-08:00",
+    "snowZones": [
+     {
+      "id": 5,
+      "route": "I-5",
+      "startMP": 87.4,
+      "endMP": 99.1,
+      "description": "Canyon Creek Pass Summit (Elev. 2020') - Azalea to North Canyonville",
+      "active": true
+     }
+    ]
+   },
+   "geometry": {
+    "x": -13719336.86997659,
+    "y": 5293207.929779748
+   }
+  },
+  {
+   "attributes": {
+    "id": 60,
+    "iconType": 13,
+    "activeReport": true,
+    "activeSnowZoneCount": 1,
+    "chainRestrictionCode": 1,
+    "chainRestrictionDesc": "Carry Chains or Traction Tires",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "",
+    "linkId": "1",
+    "linkName": "I-5",
+    "linkStartMP": 66.0,
+    "linkEndMP": 81.0,
+    "locationName": "SEXTON PASS TO STAGE PASS NB",
+    "pavementConditionCode": 1,
+    "pavementConditionDesc": "Bare Pavement",
+    "rain1hr": null,
+    "snowfall": null,
+    "snowDepth": 0,
+    "tempCurr": 45,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 3,
+    "weatherConditionDesc": "Overcast",
+    "entryTime": "2026-12-26T15:30:26.153-08:00",
+    "expirationTime": "2026-12-26T23:30:00-08:00",
+    "snowZones": [
+     {
+      "id": 4,
+      "route": "I-5",
+      "startMP": 66.0,
+      "endMP": 81.0,
+      "description": "Smith Hill (Elev. 1730'), Stage Rd Pass (Elev. 1830') and Sexton Mountain Pass (Elev. 1960') Summits - Grants Pass to the Glendale Exit",
+      "active": true
+     }
+    ]
+   },
+   "geometry": {
+    "x": -13733677.04677858,
+    "y": 5245604.629057999
+   }
+  },
+  {
+   "attributes": {
+    "id": 120,
+    "iconType": 12,
+    "activeReport": true,
+    "activeSnowZoneCount": 0,
+    "chainRestrictionCode": 0,
+    "chainRestrictionDesc": "<No Restriction>",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "With areas of high winds",
+    "linkId": "6",
+    "linkName": "I-84",
+    "linkStartMP": 285.0,
+    "linkEndMP": 299.9,
+    "locationName": "BAKER VALLEY",
+    "pavementConditionCode": 2,
+    "pavementConditionDesc": "Spots of Ice",
+    "rain1hr": null,
+    "snowfall": 0,
+    "snowDepth": 0,
+    "tempCurr": 32,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 7,
+    "weatherConditionDesc": "Snow Flurries",
+    "entryTime": "2026-12-26T15:30:20.877-08:00",
+    "expirationTime": "2026-12-26T23:30:20.557-08:00",
+    "snowZones": []
+   },
+   "geometry": {
+    "x": -13118723.689434165,
+    "y": 5612945.6525734905
+   }
+  },
+  {
+   "attributes": {
+    "id": 537,
+    "iconType": 13,
+    "activeReport": false,
+    "activeSnowZoneCount": 1,
+    "chainRestrictionCode": 0,
+    "chainRestrictionDesc": "<No Restriction>",
+    "chainRestrictionStartMP": null,
+    "chainRestrictionEndMP": null,
+    "commercialRestrictionCode": 0,
+    "commercialRestrictionDesc": "<No Restriction>",
+    "furtherText": "Carry Chains or Traction Tires",
+    "linkId": "431",
+    "linkName": "ORE140",
+    "linkStartMP": 38.33,
+    "linkEndMP": 43.74,
+    "locationName": "BLIZZARD GAP",
+    "pavementConditionCode": 5,
+    "pavementConditionDesc": "Slush, Snow Pack Breaking Up",
+    "rain1hr": null,
+    "snowfall": 4,
+    "snowDepth": 6,
+    "tempCurr": 33,
+    "tempHigh": null,
+    "tempLow": null,
+    "weatherConditionCode": 3,
+    "weatherConditionDesc": "Overcast",
+    "entryTime": "2026-11-19T10:40:34.547-08:00",
+    "expirationTime": "2026-11-19T18:39:00-08:00",
+    "snowZones": [
+     {
+      "id": 86,
+      "route": "ORE140",
+      "startMP": 0.04,
+      "endMP": 56.63,
+      "description": "Intersection of OR140 (Elev. 4900') and US395 to Doherty Rim (Elev. 6200')",
+      "active": true
+     }
+    ]
+   },
+   "geometry": {
+    "x": -13320867.639542628,
+    "y": 5175376.643671014
+   }
+  }
+ ]
+}

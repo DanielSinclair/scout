@@ -1,0 +1,131 @@
+[
+ {
+  "id": 512,
+  "public": true,
+  "name": "South Cortland",
+  "location": {
+   "fips": 31,
+   "latitude": 40.46516,
+   "longitude": -96.73381768,
+   "routeId": "US 77",
+   "linearReference": 36.4,
+   "localRoad": false,
+   "cityReference": "3 miles south of the Cortland area"
+  },
+  "cameraOwner": {
+   "name": "Nebraska DOT"
+  },
+  "views": [
+   {
+    "name": "South",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-04.jpg",
+    "imageTimestamp": 1798348156000
+   },
+   {
+    "name": "North",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-03.jpg",
+    "imageTimestamp": 1798348141000,
+    "broken": true
+   }
+  ]
+ },
+ {
+  "id": 28672,
+  "public": true,
+  "name": "1-094-027-4-1 E OF SR 49",
+  "location": {
+   "fips": 18,
+   "latitude": 41.62816885950436,
+   "longitude": -87.02026101245275,
+   "routeId": "I-94",
+   "linearReference": 11.737694123145591,
+   "localRoad": false,
+   "cityReference": "near Chesterton"
+  },
+  "cameraOwner": {
+   "name": "Skyline"
+  },
+  "views": [
+   {
+    "name": "1-094-027-4-1 E OF SR 49",
+    "type": "WMP",
+    "url": "https://skysfs3.trafficwise.org/rtplive/INDOT_519_JIocE_-f35C9UxSw/playlist.m3u8",
+    "videoPreviewUrl": "https://public.carsprogram.org/cameras/IN/INDOT_519_JIocE_-f35C9UxSw.flv.png",
+    "imageTimestamp": 1798348080000
+   },
+   {
+    "name": "video only",
+    "type": "WMP",
+    "url": "https://x.example/a.m3u8"
+   }
+  ],
+  "active": true
+ },
+ {
+  "id": 900,
+  "public": false,
+  "name": "South Cortland",
+  "location": {
+   "fips": 31,
+   "latitude": 40.46516,
+   "longitude": -96.73381768,
+   "routeId": "US 77",
+   "linearReference": 36.4,
+   "localRoad": false,
+   "cityReference": "3 miles south of the Cortland area"
+  },
+  "cameraOwner": {
+   "name": "Nebraska DOT"
+  },
+  "views": [
+   {
+    "name": "South",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-04.jpg",
+    "imageTimestamp": 1798348156000
+   },
+   {
+    "name": "North",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-03.jpg",
+    "imageTimestamp": 1798348141000,
+    "broken": true
+   }
+  ]
+ },
+ {
+  "id": 901,
+  "public": true,
+  "name": "South Cortland",
+  "location": {
+   "fips": 31,
+   "latitude": 40.46516,
+   "longitude": -96.73381768,
+   "routeId": "US 77",
+   "linearReference": 36.4,
+   "localRoad": false,
+   "cityReference": "3 miles south of the Cortland area"
+  },
+  "cameraOwner": {
+   "name": "Nebraska DOT"
+  },
+  "views": [
+   {
+    "name": "South",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-04.jpg",
+    "imageTimestamp": 1798348156000
+   },
+   {
+    "name": "North",
+    "type": "STILL_IMAGE",
+    "url": "https://dot511.nebraska.gov/images/vid-001077037-03.jpg",
+    "imageTimestamp": 1798348141000,
+    "broken": true
+   }
+  ],
+  "active": false
+ }
+]

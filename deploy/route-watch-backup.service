@@ -1,0 +1,6 @@
+[Unit]
+Description=route-watch nightly SQLite backup (keeps 3)
+[Service]
+Type=oneshot
+User=routewatch
+ExecStart=/bin/bash -c 'mkdir -p /var/lib/route-watch/backup && sqlite3 /var/lib/route-watch/route_watch.db ".backup /var/lib/route-watch/backup/rw-$(date +%%Y%%m%%d).db" && ls -1t /var/lib/route-watch/backup/rw-*.db | tail -n +4 | xargs -r rm -f'

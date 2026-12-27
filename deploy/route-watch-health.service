@@ -1,0 +1,6 @@
+[Unit]
+Description=route-watch self-healing health check
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/route-watch.env
+ExecStart=/opt/route-watch/app/deploy/route-watch-health.sh

@@ -1,0 +1,28 @@
+file,expected,gate,accept,notes
+day_CT_mi532_Floriston.jpg,wet,usable,wet,Wet pavement with snow on the shoulders (4:43pm Dec 3)
+day_CT_mi540_Truckee_Scales_WB.jpg,snow_covered,usable,snow_covered|slush,Heavy snowfall; lanes white/grey
+day_CT_mi546_Hwy89.jpg,slush,usable,slush|snow_covered|wet,Packed traffic; grey slush in the lanes
+day_CT_mi550_Donner_Lake.jpg,snow_covered,usable,snow_covered,Lanes fully white
+day_CT_mi555_Castle_Peak.jpg,snow_covered,usable,snow_covered,Snow-covered; low visibility
+day_CT_mi559_Kingvale_WB.jpg,snow_covered,usable,snow_covered,Snow-covered with tire tracks
+day_CT_mi577_Whitmore_placeholder.jpg,unusable,unusable,unusable|unknown,Caltrans 'Temporarily Unavailable' card: gate must reject
+day_CT_mi596_Colfax.jpg,wet,usable,wet,Wet; rain; no snow on the road
+day_CT_mi603_Applegate.jpg,wet,usable,wet,Wet; rain
+dusk_NV_mi128_Pilot_Valley.jpg,unknown,usable,unknown|dry|wet,Dusk and headlight glare: abstaining is the right answer
+dusk_NV_mi153_Pequop.jpg,wet,usable,wet|unknown,Wet sheen at dusk; snow only on the hills
+dusk_NV_mi189_Deeth.jpg,unknown,usable,unknown,Night glare: the road surface can't be judged
+dusk_NV_mi222_Elko_East.jpg,wet,usable,wet|unknown,Wet reflections at dusk
+dusk_NV_mi254_Emigrant.jpg,wet,usable,wet|unknown,Wet at dusk
+dusk_NV_mi295_Battle_Mountain.jpg,wet,usable,wet|unknown,Wet at dusk
+dusk_NV_mi326_Golconda.jpg,wet,usable,wet|unknown,Wet; low light
+dusk_mi0522_NV_I80_Boomtown_Truck_Check_I80_Boomtown_Truck_Check.jpg,unusable,unusable,unusable|unknown,NDOT 'No live camera feed' card: gate must reject
+dusk_mi0543_CT_I_80_Hwy_80_at_267_5928ft.jpg,snow_covered,usable,snow_covered|slush|unknown,Snow with tracks; lights on
+dusk_mi0546_CT_I_80_Hwy_80_at_Old_Ag_Sta_5905ft.jpg,snow_covered,usable,snow_covered|slush,Snow-covered; traffic stopped
+dusk_mi0550_CT_I_80_Hwy_80_at_Donner_Lake_6394ft.jpg,unknown,usable,unknown,Lens fogged/obstructed: must abstain (frame passes the gates; the model must abstain)
+dusk_mi0554_CT_I_80_Hwy_80_at_Donner_Summit_7221ft.jpg,snow_covered,usable,snow_covered,Snow-covered; snowing
+dusk_mi0555_CT_I_80_Hwy_80_at_Castle_Peak_7165ft.jpg,snow_covered,usable,snow_covered,Snow-covered; heavy snow
+dusk_mi0557_CT_I_80_Hwy_80_at_Soda_Springs_EB_6692ft.jpg,snow_covered,usable,snow_covered,Snow-covered
+dusk_mi0559_CT_I_80_Hwy_80_at_Kingvale_WB_6128ft.jpg,snow_covered,usable,snow_covered,Snow-covered
+dusk_mi0560_CT_I_80_Hwy_80_at_Kingvale_EB_2_6095ft.jpg,snow_covered,usable,snow_covered,Snow-covered; plow/truck
+night_mi0153_NV_IR_80_MM375_Pequop_Summit_EL95_IR_80_MM375_Pequop.jpg,unknown,usable,unknown,Night NV camera: expect abstention unless the road is clearly visible
+night_mi0189_NV_IR_80_MM_337_Deeth_EL_59_5_IR_80_MM_337_Deeth_EL_5.jpg,unknown,usable,unknown,Night glare

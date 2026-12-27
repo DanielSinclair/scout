@@ -1,0 +1,316 @@
+{
+ "fields": [
+  {
+   "name": "incidentId",
+   "alias": "Incident ID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "tocsIncidentId",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "type",
+   "alias": "Event Type",
+   "type": "esriFieldTypeString",
+   "length": 10
+  },
+  {
+   "name": "lastUpdated",
+   "alias": "Last Updated",
+   "type": "esriFieldTypeString",
+   "length": 19
+  },
+  {
+   "name": "startTime",
+   "alias": "Start Time",
+   "type": "esriFieldTypeString",
+   "length": 19
+  },
+  {
+   "name": "locationName",
+   "alias": "Location Name",
+   "type": "esriFieldTypeString",
+   "length": 50
+  },
+  {
+   "name": "route",
+   "alias": "Route Name",
+   "type": "esriFieldTypeString",
+   "length": 6
+  },
+  {
+   "name": "eventTypeId",
+   "alias": "Event Type ID",
+   "type": "esriFieldTypeString",
+   "length": 2
+  },
+  {
+   "name": "eventTypeName",
+   "alias": "Event Type Name",
+   "type": "esriFieldTypeString",
+   "length": 50
+  },
+  {
+   "name": "eventSubTypeId",
+   "alias": "Event Sub Type ID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "eventSubTypeName",
+   "alias": "Event Sub Type Name",
+   "type": "esriFieldTypeString",
+   "length": 50
+  },
+  {
+   "name": "odotCategoryID",
+   "alias": "Category ID",
+   "type": "esriFieldTypeString",
+   "length": 1
+  },
+  {
+   "name": "odotCategoryDescript",
+   "alias": "Category Description",
+   "type": "esriFieldTypeString",
+   "length": 50
+  },
+  {
+   "name": "odotSeverityID",
+   "alias": "Severity ID",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "odotSeverityDescript",
+   "alias": "Severity Description",
+   "type": "esriFieldTypeString",
+   "length": 100
+  },
+  {
+   "name": "iconType",
+   "alias": "Icon Type",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "beginMP",
+   "alias": "Begin Milepost",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "beginMarker",
+   "alias": "Begin Marker",
+   "type": "esriFieldTypeString",
+   "length": 200
+  },
+  {
+   "name": "endMP",
+   "alias": "End Milepost",
+   "type": "esriFieldTypeInteger"
+  },
+  {
+   "name": "endMarker",
+   "alias": "End Marker",
+   "type": "esriFieldTypeString",
+   "length": 200
+  },
+  {
+   "name": "startLatitude",
+   "alias": "Start Latitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "startLongitude",
+   "alias": "Start Longitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "endLatitude",
+   "alias": "End Latitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "endLongitude",
+   "alias": "End Longitude",
+   "type": "esriFieldTypeDouble"
+  },
+  {
+   "name": "incidentDirection",
+   "alias": "Incdident Direction",
+   "type": "esriFieldTypeString",
+   "length": 2
+  },
+  {
+   "name": "odotOffHwyCD",
+   "alias": "Off Highway Code",
+   "type": "esriFieldTypeString",
+   "length": 2
+  },
+  {
+   "name": "odotOffHwyDescription",
+   "alias": "Off Highway Description",
+   "type": "esriFieldTypeString",
+   "length": 50
+  },
+  {
+   "name": "publicContact",
+   "alias": "Public Contact",
+   "type": "esriFieldTypeString",
+   "length": 100
+  },
+  {
+   "name": "publiContactPhone",
+   "alias": "Contact Phone",
+   "type": "esriFieldTypeString",
+   "length": 20
+  },
+  {
+   "name": "infoUrl",
+   "alias": "Info URL",
+   "type": "esriFieldTypeString",
+   "length": 255
+  },
+  {
+   "name": "comments",
+   "alias": "Comments",
+   "type": "esriFieldTypeString",
+   "length": 255
+  },
+  {
+   "name": "tmdOther",
+   "alias": "Other",
+   "type": "esriFieldTypeString",
+   "length": 255
+  }
+ ],
+ "geometryType": "esriGeometryPoint",
+ "spatialReference": {
+  "wkid": 3857
+ },
+ "features": [
+  {
+   "attributes": {
+    "incidentId": 818639,
+    "tocsEventId": "26T073809",
+    "type": "INCIDENT",
+    "lastUpdated": "2026-11-02T10:04:22-08:00",
+    "startTime": "2026-09-03T14:38:26.557-07:00",
+    "locationName": "MT. HOOD",
+    "route": "OR-35",
+    "eventTypeId": "DS",
+    "eventTypeName": "Disaster",
+    "eventSubTypeId": 80,
+    "eventSubTypeName": "Fire",
+    "odotCategoryID": "A",
+    "odotCategoryDescript": "Crash or Hazard",
+    "odotSeverityID": 0,
+    "odotSeverityDescript": "Informational Only",
+    "iconType": 2,
+    "beginMP": 70.65,
+    "beginMarker": "ORE35, 13 miles East of Intersection with Warm Springs Highway US26",
+    "endMP": 70.65,
+    "endMarker": "ORE35, 13 miles East of Intersection with Warm Springs Highway US26",
+    "startLatitude": 45.37386,
+    "startLongitude": -121.5668,
+    "endLatitude": null,
+    "endLongitude": null,
+    "incidentDirection": "",
+    "publicContact": "ODOT/TMOC Portland",
+    "publicContactPhone": "",
+    "infoUrl": "",
+    "comments": "A fire is in the area. Use caution.",
+    "tmddOther": "For more information visit Mt. Hood National Forest | Closure in place for Grasshopper Fire | Forest Service at www.fs.usda.gov.\r\n<!--Links Start Here-->\r\n[Link to Additional Information](https://www.fs.usda.gov/r06/mthood/alerts/closure-place-grasshopper-fire)",
+    "odotOffHwyCD": "",
+    "odotOffHwyDescription": "",
+    "lanesAffected": [],
+    "files": []
+   },
+   "geometry": {
+    "x": -13532754.273368,
+    "y": 5680571.374408
+   }
+  },
+  {
+   "attributes": {
+    "incidentId": 820750,
+    "tocsEventId": "26T091239",
+    "type": "INCIDENT",
+    "lastUpdated": "2026-11-02T09:02:07-08:00",
+    "startTime": "2026-09-16T16:09:19.867-07:00",
+    "locationName": "CLACKAMAS",
+    "route": "OR-224",
+    "eventTypeId": "DS",
+    "eventTypeName": "Disaster",
+    "eventSubTypeId": 80,
+    "eventSubTypeName": "Fire",
+    "odotCategoryID": "A",
+    "odotCategoryDescript": "Crash or Hazard",
+    "odotSeverityID": 0,
+    "odotSeverityDescript": "Informational Only",
+    "iconType": 2,
+    "beginMP": 49.9,
+    "beginMarker": "ORE224, Ripplebrook Ranger Station",
+    "endMP": 49.9,
+    "endMarker": "ORE224, Ripplebrook Ranger Station",
+    "startLatitude": 45.07953,
+    "startLongitude": -122.04281,
+    "endLatitude": null,
+    "endLongitude": null,
+    "incidentDirection": "",
+    "publicContact": "ODOT/TMOC Portland",
+    "publicContactPhone": "",
+    "infoUrl": "",
+    "comments": "A fire is in the area and has many forest service roads closed. Use caution.",
+    "tmddOther": "For more information visit Mt. Hood National Forest | Closure in place for Clackamas River Rd Fires | Forest Service at www.fs.usda.gov.\r\n<!--Links Start Here-->\r\n[Link to Additional Information](https://www.fs.usda.gov/r06/mthood/alerts/clackamas-river-rd-fires)",
+    "odotOffHwyCD": "",
+    "odotOffHwyDescription": "",
+    "lanesAffected": [],
+    "files": []
+   },
+   "geometry": {
+    "x": -13585743.46418,
+    "y": 5634050.558594
+   }
+  },
+  {
+   "attributes": {
+    "incidentId": 826066,
+    "tocsEventId": "26T108446",
+    "type": "INCIDENT",
+    "lastUpdated": "2026-11-03T15:57:57-08:00",
+    "startTime": "2026-10-14T16:36:03.13-07:00",
+    "locationName": "OLD OREGON TRAIL",
+    "route": "I-84",
+    "eventTypeId": "VH",
+    "eventTypeName": "Vehicle Incident",
+    "eventSubTypeId": 90,
+    "eventSubTypeName": "Hazmat Cleanup",
+    "odotCategoryID": "A",
+    "odotCategoryDescript": "Crash or Hazard",
+    "odotSeverityID": 7,
+    "odotSeverityDescript": "No to Minimum Delay",
+    "iconType": 4,
+    "beginMP": 240.0,
+    "beginMarker": "I-84, 19 miles West of La Grande",
+    "endMP": 240.0,
+    "endMarker": "I-84, 19 miles West of La Grande",
+    "startLatitude": 45.47795,
+    "startLongitude": -118.39991,
+    "endLatitude": null,
+    "endLongitude": null,
+    "incidentDirection": "EB",
+    "publicContact": "ODOT/CTOC Bend",
+    "publicContactPhone": "",
+    "infoUrl": "",
+    "comments": "A hazardous materials cleanup is causing minimal delay to traffic. Use caution.",
+    "tmddOther": "",
+    "odotOffHwyCD": "",
+    "odotOffHwyDescription": "",
+    "lanesAffected": [],
+    "files": []
+   },
+   "geometry": {
+    "x": -13180217.691169,
+    "y": 5697081.402849
+   }
+  }
+ ]
+}

@@ -1,0 +1,1826 @@
+{
+ "schema_version": 1,
+ "generated_at": "2026-12-27T02:30:00Z",
+ "generated_ts": 1798338600.0,
+ "collector_heartbeat_ts": 1798338580.0,
+ "routes": [
+  {
+   "key": "i80",
+   "label": "I-80 over Donner Pass",
+   "kind": null,
+   "states": [
+    "UT",
+    "NV",
+    "CA"
+   ],
+   "miles": 742,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "CLOSED",
+   "worst_reason": "Full closure westbound at Truckee and eastbound at Colfax",
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-2",
+     "mi": 597.1,
+     "road": "80",
+     "location": "Colfax",
+     "dir": "eastbound",
+     "since": "2026-12-26T21:30:00Z",
+     "lat": 39.0996,
+     "lon": -120.9533
+    },
+    {
+     "status": "R-2",
+     "mi": 548.6,
+     "road": "80",
+     "location": "Truckee",
+     "dir": "westbound",
+     "since": "2026-12-26T21:30:00Z",
+     "lat": 39.328,
+     "lon": -120.1833
+    },
+    {
+     "status": "R-0",
+     "mi": 612.0,
+     "road": "80",
+     "location": "Applegate",
+     "dir": "eastbound",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [
+    {
+     "type": "full",
+     "full": true,
+     "active_now": true,
+     "mi": 548.6,
+     "road": "80",
+     "location": "Truckee",
+     "dir": "westbound",
+     "start": "2026-12-26T22:30:00Z",
+     "end": null,
+     "text": "I-80 westbound closed at Truckee due to spinouts and heavy snow",
+     "to_mi": null
+    },
+    {
+     "type": "full",
+     "full": true,
+     "active_now": true,
+     "mi": 530.2,
+     "road": "80",
+     "location": "CA/NV state line (Verdi)",
+     "dir": "westbound",
+     "start": "2026-12-26T22:30:00Z",
+     "end": null,
+     "text": "Westbound traffic held at the state line",
+     "to_mi": null
+    },
+    {
+     "type": "full",
+     "full": true,
+     "active_now": true,
+     "mi": 597.1,
+     "road": "80",
+     "location": "Colfax",
+     "dir": "eastbound",
+     "start": "2026-12-26T23:00:00Z",
+     "end": null,
+     "text": "I-80 eastbound closed at Colfax",
+     "to_mi": null
+    }
+   ],
+   "alerts": [
+    {
+     "event": "Winter Storm Warning",
+     "headline": "Winter Storm Warning until 10:00 PM PST Saturday. Additional snow 6 to 10 inches above 5000 feet.",
+     "severity": "Severe",
+     "ends": "2026-12-27T06:00:00Z",
+     "areas": "Northern Sierra Nevada; Lake Tahoe",
+     "from_mi": 540,
+     "to_mi": 610
+    }
+   ],
+   "incidents": [
+    {
+     "mi": 566.0,
+     "type": "Spinout",
+     "road": "I-80 W",
+     "desc": "Multiple vehicles spun out near Kingvale, CHP on scene"
+    }
+   ],
+   "weather": {
+    "checked_ts": 1798336800.0,
+    "points": [
+     {
+      "mi": 548,
+      "name": "Truckee",
+      "elev_ft": 5820,
+      "lat": 39.33,
+      "lon": -120.18,
+      "now": "snowing",
+      "temp_f": 29,
+      "snow_next_12h_in": 6.2,
+      "snow_next_24h_in": 9.8,
+      "max_gust_next_12h_mph": 41,
+      "min_visibility_mi": 0.3
+     },
+     {
+      "mi": 560,
+      "name": "Donner Summit",
+      "elev_ft": 7085,
+      "lat": 39.34,
+      "lon": -120.34,
+      "now": "snowing",
+      "temp_f": 27,
+      "snow_next_12h_in": 8.5,
+      "snow_next_24h_in": 12.0,
+      "max_gust_next_12h_mph": 55,
+      "min_visibility_mi": 0.1
+     },
+     {
+      "mi": 585,
+      "name": "Emigrant Gap",
+      "elev_ft": 5200,
+      "lat": 39.3,
+      "lon": -120.67,
+      "now": "snowing",
+      "temp_f": 31,
+      "snow_next_12h_in": 5.0,
+      "snow_next_24h_in": 7.5,
+      "max_gust_next_12h_mph": 38,
+      "min_visibility_mi": 0.5
+     },
+     {
+      "mi": 620,
+      "name": "Auburn",
+      "elev_ft": 1300,
+      "lat": 38.9,
+      "lon": -121.07,
+      "now": "raining",
+      "temp_f": 41,
+      "snow_next_12h_in": 0.0,
+      "snow_next_24h_in": 0.0,
+      "max_gust_next_12h_mph": 30,
+      "min_visibility_mi": 3.0
+     }
+    ]
+   },
+   "cameras": [
+    {
+     "id": "CA-3f1a9c2e7b",
+     "name": "I-80 at Donner Lake Interchange",
+     "road": "I-80",
+     "state": "CA",
+     "route_mile": 552.4,
+     "off_mi": 0.1,
+     "lat": 39.3236,
+     "lon": -120.2499,
+     "latest_frame": {
+      "path": "20261227/CA-3f1a9c2e7b_022400.jpg",
+      "ts": 1798338240.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-3f1a9c2e7b_022400.jpg",
+      "ts": 1798338240.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "CA-8b2d4e6f10",
+     "name": "I-80 at Donner Summit",
+     "road": "I-80",
+     "state": "CA",
+     "route_mile": 560.3,
+     "off_mi": 0.1,
+     "lat": 39.3405,
+     "lon": -120.344,
+     "latest_frame": {
+      "path": "20261227/CA-8b2d4e6f10_022600.jpg",
+      "ts": 1798338360.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-8b2d4e6f10_022600.jpg",
+      "ts": 1798338360.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "CA-c41e77a902",
+     "name": "I-80 at Kingvale",
+     "road": "I-80",
+     "state": "CA",
+     "route_mile": 565.9,
+     "off_mi": 0.1,
+     "lat": 39.317,
+     "lon": -120.438,
+     "latest_frame": {
+      "path": "20261227/CA-c41e77a902_022200.jpg",
+      "ts": 1798338120.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "snow_on_lens"
+      ],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-c41e77a902_022200.jpg",
+      "ts": 1798338120.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "snow_on_lens"
+      ],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "CA-55d0a1b3c4",
+     "name": "I-80 at Soda Springs",
+     "road": "I-80",
+     "state": "CA",
+     "route_mile": 563.0,
+     "off_mi": 0.1,
+     "lat": 39.324,
+     "lon": -120.383,
+     "latest_frame": {
+      "path": "20261227/CA-55d0a1b3c4_022700.jpg",
+      "ts": 1798338420.0,
+      "usable": false,
+      "confidence": "low",
+      "flags": [
+       "frozen_feed"
+      ],
+      "surface": null,
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-55d0a1b3c4_005500.jpg",
+      "ts": 1798332900.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "CA-0a9e3d5b71",
+     "name": "I-80 at Colfax",
+     "road": "I-80",
+     "state": "CA",
+     "route_mile": 597.0,
+     "off_mi": 0.1,
+     "lat": 39.099,
+     "lon": -120.953,
+     "latest_frame": {
+      "path": "20261227/CA-0a9e3d5b71_022500.jpg",
+      "ts": 1798338300.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "wet",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-0a9e3d5b71_022500.jpg",
+      "ts": 1798338300.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "wet",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "NV-1042",
+     "name": "I-80 at Verdi",
+     "road": "I-80",
+     "state": "NV",
+     "route_mile": 530.5,
+     "off_mi": 0.1,
+     "lat": 39.518,
+     "lon": -119.989,
+     "latest_frame": {
+      "path": "20261227/NV-1042_022300.jpg",
+      "ts": 1798338180.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "slush",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/NV-1042_022300.jpg",
+      "ts": 1798338180.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "slush",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": [
+    {
+     "name": "Truckee, CA",
+     "mi": 549.0,
+     "off_mi": 0.4,
+     "stalls": 20,
+     "kw": 250,
+     "lat": 39.3274,
+     "lon": -120.2071,
+     "status": "OPEN"
+    },
+    {
+     "name": "Sparks, NV",
+     "mi": 512.0,
+     "off_mi": 0.3,
+     "stalls": 24,
+     "kw": 250,
+     "lat": 39.5351,
+     "lon": -119.7528,
+     "status": "OPEN"
+    },
+    {
+     "name": "Auburn, CA",
+     "mi": 621.0,
+     "off_mi": 0.6,
+     "stalls": 16,
+     "kw": 150,
+     "lat": 38.9227,
+     "lon": -121.0611,
+     "status": "OPEN"
+    }
+   ]
+  },
+  {
+   "key": "us50tahoe",
+   "label": "US-50 Echo Summit (Sacramento - South Lake Tahoe)",
+   "kind": null,
+   "states": [
+    "CA"
+   ],
+   "miles": 105,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "CLOSED",
+   "worst_reason": "Closed from 1.5 mi west of Kyburz to Meyers",
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-2",
+     "mi": 60.0,
+     "road": "50",
+     "location": "Twin Bridges",
+     "dir": "both",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [
+    {
+     "type": "full",
+     "full": true,
+     "active_now": true,
+     "mi": 74.0,
+     "road": "50",
+     "location": "1.5 mi west of Kyburz to Meyers",
+     "dir": "both",
+     "start": "2026-12-26T21:30:00Z",
+     "to_mi": 97.4,
+     "end": null,
+     "text": "US-50 closed from 1.5 mi west of Kyburz to Meyers due to heavy snow; eastbound held at Echo Summit"
+    }
+   ],
+   "alerts": [
+    {
+     "event": "Winter Storm Warning",
+     "headline": "Winter Storm Warning until 10:00 PM PST Saturday. Additional snow 6 to 10 inches above 5000 feet.",
+     "severity": "Severe",
+     "ends": "2026-12-27T06:00:00Z",
+     "areas": "Northern Sierra Nevada; Lake Tahoe",
+     "from_mi": 60,
+     "to_mi": 105
+    }
+   ],
+   "incidents": [],
+   "weather": {
+    "checked_ts": 1798336800.0,
+    "points": [
+     {
+      "mi": 92,
+      "name": "Echo Summit",
+      "elev_ft": 7382,
+      "lat": 38.81,
+      "lon": -120.03,
+      "now": "snowing",
+      "temp_f": 25,
+      "snow_next_12h_in": 9.0,
+      "snow_next_24h_in": 13.0,
+      "max_gust_next_12h_mph": 50,
+      "min_visibility_mi": 0.1
+     }
+    ]
+   },
+   "cameras": [
+    {
+     "id": "CA-e7c1b2a3d4",
+     "name": "US-50 at Echo Summit",
+     "road": "US-50",
+     "state": "CA",
+     "route_mile": 92.1,
+     "off_mi": 0.1,
+     "lat": 38.8126,
+     "lon": -120.03,
+     "latest_frame": {
+      "path": "20261227/CA-e7c1b2a3d4_022500.jpg",
+      "ts": 1798338300.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-e7c1b2a3d4_022500.jpg",
+      "ts": 1798338300.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    },
+    {
+     "id": "CA-a1b2c3d4e5",
+     "name": "US-50 at Meyers",
+     "road": "US-50",
+     "state": "CA",
+     "route_mile": 97.4,
+     "off_mi": 0.1,
+     "lat": 38.853,
+     "lon": -119.992,
+     "latest_frame": {
+      "path": "20261227/CA-a1b2c3d4e5_022100.jpg",
+      "ts": 1798338060.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CA-a1b2c3d4e5_022100.jpg",
+      "ts": 1798338060.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": []
+  },
+  {
+   "key": "ca88",
+   "label": "I-80 to Reno, US-395 + CA-88 Carson Pass",
+   "kind": null,
+   "states": [
+    "UT",
+    "NV",
+    "CA"
+   ],
+   "miles": null,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "CLOSED",
+   "worst_reason": "Closed for snow at Carson Pass",
+   "feed_down": false,
+   "chain_controls": [],
+   "closures": [
+    {
+     "type": "full",
+     "full": true,
+     "active_now": true,
+     "mi": 604.0,
+     "road": "88",
+     "location": "Picketts Junction to Silver Lake",
+     "dir": "both",
+     "start": "2026-12-26T20:30:00Z",
+     "to_mi": 611.0,
+     "end": null,
+     "text": "CA-88 closed for snow"
+    }
+   ],
+   "alerts": [
+    {
+     "event": "Winter Storm Warning",
+     "headline": "Winter Storm Warning until 10:00 PM PST Saturday. Additional snow 6 to 10 inches above 5000 feet.",
+     "severity": "Severe",
+     "ends": "2026-12-27T06:00:00Z",
+     "areas": "Northern Sierra Nevada; Lake Tahoe",
+     "from_mi": 590,
+     "to_mi": 620
+    }
+   ],
+   "incidents": [],
+   "weather": null,
+   "cameras": [],
+   "superchargers": []
+  },
+  {
+   "key": "nv431",
+   "label": "NV SR-431 Mt Rose Highway (Reno - Mt Rose Summit - Incline Village)",
+   "kind": null,
+   "states": [
+    "NV"
+   ],
+   "miles": null,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "R-2",
+   "worst_reason": "Chains or snow tires required over Mt Rose Summit",
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-2",
+     "mi": 15.0,
+     "road": "SR-431",
+     "location": "Mt Rose Summit",
+     "dir": "both",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [],
+   "alerts": [
+    {
+     "event": "Winter Storm Warning",
+     "headline": "Winter Storm Warning until 10:00 PM PST Saturday. Additional snow 6 to 10 inches above 5000 feet.",
+     "severity": "Severe",
+     "ends": "2026-12-27T06:00:00Z",
+     "areas": "Greater Lake Tahoe Area",
+     "from_mi": 0,
+     "to_mi": 25
+    }
+   ],
+   "incidents": [],
+   "weather": {
+    "checked_ts": 1798336800.0,
+    "points": [
+     {
+      "mi": 15,
+      "name": "Mt Rose Summit",
+      "elev_ft": 8911,
+      "lat": 39.31,
+      "lon": -119.89,
+      "now": "snowing",
+      "temp_f": 21,
+      "snow_next_12h_in": 7.0,
+      "snow_next_24h_in": 10.0,
+      "max_gust_next_12h_mph": 60,
+      "min_visibility_mi": 0.2
+     }
+    ]
+   },
+   "cameras": [
+    {
+     "id": "NV-2231",
+     "name": "SR-431 Mt Rose Summit",
+     "road": "SR-431",
+     "state": "NV",
+     "route_mile": 15.2,
+     "off_mi": 0.1,
+     "lat": 39.313,
+     "lon": -119.885,
+     "latest_frame": {
+      "path": "20261227/NV-2231_021800.jpg",
+      "ts": 1798337880.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "night"
+      ],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/NV-2231_021800.jpg",
+      "ts": 1798337880.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "night"
+      ],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": []
+  },
+  {
+   "key": "ca267",
+   "label": "CA-267 Brockway Summit (Truckee - Kings Beach)",
+   "kind": null,
+   "states": [
+    "CA"
+   ],
+   "miles": null,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "R-2",
+   "worst_reason": null,
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-2",
+     "mi": 5.0,
+     "road": "267",
+     "location": "Brockway Summit",
+     "dir": "both",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [],
+   "alerts": [],
+   "incidents": [],
+   "weather": null,
+   "cameras": [],
+   "superchargers": []
+  },
+  {
+   "key": "i90wa",
+   "label": "I-90 Washington (Seattle - Snoqualmie Pass - Ellensburg)",
+   "kind": "corridor",
+   "states": [
+    "WA"
+   ],
+   "miles": null,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "R-1",
+   "worst_reason": "Traction tires advised over Snoqualmie Pass",
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-1",
+     "mi": 52.0,
+     "road": "I-90",
+     "location": "Snoqualmie Pass",
+     "dir": "both",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [],
+   "alerts": [
+    {
+     "event": "Winter Weather Advisory",
+     "headline": "Additional snow 3 to 6 inches above 3000 feet.",
+     "severity": "Moderate",
+     "from_mi": 35,
+     "to_mi": 70,
+     "ends": "2026-12-27T16:30:00Z",
+     "areas": "West Slopes North Central Cascades"
+    }
+   ],
+   "incidents": [],
+   "weather": {
+    "checked_ts": 1798336800.0,
+    "points": [
+     {
+      "mi": 52,
+      "name": "Snoqualmie Pass",
+      "elev_ft": 3022,
+      "lat": 47.42,
+      "lon": -121.41,
+      "now": "snowing",
+      "temp_f": 30,
+      "snow_next_12h_in": 3.5,
+      "snow_next_24h_in": 5.0,
+      "max_gust_next_12h_mph": 25,
+      "min_visibility_mi": 0.8
+     }
+    ]
+   },
+   "cameras": [
+    {
+     "id": "WA-9001",
+     "name": "I-90 Snoqualmie Summit",
+     "road": "I-90",
+     "state": "WA",
+     "route_mile": 52.2,
+     "off_mi": 0.1,
+     "lat": 47.4245,
+     "lon": -121.4137,
+     "latest_frame": {
+      "path": "20261227/WA-9001_022000.jpg",
+      "ts": 1798338000.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/WA-9001_022000.jpg",
+      "ts": 1798338000.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": []
+  },
+  {
+   "key": "us2wa",
+   "label": "US-2 Washington (Monroe - Stevens Pass - Leavenworth)",
+   "kind": "corridor",
+   "states": [
+    "WA"
+   ],
+   "miles": null,
+   "official": true,
+   "checked_ts": 1798338360.0,
+   "worst": "none",
+   "worst_reason": null,
+   "feed_down": false,
+   "chain_controls": [
+    {
+     "status": "R-0",
+     "mi": 64.0,
+     "road": "US-2",
+     "location": "Stevens Pass",
+     "dir": "both",
+     "since": "2026-12-26T21:30:00Z"
+    }
+   ],
+   "closures": [],
+   "alerts": [
+    {
+     "event": "Winter Weather Advisory",
+     "headline": "Snow 2 to 5 inches.",
+     "severity": "Moderate",
+     "from_mi": 50,
+     "to_mi": 80,
+     "ends": "2026-12-27T16:30:00Z"
+    }
+   ],
+   "incidents": [],
+   "weather": null,
+   "cameras": [
+    {
+     "id": "WA-9002",
+     "name": "US-2 Stevens Pass",
+     "road": "US-2",
+     "state": "WA",
+     "route_mile": 64.0,
+     "off_mi": 0.1,
+     "lat": 47.7462,
+     "lon": -121.089,
+     "latest_frame": {
+      "path": "20261227/WA-9002_021500.jpg",
+      "ts": 1798337700.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "night"
+      ],
+      "surface": "wet",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/WA-9002_021500.jpg",
+      "ts": 1798337700.0,
+      "usable": true,
+      "confidence": "low",
+      "flags": [
+       "night"
+      ],
+      "surface": "wet",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": []
+  },
+  {
+   "key": "i70co",
+   "label": "I-70 Colorado (Denver - Eisenhower Tunnel - Vail Pass - Glenwood Springs)",
+   "kind": "corridor",
+   "states": [
+    "CO"
+   ],
+   "miles": null,
+   "official": false,
+   "checked_ts": null,
+   "worst": null,
+   "worst_reason": null,
+   "feed_down": false,
+   "chain_controls": [],
+   "closures": [],
+   "alerts": [
+    {
+     "event": "Winter Weather Advisory",
+     "headline": "Snow 3 to 6 inches.",
+     "severity": "Moderate",
+     "from_mi": 40,
+     "to_mi": 100,
+     "ends": "2026-12-27T12:30:00Z"
+    }
+   ],
+   "incidents": [],
+   "weather": null,
+   "cameras": [
+    {
+     "id": "CO-4410",
+     "name": "I-70 Eisenhower Tunnel West",
+     "road": "I-70",
+     "state": "CO",
+     "route_mile": 58.0,
+     "off_mi": 0.1,
+     "lat": 39.6797,
+     "lon": -105.93,
+     "latest_frame": {
+      "path": "20261227/CO-4410_021000.jpg",
+      "ts": 1798337400.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     },
+     "last_good_frame": {
+      "path": "20261227/CO-4410_021000.jpg",
+      "ts": 1798337400.0,
+      "usable": true,
+      "confidence": "normal",
+      "flags": [],
+      "surface": "snow",
+      "bytes": 41234
+     }
+    }
+   ],
+   "superchargers": []
+  },
+  {
+   "key": "i15mt",
+   "label": "I-15 Idaho/Montana (Idaho Falls - Monida Pass - Dillon - Butte)",
+   "kind": "corridor",
+   "states": [
+    "ID",
+    "MT"
+   ],
+   "miles": null,
+   "official": false,
+   "checked_ts": null,
+   "worst": null,
+   "worst_reason": null,
+   "feed_down": false,
+   "chain_controls": [],
+   "closures": [],
+   "alerts": [],
+   "incidents": [],
+   "weather": null,
+   "cameras": [],
+   "superchargers": []
+  }
+ ],
+ "cold": [
+  {
+   "key": "i84or",
+   "label": "I-84 Oregon Blue Mountains (Pendleton - Deadman Pass - La Grande)",
+   "states": [
+    "OR"
+   ]
+  }
+ ],
+ "storm": [
+  "i80",
+  "us50tahoe",
+  "ca88",
+  "nv431",
+  "ca267",
+  "i90wa"
+ ],
+ "regions": [
+  {
+   "key": "sierra_tahoe",
+   "name": "Sierra Nevada & Lake Tahoe",
+   "blurb": "Winter Storm Warning for the Sierra and Tahoe basin, plus northern Nevada. Heavy snow over Donner, Echo and Carson passes; chain controls likely and closures possible.",
+   "alert": "NWS Winter Storm Warning: Sierra Nevada, Lake Tahoe, Greater Reno-Carson",
+   "states": [
+    "CA",
+    "NV"
+   ],
+   "routes": [
+    "i80",
+    "us50tahoe",
+    "us50",
+    "ca88",
+    "ca89",
+    "ca89tahoe",
+    "ca267",
+    "ca28",
+    "nv431",
+    "ca20",
+    "ca70",
+    "i580nv"
+   ],
+   "bbox": [
+    -121.2,
+    38.4,
+    -119.6,
+    39.9
+   ],
+   "passes": [
+    {
+     "name": "Donner Summit (I-80)",
+     "lat": 39.3165,
+     "lon": -120.3315,
+     "route": "i80"
+    },
+    {
+     "name": "Echo Summit (US-50)",
+     "lat": 38.8125,
+     "lon": -120.03,
+     "route": "us50tahoe"
+    },
+    {
+     "name": "Carson Pass (CA-88)",
+     "lat": 38.6946,
+     "lon": -119.989,
+     "route": "ca88"
+    },
+    {
+     "name": "Mt Rose Summit (NV-431)",
+     "lat": 39.314,
+     "lon": -119.917,
+     "route": "nv431"
+    },
+    {
+     "name": "Brockway Summit (CA-267)",
+     "lat": 39.2604,
+     "lon": -120.06,
+     "route": "ca267"
+    },
+    {
+     "name": "Yuba Gap (CA-20 / I-80)",
+     "lat": 39.32,
+     "lon": -120.61,
+     "route": "ca20"
+    },
+    {
+     "name": "Luther Pass (CA-89)",
+     "lat": 38.788,
+     "lon": -119.948,
+     "route": "ca89"
+    }
+   ],
+   "questions": [
+    "Do I need chains on I-80 over Donner right now?",
+    "Is Echo Summit open, and what do the cameras show?",
+    "What's the best time to drive from Sacramento to Tahoe tomorrow?"
+   ],
+   "active": true,
+   "covered": true
+  },
+  {
+   "key": "norcal_shasta_lassen",
+   "name": "Northern California: Shasta, Lassen & Feather River",
+   "blurb": "Winter Weather Advisory for Mt Shasta and the northern mountains. Caltrans chain controls (R-1) on I-5, SR-89, SR-44, SR-36, SR-70 and US-97.",
+   "alert": "NWS Winter Weather Advisory: Mt Shasta and northern Sierra/Cascade foothills",
+   "states": [
+    "CA",
+    "OR"
+   ],
+   "routes": [
+    "i5shasta",
+    "ca89mccloud",
+    "ca3",
+    "ca44",
+    "ca36lassen",
+    "ca32",
+    "ca70corridor",
+    "us97ca",
+    "i5siskiyou"
+   ],
+   "bbox": [
+    -123.0,
+    39.4,
+    -120.0,
+    42.2
+   ],
+   "passes": [
+    {
+     "name": "Mt Shasta / Weed (I-5)",
+     "lat": 41.42,
+     "lon": -122.39,
+     "route": "i5shasta"
+    },
+    {
+     "name": "Snowman's Hill (CA-89)",
+     "lat": 41.25,
+     "lon": -122.14,
+     "route": "ca89mccloud"
+    },
+    {
+     "name": "Manzanita Lake / Lassen north entrance (CA-44)",
+     "lat": 40.538,
+     "lon": -121.565,
+     "route": "ca44"
+    },
+    {
+     "name": "Morgan Summit (CA-36)",
+     "lat": 40.37,
+     "lon": -121.5,
+     "route": "ca36lassen"
+    },
+    {
+     "name": "Feather River Canyon (CA-70)",
+     "lat": 39.9,
+     "lon": -121.2,
+     "route": "ca70corridor"
+    }
+   ],
+   "questions": [
+    "Do I need chains on I-5 over Mt Shasta?",
+    "Is CA-70 through the Feather River Canyon open?",
+    "How is CA-36 over Lassen right now?"
+   ],
+   "active": true,
+   "covered": true
+  },
+  {
+   "key": "pacific_northwest",
+   "name": "Pacific Northwest interstates",
+   "blurb": "Winter Weather Advisories across the Washington and Oregon Cascades. Snow at Snoqualmie and Stevens passes; traction tires advised. Mountain-pass highways are on the Cascades page.",
+   "alert": "NWS Winter Weather Advisory: WA & OR Cascades, Blue Mountains",
+   "states": [
+    "WA",
+    "OR"
+   ],
+   "routes": [
+    "i90wa",
+    "us2wa",
+    "i84or",
+    "i5siskiyou"
+   ],
+   "bbox": [
+    -123.2,
+    41.8,
+    -117.5,
+    48.2
+   ],
+   "passes": [
+    {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4245,
+     "lon": -121.4135,
+     "route": "i90wa"
+    },
+    {
+     "name": "Stevens Pass (US-2)",
+     "lat": 47.7462,
+     "lon": -121.089,
+     "route": "us2wa"
+    },
+    {
+     "name": "Deadman Pass (I-84)",
+     "lat": 45.602,
+     "lon": -118.51,
+     "route": "i84or"
+    },
+    {
+     "name": "Siskiyou Summit (I-5)",
+     "lat": 42.073,
+     "lon": -122.603,
+     "route": "i5siskiyou"
+    }
+   ],
+   "questions": [
+    "Is Snoqualmie Pass requiring chains right now?",
+    "Should I take Stevens or Snoqualmie to Leavenworth today?",
+    "How does I-5 over the Siskiyous look?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "cascades",
+   "name": "Cascade mountain passes (WA & OR)",
+   "blurb": "Winter Weather Advisories for the Cascades. Snow on White, Santiam, Willamette and Government Camp passes; traction tires or chains advised.",
+   "alert": "NWS Winter Weather Advisory: WA & OR Cascades",
+   "states": [
+    "WA",
+    "OR"
+   ],
+   "routes": [
+    "us12white",
+    "sr410crystal",
+    "sr706paradise",
+    "sr542baker",
+    "us20santiam",
+    "or22",
+    "or58",
+    "us26hood",
+    "or35",
+    "i90wa",
+    "us2wa"
+   ],
+   "bbox": [
+    -123.2,
+    43.4,
+    -120.4,
+    49.0
+   ],
+   "passes": [
+    {
+     "name": "White Pass (US-12)",
+     "lat": 46.638,
+     "lon": -121.391,
+     "route": "us12white"
+    },
+    {
+     "name": "Santiam Pass (US-20)",
+     "lat": 44.425,
+     "lon": -121.858,
+     "route": "us20santiam"
+    },
+    {
+     "name": "Willamette Pass (OR-58)",
+     "lat": 43.596,
+     "lon": -122.036,
+     "route": "or58"
+    },
+    {
+     "name": "Government Camp (US-26)",
+     "lat": 45.302,
+     "lon": -121.754,
+     "route": "us26hood"
+    },
+    {
+     "name": "Snoqualmie Pass (I-90)",
+     "lat": 47.4245,
+     "lon": -121.4135,
+     "route": "i90wa"
+    }
+   ],
+   "questions": [
+    "Are chains required on Santiam Pass right now?",
+    "How does Government Camp look on the cameras?",
+    "Is the road to Paradise open?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "northern_rockies",
+   "name": "Idaho & Montana Rockies",
+   "blurb": "Idaho and western Montana interstate passes: I-15 over Monida, I-90 over Lookout and Homestake. No winter alerts at these passes as of Dec 26 evening.",
+   "alert": "",
+   "states": [
+    "ID",
+    "MT"
+   ],
+   "routes": [
+    "i15mt",
+    "i84",
+    "i90mt"
+   ],
+   "bbox": [
+    -117.2,
+    42.0,
+    -110.0,
+    48.0
+   ],
+   "passes": [
+    {
+     "name": "Monida Pass (I-15)",
+     "lat": 44.56,
+     "lon": -112.31,
+     "route": "i15mt"
+    },
+    {
+     "name": "Lookout Pass (I-90)",
+     "lat": 47.457,
+     "lon": -115.697,
+     "route": "i90mt"
+    },
+    {
+     "name": "Homestake Pass (I-90)",
+     "lat": 45.92,
+     "lon": -112.41,
+     "route": "i90mt"
+    }
+   ],
+   "questions": [
+    "What are conditions on I-15 over Monida Pass?",
+    "Any closures between Idaho Falls and Butte?"
+   ],
+   "active": false,
+   "covered": "partial"
+  },
+  {
+   "key": "idaho_salmon",
+   "name": "Central Idaho: US-93 Salmon & Lost Trail Pass",
+   "blurb": "US-93 from Challis through Salmon to Lost Trail Pass on the Montana line. No winter alerts there as of Dec 26 evening.",
+   "alert": "",
+   "states": [
+    "ID",
+    "MT"
+   ],
+   "routes": [
+    "us93salmon"
+   ],
+   "bbox": [
+    -114.4,
+    44.4,
+    -113.7,
+    45.8
+   ],
+   "passes": [
+    {
+     "name": "Lost Trail Pass (US-93)",
+     "lat": 45.693,
+     "lon": -113.939,
+     "route": "us93salmon"
+    }
+   ],
+   "questions": [
+    "Is Lost Trail Pass snowy?"
+   ],
+   "active": false,
+   "covered": "partial"
+  },
+  {
+   "key": "northeast",
+   "name": "Northeast: New York, Pennsylvania & New England",
+   "blurb": "Winter Storm Watch for upstate New York and Vermont. Heavy snow possible on I-87, I-81, I-88, I-89 and I-91 and in the Catskills, Adirondacks and Green Mountain gaps.",
+   "alert": "NWS Winter Storm Watch: Catskills, Adirondacks, Green Mountains",
+   "states": [
+    "NY",
+    "PA",
+    "VT",
+    "NH",
+    "ME"
+   ],
+   "routes": [
+    "i87",
+    "i88",
+    "i81pa_ny",
+    "i80pa",
+    "us15pa",
+    "i380pa",
+    "i180pa",
+    "ny23a",
+    "ny28catskills",
+    "ny28adk",
+    "i89",
+    "i91",
+    "us4vt",
+    "vt9",
+    "i93nh",
+    "i95me"
+   ],
+   "bbox": [
+    -80.6,
+    39.7,
+    -71.4,
+    45.1
+   ],
+   "passes": [
+    {
+     "name": "Sherburne Pass (US-4, VT)",
+     "lat": 43.664,
+     "lon": -72.827,
+     "route": "us4vt"
+    },
+    {
+     "name": "Kaaterskill Clove (NY-23A)",
+     "lat": 42.195,
+     "lon": -74.08,
+     "route": "ny23a"
+    },
+    {
+     "name": "Adirondack Northway (I-87, NY)",
+     "lat": 44.0,
+     "lon": -73.7,
+     "route": "i87"
+    },
+    {
+     "name": "Franconia Notch (I-93, NH)",
+     "lat": 44.17,
+     "lon": -71.685,
+     "route": "i93nh"
+    },
+    {
+     "name": "Pocono Plateau (I-380, PA)",
+     "lat": 41.14,
+     "lon": -75.38,
+     "route": "i380pa"
+    }
+   ],
+   "questions": [
+    "Is it safe to drive I-87 to the Adirondacks this weekend?",
+    "When does the snow start on I-80 in Pennsylvania?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "adirondacks_catskills",
+   "name": "Adirondacks & Catskills (New York)",
+   "blurb": "Winter Storm Watch for the Catskills and Adirondacks. Heavy snow possible on I-87, I-88, NY-28 and Kaaterskill Clove (NY-23A).",
+   "alert": "NWS Winter Storm Watch: Catskills, Adirondacks",
+   "states": [
+    "NY"
+   ],
+   "routes": [
+    "i87",
+    "i88",
+    "ny23a",
+    "ny28catskills",
+    "ny28adk"
+   ],
+   "bbox": [
+    -75.9,
+    41.5,
+    -73.5,
+    44.8
+   ],
+   "passes": [
+    {
+     "name": "Kaaterskill Clove (NY-23A)",
+     "lat": 42.195,
+     "lon": -74.08,
+     "route": "ny23a"
+    },
+    {
+     "name": "Highmount (NY-28)",
+     "lat": 42.145,
+     "lon": -74.495,
+     "route": "ny28catskills"
+    },
+    {
+     "name": "Adirondack Northway (I-87)",
+     "lat": 44.0,
+     "lon": -73.7,
+     "route": "i87"
+    }
+   ],
+   "questions": [
+    "Is it safe to drive I-87 to the Adirondacks this weekend?",
+    "When does the snow start in the Catskills?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "green_mountains",
+   "name": "Green & White Mountains (VT & NH)",
+   "blurb": "Winter Storm Watch for Vermont and New Hampshire. Heavy snow possible on I-89, I-91, US-4 over Sherburne Pass, VT-9 and I-93 through Franconia Notch.",
+   "alert": "NWS Winter Storm Watch: Vermont, New Hampshire",
+   "states": [
+    "VT",
+    "NH"
+   ],
+   "routes": [
+    "i89",
+    "i91",
+    "us4vt",
+    "vt9",
+    "i93nh"
+   ],
+   "bbox": [
+    -73.4,
+    42.7,
+    -71.4,
+    45.1
+   ],
+   "passes": [
+    {
+     "name": "Sherburne Pass (US-4)",
+     "lat": 43.664,
+     "lon": -72.827,
+     "route": "us4vt"
+    },
+    {
+     "name": "Hogback Mountain (VT-9)",
+     "lat": 42.865,
+     "lon": -72.81,
+     "route": "vt9"
+    },
+    {
+     "name": "Franconia Notch (I-93)",
+     "lat": 44.17,
+     "lon": -71.685,
+     "route": "i93nh"
+    }
+   ],
+   "questions": [
+    "How are roads to Killington right now?",
+    "Is Franconia Notch snowy?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "northeast_noreaster_i95",
+   "name": "Nor'easter: I-95 rain, flooding & wind",
+   "blurb": "Flood Watches, Coastal Flood Watches and High Wind Watches along I-95 from the Mid-Atlantic to Boston. Heavy rain, ponding and gusts rather than snow on the coastal plain.",
+   "alert": "NWS Flood Watch \u00b7 Coastal Flood Watch \u00b7 High Wind Watch: I-95 corridor",
+   "states": [
+    "NC",
+    "VA",
+    "MD",
+    "DE",
+    "PA",
+    "NJ",
+    "NY",
+    "CT",
+    "RI",
+    "MA"
+   ],
+   "routes": [
+    "i95_midatl",
+    "i95_ne"
+   ],
+   "bbox": [
+    -79.0,
+    34.9,
+    -70.9,
+    42.5
+   ],
+   "passes": [
+    {
+     "name": "Philadelphia (I-95)",
+     "lat": 39.95,
+     "lon": -75.16,
+     "route": "i95_midatl"
+    },
+    {
+     "name": "New Haven (I-95)",
+     "lat": 41.3,
+     "lon": -72.93,
+     "route": "i95_ne"
+    },
+    {
+     "name": "Boston (I-95/I-93)",
+     "lat": 42.36,
+     "lon": -71.06,
+     "route": "i95_ne"
+    }
+   ],
+   "questions": [
+    "Is I-95 flooding between Philadelphia and New York?",
+    "How windy will it be driving to Boston tomorrow?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "appalachians",
+   "name": "Appalachians: Virginia, West Virginia, Tennessee & Carolinas",
+   "blurb": "Winter Storm Watch for the Virginia highlands; Winter Weather Advisories for the North Carolina mountains. Snow and ice possible on I-81, I-64, I-77 and I-26.",
+   "alert": "NWS Winter Storm Watch: Virginia highlands \u00b7 Winter Weather Advisory: NC mountains",
+   "states": [
+    "VA",
+    "WV",
+    "TN",
+    "NC",
+    "GA"
+   ],
+   "routes": [
+    "i81va",
+    "i64va_wv",
+    "i77wv_va",
+    "us33",
+    "us220_60va",
+    "i26nc"
+   ],
+   "bbox": [
+    -85.5,
+    34.5,
+    -77.0,
+    40.6
+   ],
+   "passes": [
+    {
+     "name": "Fancy Gap (I-77, VA)",
+     "lat": 36.668,
+     "lon": -80.698,
+     "route": "i77wv_va"
+    },
+    {
+     "name": "Afton Mountain (I-64, VA)",
+     "lat": 38.03,
+     "lon": -78.86,
+     "route": "i64va_wv"
+    },
+    {
+     "name": "Sams Gap (I-26, NC/TN)",
+     "lat": 36.05,
+     "lon": -82.5,
+     "route": "i26nc"
+    },
+    {
+     "name": "Newfound Gap (US-441, TN/NC)",
+     "lat": 35.611,
+     "lon": -83.425
+    }
+   ],
+   "questions": [
+    "Is I-77 over Fancy Gap icy right now?",
+    "Is Newfound Gap Road closed?"
+   ],
+   "active": true,
+   "covered": "partial"
+  },
+  {
+   "key": "virginia_appalachians",
+   "name": "Virginia & West Virginia highlands",
+   "blurb": "Winter Storm Watch for the Shenandoah Valley and Alleghany Highlands. Snow and ice possible on I-81, I-64 over Afton Mountain and I-77 over Fancy Gap.",
+   "alert": "NWS Winter Storm Watch: Virginia highlands",
+   "states": [
+    "VA",
+    "WV"
+   ],
+   "routes": [
+    "i81va",
+    "i64va_wv",
+    "i77wv_va",
+    "us33",
+    "us220_60va"
+   ],
+   "bbox": [
+    -82.3,
+    36.5,
+    -77.6,
+    39.7
+   ],
+   "passes": [
+    {
+     "name": "Afton Mountain (I-64)",
+     "lat": 38.03,
+     "lon": -78.86,
+     "route": "i64va_wv"
+    },
+    {
+     "name": "Fancy Gap (I-77)",
+     "lat": 36.668,
+     "lon": -80.698,
+     "route": "i77wv_va"
+    },
+    {
+     "name": "Shenandoah Mountain (US-33)",
+     "lat": 38.55,
+     "lon": -79.26,
+     "route": "us33"
+    }
+   ],
+   "questions": [
+    "Is I-81 through the Shenandoah Valley icy?",
+    "Is I-64 over Afton Mountain OK tomorrow morning?"
+   ],
+   "active": true,
+   "covered": false
+  },
+  {
+   "key": "alaska_haines",
+   "name": "Southeast Alaska: Haines & Klondike highways",
+   "blurb": "Winter Storm Watch for the Haines and Skagway area. Heavy snow possible on the Haines Highway toward Dalton Cache and the Klondike Highway over White Pass (US side only).",
+   "alert": "NWS Winter Storm Watch: Haines, Klondike Gold Rush area",
+   "states": [
+    "AK"
+   ],
+   "routes": [
+    "haines_hwy",
+    "klondike_hwy"
+   ],
+   "bbox": [
+    -136.5,
+    59.1,
+    -135.0,
+    59.8
+   ],
+   "passes": [
+    {
+     "name": "White Pass (Klondike Hwy)",
+     "lat": 59.625,
+     "lon": -135.16,
+     "route": "klondike_hwy"
+    },
+    {
+     "name": "Dalton Cache border (Haines Hwy)",
+     "lat": 59.45,
+     "lon": -136.36,
+     "route": "haines_hwy"
+    }
+   ],
+   "questions": [
+    "Is the Klondike Highway over White Pass open?",
+    "How is the Haines Highway to the border?"
+   ],
+   "active": true,
+   "covered": "partial"
+  }
+ ],
+ "passes": [
+  {
+   "key": "donner",
+   "name": "Donner Pass",
+   "hwy": "I-80",
+   "region": "Sierra Nevada, CA",
+   "lat": 39.3403,
+   "lon": -120.3448,
+   "routes": [
+    {
+     "route": "i80",
+     "mi": 560.0,
+     "off_mi": 0.2
+    }
+   ]
+  },
+  {
+   "key": "echo",
+   "name": "Echo Summit",
+   "hwy": "US-50",
+   "region": "Sierra Nevada, CA",
+   "lat": 38.8126,
+   "lon": -120.03,
+   "routes": [
+    {
+     "route": "us50tahoe",
+     "mi": 92.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "carson",
+   "name": "Carson Pass",
+   "hwy": "CA-88",
+   "region": "Sierra Nevada, CA",
+   "lat": 38.695,
+   "lon": -119.989,
+   "routes": [
+    {
+     "route": "ca88",
+     "mi": 604.0,
+     "off_mi": 0.3
+    }
+   ]
+  },
+  {
+   "key": "mt_rose",
+   "name": "Mount Rose Summit",
+   "hwy": "NV-431",
+   "region": "Carson Range, NV",
+   "lat": 39.3127,
+   "lon": -119.8857,
+   "routes": [
+    {
+     "route": "nv431",
+     "mi": 15.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "brockway",
+   "name": "Brockway Summit",
+   "hwy": "CA-267",
+   "region": "Lake Tahoe, CA",
+   "lat": 39.2604,
+   "lon": -120.06,
+   "routes": [
+    {
+     "route": "ca267",
+     "mi": 5.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "snoqualmie",
+   "name": "Snoqualmie Pass",
+   "hwy": "I-90",
+   "region": "Cascades, WA",
+   "lat": 47.4245,
+   "lon": -121.4137,
+   "routes": [
+    {
+     "route": "i90wa",
+     "mi": 52.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "stevens",
+   "name": "Stevens Pass",
+   "hwy": "US-2",
+   "region": "Cascades, WA",
+   "lat": 47.7462,
+   "lon": -121.089,
+   "routes": [
+    {
+     "route": "us2wa",
+     "mi": 64.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "eisenhower",
+   "name": "Eisenhower Tunnel",
+   "hwy": "I-70",
+   "region": "Colorado",
+   "lat": 39.6797,
+   "lon": -105.93,
+   "routes": [
+    {
+     "route": "i70co",
+     "mi": 58.0,
+     "off_mi": 0.1
+    }
+   ]
+  },
+  {
+   "key": "deadman",
+   "name": "Deadman Pass",
+   "hwy": "I-84",
+   "region": "Blue Mountains, OR",
+   "lat": 45.602,
+   "lon": -118.51,
+   "routes": [
+    {
+     "route": "i84or",
+     "mi": 30.0,
+     "off_mi": 0.2
+    }
+   ]
+  },
+  {
+   "key": "santiam",
+   "name": "Santiam Pass",
+   "hwy": "US-20",
+   "region": "Cascades, OR",
+   "lat": 44.4251,
+   "lon": -121.8572,
+   "routes": []
+  }
+ ],
+ "data_sources": [
+  {
+   "name": "Caltrans",
+   "what": "chain controls, closures (lane closure system), CCTV",
+   "url": "https://quickmap.dot.ca.gov/"
+  },
+  {
+   "name": "NDOT / UDOT / WSDOT / ODOT / CDOT 511",
+   "what": "road conditions, restrictions, cameras"
+  },
+  {
+   "name": "National Weather Service",
+   "what": "watches, warnings and advisories",
+   "url": "https://www.weather.gov/"
+  },
+  {
+   "name": "Open-Meteo",
+   "what": "hourly forecasts at pass elevations",
+   "url": "https://open-meteo.com/"
+  },
+  {
+   "name": "supercharge.info",
+   "what": "Tesla Supercharger locations",
+   "url": "https://supercharge.info/"
+  }
+ ],
+ "attribution": "Road data: state DOTs (public 511 feeds). Weather: NWS, Open-Meteo (CC BY 4.0). Superchargers: supercharge.info."
+}

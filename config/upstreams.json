@@ -1,0 +1,47 @@
+{
+ "_doc": "Per-upstream politeness limits, read by tools/lib.py (re-read every minute). hosts.<host>: spacing_s = minimum seconds between request starts from ALL Scout processes together (shared via .cache/hosts); daily_cap = network requests per UTC day before lib.get refuses and callers fall back to cached data (alert at 80%; Open-Meteo is capped by weighted calls in lib.om_budget instead, RW_OM_DAILY_BUDGET); window = [calls, seconds] rolling limit for that host. rules[]: a 'window' applied to every URL matching the 'match' regex. Usage per host per day: lib.usage_report() / lib.usage_text(). Caps here are conservative guesses: raise them only with a reason.",
+ "defaults": {"daily_cap": null},
+ "hosts": {
+  "api.open-meteo.com": {"spacing_s": 0.5, "note": "free tier 10k weighted calls/day per IP; Scout budget 9000 (om_budget)"},
+  "geocoding-api.open-meteo.com": {"spacing_s": 0.5, "daily_cap": 2000},
+  "overpass-api.de": {"spacing_s": 2.0, "daily_cap": 1000, "note": "gas stations (tools/fuel.py): cached 7 days per route, 1 day per place; the public instance asks for well under 10k requests/day"},
+  "api.weather.gov": {"spacing_s": 0.5, "daily_cap": 20000, "note": "NWS publishes no hard limit; asks for modest rates"},
+  "mapservices.weather.noaa.gov": {"spacing_s": 0.5, "daily_cap": 5000},
+  "cwwp2.dot.ca.gov": {"spacing_s": 0.25, "daily_cap": 40000, "note": "includes camera stills"},
+  "roads.dot.ca.gov": {"spacing_s": 1.0, "daily_cap": 3000},
+  "cad.chp.ca.gov": {"spacing_s": 2.0, "daily_cap": 3000, "note": "web page (ASP.NET postback), not an API"},
+  "api.synopticdata.com": {"spacing_s": 1.0, "daily_cap": 3000},
+  "supercharge.info": {"spacing_s": 2.0, "daily_cap": 24, "note": "one full list per day is enough"},
+  "router.project-osrm.org": {"spacing_s": 1.0, "daily_cap": 500, "note": "public demo server"},
+  "nominatim.openstreetmap.org": {"spacing_s": 1.1, "daily_cap": 1000, "note": "1 request/s policy"},
+  "api.avalanche.org": {"spacing_s": 1.0, "daily_cap": 2000},
+  "www.udottraffic.utah.gov": {"spacing_s": 0.25, "daily_cap": 20000},
+  "www.nvroads.com": {"spacing_s": 0.25, "daily_cap": 20000},
+  "511.idaho.gov": {"spacing_s": 0.5, "daily_cap": 10000},
+  "www.az511.com": {"spacing_s": 0.5, "daily_cap": 10000},
+  "az511.com": {"spacing_s": 0.5, "daily_cap": 10000},
+  "public.carsprogram.org": {"spacing_s": 0.5, "daily_cap": 30000, "note": "Castle Rock CARS camera-still CDN shared by IN, NE and MN (~3,200 stills); separate from the catalog APIs (config/providers.json limits). No published limit; robots.txt 403 (= no rules)."},
+  "kscam.carsprogram.org": {"spacing_s": 1.0, "daily_cap": 10000, "note": "KDOT stills (CARS CDN)"},
+  "cocam.carsprogram.org": {"spacing_s": 1.0, "daily_cap": 15000, "note": "CARS CDN stills"},
+  "www.kcscout.net": {"spacing_s": 1.0, "daily_cap": 10000, "note": "KC Scout (KS/MO) stills"},
+  "dot511.nebraska.gov": {"spacing_s": 1.0, "daily_cap": 10000, "note": "NDOT stills; images are for transportation purposes"},
+  "atmsqf.iowadot.gov": {"spacing_s": 1.0, "daily_cap": 10000, "note": "Iowa DOT stills (CC0 layer)"},
+  "www.lakecountypassage.com": {"spacing_s": 1.0, "daily_cap": 10000, "note": "Lake County (IL) PASSAGE stills, county server: keep gentle"},
+  "cctv.austinmobility.io": {"spacing_s": 1.0, "daily_cap": 10000, "note": "City of Austin stills"}
+ },
+ "rules": [
+  {"id": "iteris_keyed_api", "match": "/api/v\\d+/get/", "window": [10, 60], "note": "Iteris 511 developer APIs (AZ, ID, VA, ...: /api/v2/get/<layer>?key=) allow 10 calls per 60 s per key"}
+ ],
+ "cameras": {
+  "_doc": "Camera-image fetch limits for service/camqueue.py (watched/viewed cameras first, then - only if RW_CAMQ_SWEEP=1, off by default - a full-catalog sweep whose per-host cadence = max(RW_CAMQ_SWEEP_TARGET_MIN, catalog / (rate x 0.5), catalog x 86400 / (daily_cap x 0.85 - watched use), stretched when the collector's CPU passes 50 %). These limits apply on top of the host spacing/caps above. concurrency = requests in flight to that host; rate/burst = token bucket (requests per second, bucket size); bust = append ?t=<ts> (off: requests are conditional with If-None-Match / If-Modified-Since and Cache-Control: no-cache instead). Global in-flight limit: RW_CAMQ_WORKERS (default 3).",
+  "defaults": {"concurrency": 1, "rate": 0.5, "burst": 2, "note": "any image host not listed (incl. skyvdn.com / trafficwise.org shards): 1 in flight, 0.5 req/s, and the sweep plans for at most RW_CAMQ_SWEEP_DEFAULT_CAP (10,000)/day"},
+  "hosts": {
+   "cwwp2.dot.ca.gov": {"concurrency": 2, "rate": 2.0, "burst": 4, "note": "Caltrans CCTV stills (nginx, sends ETag + Last-Modified)"},
+   "www.udottraffic.utah.gov": {"concurrency": 2, "rate": 2.0, "burst": 4},
+   "www.nvroads.com": {"concurrency": 1, "rate": 0.5, "burst": 2, "note": "403 WAF block since 2026-12-27: breaker/back-off keeps it at zero"},
+   "511.idaho.gov": {"concurrency": 1, "rate": 0.5, "burst": 2},
+   "www.az511.com": {"concurrency": 1, "rate": 0.5, "burst": 2},
+   "public.carsprogram.org": {"concurrency": 2, "rate": 1.0, "burst": 3, "note": "shared by IN/NE/MN"}
+  }
+ }
+}

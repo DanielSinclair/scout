@@ -1,0 +1,63 @@
+{
+ "features": [
+  {
+   "geometry": {
+    "coordinates": [
+     -108.621555,
+     44.96677
+    ],
+    "type": "Point"
+   },
+   "id": "6683",
+   "properties": {
+    "cameras": [
+     {
+      "description": "US-310 Frannie WY Port of Entry",
+      "direction": "South",
+      "id": "6683-1",
+      "image": "https://mt.cdn.iteris-atis.com/camera_images/other_cameras_6683.jpg",
+      "name": "View Facing South",
+      "updateTime": 1798341662
+     }
+    ],
+    "description": "US-310 Frannie WY Port of Entry",
+    "id": "6683",
+    "jurisdiction": "",
+    "mrm": 245.7,
+    "name": "",
+    "route": "WY US-310"
+   },
+   "type": "Feature"
+  },
+  {
+   "geometry": {
+    "coordinates": [
+     -107.003822,
+     44.882957
+    ],
+    "type": "Point"
+   },
+   "id": "6680",
+   "properties": {
+    "cameras": [
+     {
+      "description": "I-90 Dietz WY Port of Entry",
+      "direction": "South",
+      "id": "6680-1",
+      "image": "https://mt.cdn.iteris-atis.com/camera_images/other_cameras_6680.jpg",
+      "name": "View Facing South",
+      "updateTime": 1798341662
+     }
+    ],
+    "description": "I-90 Dietz WY Port of Entry",
+    "id": "6680",
+    "jurisdiction": "",
+    "mrm": 16.5,
+    "name": "",
+    "route": "WY I-90"
+   },
+   "type": "Feature"
+  }
+ ],
+ "type": "FeatureCollection"
+}

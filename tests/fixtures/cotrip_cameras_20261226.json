@@ -1,0 +1,119 @@
+{
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.99624,
+     40.539963
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 30732,
+    "name": "I-25 MP 266.50 SB : 1.2 miles N of E Harmony Rd in Fort Collins",
+    "tooltip": "I-25 MP 266.50 SB : 1.2 miles N of E Harmony Rd in Fort Collins",
+    "public": true,
+    "route": "I-25",
+    "lastUpdated": 1798341323388,
+    "location": {
+     "fips": 8,
+     "routeId": "I-25",
+     "linearReference": 266.48570039241093,
+     "localRoad": false,
+     "cityReference": "in Fort Collins"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Colorado DOT",
+    "views": [
+     {
+      "name": "I-25 MP 266.50 SB : 1.2 miles N of E Harmony Rd in Fort Collins",
+      "type": "STILL_IMAGE",
+      "url": "https://cocam.carsprogram.org/Snapshots/025S26650CAM1RHS.flv.png",
+      "imageTimestamp": 1798341316000,
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.99152,
+     40.465213
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 30733,
+    "name": "I-25 MP 261.30 NB : 1.0 miles S of CO 392/E CR 32 in Loveland",
+    "tooltip": "I-25 MP 261.30 NB : 1.0 miles S of CO 392/E CR 32 in Loveland",
+    "public": true,
+    "route": "I-25",
+    "lastUpdated": 1798341532850,
+    "location": {
+     "fips": 8,
+     "routeId": "I-25",
+     "linearReference": 261.2991764160653,
+     "localRoad": false,
+     "cityReference": "near Windsor"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Colorado DOT",
+    "views": [
+     {
+      "name": "I-25 MP 261.30 NB : 1.0 miles S of CO 392/E CR 32 in Loveland",
+      "type": "STILL_IMAGE",
+      "url": "https://cocam.carsprogram.org/Snapshots/025N26130CAM1RHS.flv.png",
+      "imageTimestamp": 1798341317000,
+      "broken": false
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -104.98166,
+     40.350277
+    ]
+   },
+   "properties": {
+    "type": "cameras",
+    "id": 30720,
+    "name": "I-25 MP 253.30 SB : 1.0 mile S of E CR 16 Johnsons Corner",
+    "tooltip": "I-25 MP 253.30 SB : 1.0 mile S of E CR 16 Johnsons Corner",
+    "public": true,
+    "route": "I-25",
+    "lastUpdated": 1798341525733,
+    "location": {
+     "fips": 8,
+     "routeId": "I-25",
+     "linearReference": 253.28750436539892,
+     "localRoad": false,
+     "cityReference": "in Johnstown"
+    },
+    "icon": "icon-camera-fill-solid",
+    "iconColor": "#707070",
+    "cameraOwner": "Colorado DOT",
+    "views": [
+     {
+      "name": "I-25 MP 253.30 SB : 1.0 mile S of E CR 16 Johnsons Corner",
+      "type": "WMP",
+      "url": "https://publicstreamer1.cotrip.org/rtplive/025S25330CAM1RHS/playlist.m3u8",
+      "imageTimestamp": 1798341310000,
+      "videoPreviewUrl": "https://cocam.carsprogram.org/Snapshots/025S25330CAM1RHS.flv.png",
+      "broken": false
+     }
+    ]
+   }
+  }
+ ]
+}

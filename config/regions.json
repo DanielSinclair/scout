@@ -1,0 +1,296 @@
+{
+  "_doc": "Regions with landing pages (/r/<key>) and OG cards (/og/<key>.jpg). 'active' = winter weather there now (hand-curated from NWS alerts; inactive regions are hidden from the index). 'covered' = Scout has camera/condition data for these states (true | 'partial' | false). Route keys must exist in config/routes.json (unknown keys are skipped). Region routes are corridors with track=false: listing a route here does not poll it; it is checked when someone opens it or the collector's queue picks it for a storm. Updated 2026-12-26 from NWS alerts at each region's passes (about 19:45 PST).",
+  "updated": "2026-12-26",
+  "regions": [
+    {
+      "key": "sierra_tahoe",
+      "name": "Sierra Nevada & Lake Tahoe",
+      "blurb": "Winter Storm Warning for the Sierra and Tahoe basin, plus northern Nevada. Heavy snow over Donner, Echo and Carson passes; chain controls likely and closures possible.",
+      "alert": "NWS Winter Storm Warning: Sierra Nevada, Lake Tahoe, Greater Reno-Carson",
+      "states": ["CA", "NV"],
+      "routes": ["i80", "us50tahoe", "us50", "ca88", "ca89", "ca89tahoe", "ca267", "ca28", "nv431", "ca20", "ca70", "i580nv"],
+      "bbox": [-121.2, 38.4, -119.6, 39.9],
+      "passes": [
+        {"name": "Donner Summit (I-80)", "lat": 39.3165, "lon": -120.3315, "route": "i80"},
+        {"name": "Echo Summit (US-50)", "lat": 38.8125, "lon": -120.03, "route": "us50tahoe"},
+        {"name": "Carson Pass (CA-88)", "lat": 38.6946, "lon": -119.989, "route": "ca88"},
+        {"name": "Mt Rose Summit (NV-431)", "lat": 39.314, "lon": -119.917, "route": "nv431"},
+        {"name": "Brockway Summit (CA-267)", "lat": 39.2604, "lon": -120.06, "route": "ca267"},
+        {"name": "Yuba Gap (CA-20 / I-80)", "lat": 39.32, "lon": -120.61, "route": "ca20"},
+        {"name": "Luther Pass (CA-89)", "lat": 38.788, "lon": -119.948, "route": "ca89"}
+      ],
+      "questions": ["Do I need chains on I-80 over Donner right now?", "Is Echo Summit open, and what do the cameras show?", "What's the best time to drive from Sacramento to Tahoe tomorrow?"],
+      "active": true,
+      "covered": true
+    },
+    {
+      "key": "colorado_i70",
+      "name": "Colorado I-70 ski country: Vail, Summit County & Winter Park",
+      "blurb": "I-70 from Denver over the Eisenhower Tunnel and Vail Pass to Vail, plus Breckenridge (CO-9), Loveland Pass (US-6) and Berthoud Pass to Winter Park (US-40).",
+      "alert": "",
+      "states": [
+        "CO"
+      ],
+      "routes": [
+        "i70co",
+        "co9",
+        "us6loveland",
+        "us40berthoud"
+      ],
+      "bbox": [
+        -106.65,
+        39.2,
+        -105.2,
+        39.95
+      ],
+      "passes": [
+        {
+          "name": "Vail Pass (I-70)",
+          "lat": 39.531,
+          "lon": -106.217,
+          "route": "i70co"
+        },
+        {
+          "name": "Eisenhower Tunnel (I-70)",
+          "lat": 39.679,
+          "lon": -105.925,
+          "route": "i70co"
+        },
+        {
+          "name": "Loveland Pass (US-6)",
+          "lat": 39.664,
+          "lon": -105.879,
+          "route": "us6loveland"
+        },
+        {
+          "name": "Berthoud Pass (US-40)",
+          "lat": 39.798,
+          "lon": -105.777,
+          "route": "us40berthoud"
+        },
+        {
+          "name": "Hoosier Pass (CO-9)",
+          "lat": 39.361,
+          "lon": -106.062,
+          "route": "co9"
+        }
+      ],
+      "questions": [
+        "Is Vail Pass open?",
+        "Do I need chains on I-70 to Vail?",
+        "How are the roads to Breckenridge?"
+      ],
+      "active": true,
+      "covered": true
+    },
+    {
+      "key": "norcal_shasta_lassen",
+      "name": "Northern California: Shasta, Lassen & Feather River",
+      "blurb": "Winter Weather Advisory for Mt Shasta and the northern mountains. Caltrans chain controls (R-1) on I-5, SR-89, SR-44, SR-36, SR-70 and US-97.",
+      "alert": "NWS Winter Weather Advisory: Mt Shasta and northern Sierra/Cascade foothills",
+      "states": ["CA", "OR"],
+      "routes": ["i5shasta", "ca89mccloud", "ca3", "ca44", "ca36lassen", "ca32", "ca70corridor", "us97ca", "i5siskiyou"],
+      "bbox": [-123.0, 39.4, -120.0, 42.2],
+      "passes": [
+        {"name": "Mt Shasta / Weed (I-5)", "lat": 41.42, "lon": -122.39, "route": "i5shasta"},
+        {"name": "Snowman's Hill (CA-89)", "lat": 41.25, "lon": -122.14, "route": "ca89mccloud"},
+        {"name": "Manzanita Lake / Lassen north entrance (CA-44)", "lat": 40.538, "lon": -121.565, "route": "ca44"},
+        {"name": "Morgan Summit (CA-36)", "lat": 40.37, "lon": -121.5, "route": "ca36lassen"},
+        {"name": "Feather River Canyon (CA-70)", "lat": 39.9, "lon": -121.2, "route": "ca70corridor"}
+      ],
+      "questions": ["Do I need chains on I-5 over Mt Shasta?", "Is CA-70 through the Feather River Canyon open?", "How is CA-36 over Lassen right now?"],
+      "active": true,
+      "covered": true
+    },
+    {
+      "key": "pacific_northwest",
+      "name": "Pacific Northwest interstates",
+      "blurb": "Winter Weather Advisories across the Washington and Oregon Cascades. Snow at Snoqualmie and Stevens passes; traction tires advised. Mountain-pass highways are on the Cascades page.",
+      "alert": "NWS Winter Weather Advisory: WA & OR Cascades, Blue Mountains",
+      "states": ["WA", "OR"],
+      "routes": ["i90wa", "us2wa", "i84or", "i5siskiyou"],
+      "bbox": [-123.2, 41.8, -117.5, 48.2],
+      "passes": [
+        {"name": "Snoqualmie Pass (I-90)", "lat": 47.4245, "lon": -121.4135, "route": "i90wa"},
+        {"name": "Stevens Pass (US-2)", "lat": 47.7462, "lon": -121.089, "route": "us2wa"},
+        {"name": "Deadman Pass (I-84)", "lat": 45.602, "lon": -118.51, "route": "i84or"},
+        {"name": "Siskiyou Summit (I-5)", "lat": 42.073, "lon": -122.603, "route": "i5siskiyou"}
+      ],
+      "questions": ["Is Snoqualmie Pass requiring chains right now?", "Should I take Stevens or Snoqualmie to Leavenworth today?", "How does I-5 over the Siskiyous look?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "cascades",
+      "name": "Cascade mountain passes (WA & OR)",
+      "blurb": "Winter Weather Advisories for the Cascades. Snow on White, Santiam, Willamette and Government Camp passes; traction tires or chains advised.",
+      "alert": "NWS Winter Weather Advisory: WA & OR Cascades",
+      "states": ["WA", "OR"],
+      "routes": ["us12white", "sr410crystal", "sr706paradise", "sr542baker", "us20santiam", "or22", "or58", "us26hood", "or35", "i90wa", "us2wa"],
+      "bbox": [-123.2, 43.4, -120.4, 49.0],
+      "passes": [
+        {"name": "White Pass (US-12)", "lat": 46.638, "lon": -121.391, "route": "us12white"},
+        {"name": "Santiam Pass (US-20)", "lat": 44.425, "lon": -121.858, "route": "us20santiam"},
+        {"name": "Willamette Pass (OR-58)", "lat": 43.596, "lon": -122.036, "route": "or58"},
+        {"name": "Government Camp (US-26)", "lat": 45.302, "lon": -121.754, "route": "us26hood"},
+        {"name": "Snoqualmie Pass (I-90)", "lat": 47.4245, "lon": -121.4135, "route": "i90wa"}
+      ],
+      "questions": ["Are chains required on Santiam Pass right now?", "How does Government Camp look on the cameras?", "Is the road to Paradise open?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "northern_rockies",
+      "name": "Idaho & Montana Rockies",
+      "blurb": "Idaho and western Montana interstate passes: I-15 over Monida, I-90 over Lookout and Homestake. No winter alerts at these passes as of Dec 26 evening.",
+      "alert": "",
+      "states": ["ID", "MT"],
+      "routes": ["i15mt", "i84", "i90mt"],
+      "bbox": [-117.2, 42.0, -110.0, 48.0],
+      "passes": [
+        {"name": "Monida Pass (I-15)", "lat": 44.56, "lon": -112.31, "route": "i15mt"},
+        {"name": "Lookout Pass (I-90)", "lat": 47.457, "lon": -115.697, "route": "i90mt"},
+        {"name": "Homestake Pass (I-90)", "lat": 45.92, "lon": -112.41, "route": "i90mt"}
+      ],
+      "questions": ["What are conditions on I-15 over Monida Pass?", "Any closures between Idaho Falls and Butte?"],
+      "active": false,
+      "covered": "partial"
+    },
+    {
+      "key": "idaho_salmon",
+      "name": "Central Idaho: US-93 Salmon & Lost Trail Pass",
+      "blurb": "US-93 from Challis through Salmon to Lost Trail Pass on the Montana line. No winter alerts there as of Dec 26 evening.",
+      "alert": "",
+      "states": ["ID", "MT"],
+      "routes": ["us93salmon"],
+      "bbox": [-114.4, 44.4, -113.7, 45.8],
+      "passes": [
+        {"name": "Lost Trail Pass (US-93)", "lat": 45.693, "lon": -113.939, "route": "us93salmon"}
+      ],
+      "questions": ["Is Lost Trail Pass snowy?"],
+      "active": false,
+      "covered": "partial"
+    },
+    {
+      "key": "northeast",
+      "name": "Northeast: New York, Pennsylvania & New England",
+      "blurb": "Winter Storm Watch for upstate New York and Vermont. Heavy snow possible on I-87, I-81, I-88, I-89 and I-91 and in the Catskills, Adirondacks and Green Mountain gaps.",
+      "alert": "NWS Winter Storm Watch: Catskills, Adirondacks, Green Mountains",
+      "states": ["NY", "PA", "VT", "NH", "ME"],
+      "routes": ["i87", "i88", "i81pa_ny", "i80pa", "us15pa", "i380pa", "i180pa", "ny23a", "ny28catskills", "ny28adk", "i89", "i91", "us4vt", "vt9", "i93nh", "i95me"],
+      "bbox": [-80.6, 39.7, -71.4, 45.1],
+      "passes": [
+        {"name": "Sherburne Pass (US-4, VT)", "lat": 43.664, "lon": -72.827, "route": "us4vt"},
+        {"name": "Kaaterskill Clove (NY-23A)", "lat": 42.195, "lon": -74.08, "route": "ny23a"},
+        {"name": "Adirondack Northway (I-87, NY)", "lat": 44.0, "lon": -73.7, "route": "i87"},
+        {"name": "Franconia Notch (I-93, NH)", "lat": 44.17, "lon": -71.685, "route": "i93nh"},
+        {"name": "Pocono Plateau (I-380, PA)", "lat": 41.14, "lon": -75.38, "route": "i380pa"}
+      ],
+      "questions": ["Is it safe to drive I-87 to the Adirondacks this weekend?", "When does the snow start on I-80 in Pennsylvania?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "adirondacks_catskills",
+      "name": "Adirondacks & Catskills (New York)",
+      "blurb": "Winter Storm Watch for the Catskills and Adirondacks. Heavy snow possible on I-87, I-88, NY-28 and Kaaterskill Clove (NY-23A).",
+      "alert": "NWS Winter Storm Watch: Catskills, Adirondacks",
+      "states": ["NY"],
+      "routes": ["i87", "i88", "ny23a", "ny28catskills", "ny28adk"],
+      "bbox": [-75.9, 41.5, -73.5, 44.8],
+      "passes": [
+        {"name": "Kaaterskill Clove (NY-23A)", "lat": 42.195, "lon": -74.08, "route": "ny23a"},
+        {"name": "Highmount (NY-28)", "lat": 42.145, "lon": -74.495, "route": "ny28catskills"},
+        {"name": "Adirondack Northway (I-87)", "lat": 44.0, "lon": -73.7, "route": "i87"}
+      ],
+      "questions": ["Is it safe to drive I-87 to the Adirondacks this weekend?", "When does the snow start in the Catskills?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "green_mountains",
+      "name": "Green & White Mountains (VT & NH)",
+      "blurb": "Winter Storm Watch for Vermont and New Hampshire. Heavy snow possible on I-89, I-91, US-4 over Sherburne Pass, VT-9 and I-93 through Franconia Notch.",
+      "alert": "NWS Winter Storm Watch: Vermont, New Hampshire",
+      "states": ["VT", "NH"],
+      "routes": ["i89", "i91", "us4vt", "vt9", "i93nh"],
+      "bbox": [-73.4, 42.7, -71.4, 45.1],
+      "passes": [
+        {"name": "Sherburne Pass (US-4)", "lat": 43.664, "lon": -72.827, "route": "us4vt"},
+        {"name": "Hogback Mountain (VT-9)", "lat": 42.865, "lon": -72.81, "route": "vt9"},
+        {"name": "Franconia Notch (I-93)", "lat": 44.17, "lon": -71.685, "route": "i93nh"}
+      ],
+      "questions": ["How are roads to Killington right now?", "Is Franconia Notch snowy?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "northeast_noreaster_i95",
+      "name": "Nor'easter: I-95 rain, flooding & wind",
+      "blurb": "Flood Watches, Coastal Flood Watches and High Wind Watches along I-95 from the Mid-Atlantic to Boston. Heavy rain, ponding and gusts rather than snow on the coastal plain.",
+      "alert": "NWS Flood Watch · Coastal Flood Watch · High Wind Watch: I-95 corridor",
+      "states": ["NC", "VA", "MD", "DE", "PA", "NJ", "NY", "CT", "RI", "MA"],
+      "routes": ["i95_midatl", "i95_ne"],
+      "bbox": [-79.0, 34.9, -70.9, 42.5],
+      "passes": [
+        {"name": "Philadelphia (I-95)", "lat": 39.95, "lon": -75.16, "route": "i95_midatl"},
+        {"name": "New Haven (I-95)", "lat": 41.3, "lon": -72.93, "route": "i95_ne"},
+        {"name": "Boston (I-95/I-93)", "lat": 42.36, "lon": -71.06, "route": "i95_ne"}
+      ],
+      "questions": ["Is I-95 flooding between Philadelphia and New York?", "How windy will it be driving to Boston tomorrow?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "appalachians",
+      "name": "Appalachians: Virginia, West Virginia, Tennessee & Carolinas",
+      "blurb": "Winter Storm Watch for the Virginia highlands; Winter Weather Advisories for the North Carolina mountains. Snow and ice possible on I-81, I-64, I-77 and I-26.",
+      "alert": "NWS Winter Storm Watch: Virginia highlands · Winter Weather Advisory: NC mountains",
+      "states": ["VA", "WV", "TN", "NC", "GA"],
+      "routes": ["i81va", "i64va_wv", "i77wv_va", "us33", "us220_60va", "i26nc"],
+      "bbox": [-85.5, 34.5, -77.0, 40.6],
+      "passes": [
+        {"name": "Fancy Gap (I-77, VA)", "lat": 36.668, "lon": -80.698, "route": "i77wv_va"},
+        {"name": "Afton Mountain (I-64, VA)", "lat": 38.03, "lon": -78.86, "route": "i64va_wv"},
+        {"name": "Sams Gap (I-26, NC/TN)", "lat": 36.05, "lon": -82.5, "route": "i26nc"},
+        {"name": "Newfound Gap (US-441, TN/NC)", "lat": 35.611, "lon": -83.425}
+      ],
+      "questions": ["Is I-77 over Fancy Gap icy right now?", "Is Newfound Gap Road closed?"],
+      "active": true,
+      "covered": "partial"
+    },
+    {
+      "key": "virginia_appalachians",
+      "name": "Virginia & West Virginia highlands",
+      "blurb": "Winter Storm Watch for the Shenandoah Valley and Alleghany Highlands. Snow and ice possible on I-81, I-64 over Afton Mountain and I-77 over Fancy Gap.",
+      "alert": "NWS Winter Storm Watch: Virginia highlands",
+      "states": ["VA", "WV"],
+      "routes": ["i81va", "i64va_wv", "i77wv_va", "us33", "us220_60va"],
+      "bbox": [-82.3, 36.5, -77.6, 39.7],
+      "passes": [
+        {"name": "Afton Mountain (I-64)", "lat": 38.03, "lon": -78.86, "route": "i64va_wv"},
+        {"name": "Fancy Gap (I-77)", "lat": 36.668, "lon": -80.698, "route": "i77wv_va"},
+        {"name": "Shenandoah Mountain (US-33)", "lat": 38.55, "lon": -79.26, "route": "us33"}
+      ],
+      "questions": ["Is I-81 through the Shenandoah Valley icy?", "Is I-64 over Afton Mountain OK tomorrow morning?"],
+      "active": true,
+      "covered": false
+    },
+    {
+      "key": "alaska_haines",
+      "name": "Southeast Alaska: Haines & Klondike highways",
+      "blurb": "Winter Storm Watch for the Haines and Skagway area. Heavy snow possible on the Haines Highway toward Dalton Cache and the Klondike Highway over White Pass (US side only).",
+      "alert": "NWS Winter Storm Watch: Haines, Klondike Gold Rush area",
+      "states": ["AK"],
+      "routes": ["haines_hwy", "klondike_hwy"],
+      "bbox": [-136.5, 59.1, -135.0, 59.8],
+      "passes": [
+        {"name": "White Pass (Klondike Hwy)", "lat": 59.625, "lon": -135.16, "route": "klondike_hwy"},
+        {"name": "Dalton Cache border (Haines Hwy)", "lat": 59.45, "lon": -136.36, "route": "haines_hwy"}
+      ],
+      "questions": ["Is the Klondike Highway over White Pass open?", "How is the Haines Highway to the border?"],
+      "active": true,
+      "covered": "partial"
+    }
+  ]
+}

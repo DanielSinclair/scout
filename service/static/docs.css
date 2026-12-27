@@ -1,0 +1,47 @@
+/* Scout docs page (/docs). Homepage design tokens (service/landing.html). Served by the Worker (worker/src/docs.ts)
+   and the droplet (service/rest_api.py). Car mode: html.car (Tesla / ?car=1). */
+:root{color-scheme:dark;--base:#181b1e;--surface:#22272a;--ink:#f1f3f3;--muted:#b5bfc3;--line:#383f43;--tint:#213634;--accent:#8ad2c3;--on-accent:#142726;--chain-r1:#ffd27a;--chain-r2:#ffa94d;--chain-r3:#ff7a3d;--closed:#ff6b6b;--clear:#8ad2c3;--warn:#ffce86;--warn-bg:#382e20;--tap:44px;--gutter:clamp(20px,5vw,60px);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--base);-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}body{margin:0 auto;width:min(1096px,100% - 2*var(--gutter))}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:.3rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:5rem;border-bottom:1px solid var(--line)}
+header .brand{display:flex;align-items:center;gap:.55rem;font-size:1.78rem;font-weight:720;letter-spacing:-.05em;color:var(--ink);text-decoration:none;min-height:var(--tap)}
+header svg{width:1.2em;color:var(--accent)}
+nav{display:flex;gap:2rem;flex-wrap:wrap}nav a{color:var(--ink);text-decoration:none;font-size:.96rem;font-weight:550;min-height:var(--tap);display:inline-flex;align-items:center}
+nav a[aria-current]{color:var(--accent)}
+.layout{display:grid;grid-template-columns:15rem minmax(0,1fr);gap:3rem;align-items:start}
+aside{position:sticky;top:0;max-height:100vh;overflow:auto;padding:1.6rem 0}
+aside ol{list-style:none;margin:0;padding:0}aside li a{display:block;padding:.3rem 0;color:var(--muted);text-decoration:none;font-size:.94rem}
+aside li a:hover{color:var(--ink)}aside li.l3 a{padding-left:.9rem;font-size:.88rem;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+main{min-width:0;padding:1.6rem 0 4rem}
+h1{font-size:2.2rem;letter-spacing:-.04em;margin:.4rem 0 1rem;font-weight:720}
+h2{font-size:1.55rem;letter-spacing:-.025em;margin:3rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--line);font-weight:620}
+h3{font-size:1.15rem;margin:2.2rem 0 .6rem;font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-weight:620}
+h4{margin:1.4rem 0 .5rem}
+.anchor{opacity:0;margin-left:.4rem;text-decoration:none;color:var(--muted)}h2:hover .anchor,h3:hover .anchor{opacity:1}
+p,ul,ol{margin:.7rem 0}li{margin:.25rem 0}
+blockquote{margin:0 0 1.2rem;font-size:1.22rem;line-height:1.48;color:var(--ink);border:0;padding:0}
+code{font:.92em/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace;background:var(--surface);border:1px solid var(--line);border-radius:.35rem;padding:.05rem .35rem;overflow-wrap:anywhere}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1rem 1.1rem;overflow:auto;margin:.8rem 0}
+pre code{background:none;border:0;padding:0;white-space:pre;overflow-wrap:normal}
+.table{overflow-x:auto;margin:.8rem 0}table{border-collapse:collapse;width:100%;font-size:.94rem}
+th,td{text-align:left;vertical-align:top;padding:.55rem .7rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
+footer{border-top:1px solid var(--line);padding:1.4rem 0 2.5rem;color:var(--muted);font-size:.94rem}
+@media (max-width:880px){.layout{grid-template-columns:1fr;gap:0}aside{position:static;max-height:none;border-bottom:1px solid var(--line)}aside li.l3{display:none}}
+html.car{font-size:22px;--tap:56px;--gutter:3.5vw}.car body{width:93%;max-width:1400px}.car aside li.l3{display:none}.car .layout{grid-template-columns:13rem minmax(0,1fr)}
+/* review fixes: wrap prose examples, visible anchors on focus, phone header (matches landing.html), collapsible TOC */
+pre[data-lang=text] code{white-space:pre-wrap;overflow-wrap:anywhere}
+.anchor:focus-visible{opacity:1}
+header{flex-wrap:wrap}
+aside summary{cursor:pointer;color:var(--muted);font-weight:600;min-height:var(--tap);display:flex;align-items:center}
+@media (min-width:881px){html:not(.car) aside summary{display:none}}
+@media (max-width:600px){header{min-height:4.1rem;padding:.4rem 0}nav{gap:.9rem}nav a{font-size:.87rem}h1{font-size:1.8rem}}
+@media (max-width:400px){nav{gap:.55rem}}
+.car header{min-height:3.6rem}.car aside{position:static;max-height:none;border-bottom:1px solid var(--line)}.car .layout{grid-template-columns:1fr;gap:0}
+/* critique round: tools table, footer links, car floor (22px text, 56px targets, TOC collapsed by default) */
+.table td:first-child{white-space:nowrap;min-width:11rem}
+footer a{color:var(--ink)}
+.car aside li a,.car aside li.l3 a,.car table,.car footer,.car nav a,.car blockquote,.car code{font-size:1rem}
+.car aside li a,.car nav a,.car footer a,.car aside summary{min-height:56px;display:inline-flex;align-items:center}
+.car aside li a{display:flex}
+.car .anchor{display:none}
